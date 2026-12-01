@@ -136,12 +136,12 @@ class AuthentiCationController {
       const loginResponse = await axios.post(
         `${url}/api/login-tst.xsjs`,
         {
-          timeout: 100000,
           usuario: usuario,
           senha: senha,
           modulo: modulo,
           empusuario: empusuario,
-        }
+        },
+        { timeout: 100000 }
       );
       // const loginResponse = await autenticacaoUsuario(
 

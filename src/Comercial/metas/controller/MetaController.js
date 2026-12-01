@@ -365,8 +365,12 @@ class MetasControllers {
 
             return res.json(response.data);
         } catch(error) {
+           
             console.error("Erro no ComercialControllers.postCadastrarMetasLoja:", error);
-            throw error;
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.postCadastrarMetasLoj.',
+            });
+            
         }
     }
 
