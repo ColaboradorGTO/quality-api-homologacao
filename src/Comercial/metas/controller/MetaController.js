@@ -49,7 +49,9 @@ class MetasControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Unable to connect to the database:", error);
-            throw error;
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasVendasResumida',
+            })
         }
 
     }
@@ -71,7 +73,9 @@ class MetasControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no ComercialControllers.getListaMetasVendasResumida:", error);
-            throw error;
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasVendasResumida',
+            })
         }
 
     }
@@ -92,8 +96,10 @@ class MetasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ComercialControllers.getListaMetasVendasResumida:", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaMetasVendasEstrutura:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasVendasEstrutura',
+            });
         }
 
     }
@@ -115,7 +121,9 @@ class MetasControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no ComercialControllers.getListaMetasVendasLojas:", error);
-            throw error;
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasVendasLojas',
+            });
         }
 
     }
@@ -138,7 +146,9 @@ class MetasControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no ComercialControllers.getListaDetalheMetasLojas:", error);
-            throw error;
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaDetalheMetasLojas.',
+            });
         }
 
     }
@@ -163,8 +173,10 @@ class MetasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ComercialControllers.getListaMetasVendasLojas:", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaMetasColaborador:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasColaborador.',
+            });
         }
 
     }
@@ -183,8 +195,10 @@ class MetasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ComercialControllers.getListaMetasVendasLojas:", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaMetasCalcados:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasCalcados.',
+            });
         }
 
     }
@@ -203,8 +217,10 @@ class MetasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ComercialControllers.getListaMetasVendasLojas:", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaMetasCMB:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasCMB.',
+            });
         }
 
     }
@@ -223,8 +239,10 @@ class MetasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ComercialControllers.getListaMetasVendasLojas:", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaMetasFeminino:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasFeminino.',
+            });
         }
 
     }
@@ -243,8 +261,10 @@ class MetasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ComercialControllers.getListaMetasVendasLojas:", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaMetasInfantil:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasInfantil.',
+            });
         }
 
     }
@@ -262,8 +282,10 @@ class MetasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ComercialControllers.getListaMetasVendasLojas:", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaMetasMasculino:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasMasculino.',
+            });
         }
 
     }
@@ -284,7 +306,9 @@ class MetasControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no ComercialControllers.getListaMetasVendasLojas:", error);
-            throw error;
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.getListaMetasVendasLojas.',
+            });
         }
 
     }
@@ -312,7 +336,9 @@ class MetasControllers {
             return res.json(response.data);
         } catch(error) {
             console.error("Erro no ComercialControllers.putDeleteMeta:", error);
-            throw error;
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.putDeleteMeta.',
+            });
         }
     }
     
@@ -337,8 +363,10 @@ class MetasControllers {
             return res.json(response.data);
         } catch(error) {
             console.error("Erro no ComercialControllers.putDeleteMetaColaborador:", error);
-            throw error;
-        }
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.putDeleteMetaColaborador.',
+            });
+        }   
     }
     
     async postCadastrarMetasLoja(req, res) {
@@ -368,7 +396,7 @@ class MetasControllers {
            
             console.error("Erro no ComercialControllers.postCadastrarMetasLoja:", error);
             return res.status(500).json({
-                message: 'Erro interno ao criar meta ComercialControllers.postCadastrarMetasLoj.',
+                message: 'Erro interno ao criar meta ComercialControllers.postCadastrarMetasLoja.',
             });
             
         }
@@ -407,7 +435,9 @@ class MetasControllers {
             return res.json(response.data);
         } catch(error) {
             console.error("Erro no ComercialControllers.postCadastrarMetasColaborador:", error);
-            throw error;
+            return res.status(500).json({
+                message: 'Erro interno ao criar meta ComercialControllers.postCadastrarMetasColaborador.',
+            });
         }
     }
 } 

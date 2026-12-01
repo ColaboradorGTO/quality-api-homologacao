@@ -460,6 +460,27 @@ class AdiantamentosControllers {
     }
   }
 
+  async postIdentificaoPendencia(req, res) {
+    let {
+      IDADIANTAMENTO,
+      IDUSUARIOAUTORIZACAO,
+    } = req.body
+    try {
+     
+
+      const response = await axios.post(`${url}/api/financeiro/adiantamento-pendencia.xsjs`, [{
+        IDADIANTAMENTO,
+        IDUSUARIOAUTORIZACAO
+      }]);
+
+      return res.status(200).json(response.data);
+    } catch (error) {
+      console.log('Erro no AdiantamentosControllers.postIdentificaoPendencia', error);
+      return res.status(500).json({ message: 'Erro ao criar Identificação Pendencia.' });
+
+    }
+  }
+
   async postUploadAnexoAdiantamento(req, res) {
     try {
       if (!req.file) {
@@ -480,6 +501,8 @@ class AdiantamentosControllers {
       return res.status(500).json({ message: 'Erro ao enviar o anexo.' });
     }
   }
+
+  
 
   // Gera um token temporário para o navegador enviar o arquivo direto ao Vercel Blob.
   // O arquivo não passa pela função, então não esbarra no limite de 4,5 MB da Vercel.
