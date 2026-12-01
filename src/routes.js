@@ -452,6 +452,7 @@ routes.post('/adiantamento-departamento', AdiantamentosControllers.postAdiantame
 routes.post('/upload-anexo-adiantamento', uploadAnexo.single('arquivo'), AdiantamentosControllers.postUploadAnexoAdiantamento)
 routes.post('/upload-anexo-adiantamento/token', AdiantamentosControllers.postTokenUploadAnexoAdiantamento)
 routes.post('/pagamento-departamento', AdiantamentosControllers.postPagamentoDepartamento)
+routes.post('/adiantamento-pendencia', AdiantamentosControllers.postIdentificaoPendencia)
 
 // Caixas
 routes.get('/lista-caixas-movimento', CaixasControllers.getListaCaixasMovmentoFinanceiro)

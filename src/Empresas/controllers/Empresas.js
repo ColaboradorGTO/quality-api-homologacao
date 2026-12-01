@@ -24,7 +24,9 @@ class EmpresaControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no EmpresaControllers.getAllEmpresas:", error);
-            throw error;
+            return res.status(500).json({
+                message: 'Erro interno ao buscar EmpresaControllers.getAllEmpresas.',
+            });
         }
     }
     async getListaEmpresas(req, res,) {
@@ -37,8 +39,10 @@ class EmpresaControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error; // Lança o erro para tratamento posterior, se necessário
+            console.error("Erro interno ao buscar EmpresaControllers.getListaEmpresas:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar EmpresaControllers.getListaEmpresas.',
+            });
         }
     }
 
@@ -51,8 +55,10 @@ class EmpresaControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error; // Lança o erro para tratamento posterior, se necessário
+            console.error("Erro interno ao buscar EmpresaControllers.getAllGrupoEmpresarial:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar EmpresaControllers.getListaEmpresas.',
+            });
         }
     }
 
@@ -67,12 +73,11 @@ class EmpresaControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error; // Lança o erro para tratamento posterior, se necessário
+            console.error("Erro interno ao buscar EmpresaControllers.getSelectLojaVouchers:", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar EmpresaControllers.getListaEmpresas.',
+            });
         }
-
-    }
-    async getById(req, res) {
 
     }
 
@@ -139,7 +144,6 @@ class EmpresaControllers {
         } catch (error) {
             console.error("Erro no EmpresaControllers.putListaEmpresas:", error);
             res.status(500).json({ error: "Erro ao atualizar empresa" });
-            throw error;
         }
     }
 }
