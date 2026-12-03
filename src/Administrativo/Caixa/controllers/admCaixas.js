@@ -6,19 +6,19 @@ const url = process.env.API_URL;
 class ADMCaixasControllers {
 
     async getRetornoListaCaixasMovimento(req, res) {
-        let { idEmpresa, dataFechamento } = req.query;
+        let { idEmpresa, dataFechamento,  } = req.query;
       
         idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
-        dataFechamento = dataFormatada(dataFechamento) ? dataFechamento : '';
-        // ajaxGet('api/administrativo/lista-caixas-movimento.xsjs?idEmpresa=' + idemp + '&dataFechamento=' + datapesq)
+        dataFechamento = dataFechamento ? dataFechamento : '';
+       
         try {
             const apiUrl = `${url}/api/administrativo/lista-caixas-movimento.xsjs?idEmpresa=${idEmpresa}&dataFechamento=${dataFechamento}`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ADMCaixasControllers.getRetornoListaCaixasMovimento:", error);
+            return res.status(500).json({ message: 'Erro ADMCaixasControllers.getRetornoListaCaixasMovimento', error });
         }
         
     }

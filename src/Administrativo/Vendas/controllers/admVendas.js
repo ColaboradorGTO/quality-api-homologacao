@@ -252,9 +252,11 @@ class AdmVendasControllers {
                 const response = await axios.get(apiUrl);
                 return res.json(response.data);
             } catch (error) {
-                console.error("Erro ao conectar ao servidor:", error);
-
-                throw error;
+                console.error("Erro interno ao buscar FinanceiroVendasControllers.getResumoVenda.", error);
+                return res.status(500).json({
+                    message: 'Erro interno ao buscar FinanceiroVendasControllers.getResumoVenda.',
+                });
+                
             }
         }
     }
@@ -268,8 +270,10 @@ class AdmVendasControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro interno ao buscar FinanceiroVendasControllers.getRetornoListaPagamentoVenda.", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar FinanceiroVendasControllers.getRetornoListaPagamentoVenda.',
+            });
         }
     }
 
@@ -287,8 +291,10 @@ class AdmVendasControllers {
 
                 return res.json(response.data); // Retorna
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro interno ao buscar FinanceiroVendasControllers.getResumoVendaConvenioDesconto", error);
+                return res.status(500).json({
+                    message: 'Erro interno ao buscar FinanceiroVendasControllers.getResumoVendaConvenioDesconto.',
+                });
             }
         }
     }
@@ -314,8 +320,10 @@ class AdmVendasControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaCanceladaWeb", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar FinanceiroVendasControllers.getVendaCanceladaWeb',
+            });
         }
 
     }
@@ -340,8 +348,10 @@ class AdmVendasControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaCanceladaEmitidaPDV", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar FinanceiroVendasControllers.getVendaCanceladaEmitidaPDV',
+            });
         }
 
     }
@@ -360,8 +370,10 @@ class AdmVendasControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro interno ao buscar FinanceiroVendasControllers.getListaClientesVendas", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaClientesVendas',
+            });
         }
     }
 
@@ -382,30 +394,35 @@ class AdmVendasControllers {
 
                 return res.json(response.data); // Retorna
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaAtivaResumo", error);
+                return res.status(500).json({
+                    message: 'Erro interno ao buscar FinanceiroVendasControllers.getVendaAtivaResumo',
+                });
             }
         }
     }
 
     async getVendaAtivaAction(req, res) {
 
-        let { idEmpresa, pageNumber, dataFechamento, dataFechamentoFim } = req.query;
+        let { idEmpresa, dataFechamento, dataFechamentoFim, page, pageSize } = req.query;
 
         idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
-        const pageSize = 1000;
-        const offset = (pageNumber - 1) * pageSize;
+        
         dataFechamento = dataFormatada(dataFechamento) ? dataFechamento : '';
         dataFechamentoFim = dataFormatada(dataFechamentoFim) ? dataFechamentoFim : '';
+        page = page ? page : '';
+        pageSize = pageSize ? pageSize : '';
 
         try {
-            const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?page=1&pagesize=${pageSize}&status=False&idEmpresa=${idEmpresa}&dataFechamento=${dataFechamento}&dataFechamentoFim=${dataFechamentoFim}`
+            const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?page=${page}&pagesize=${pageSize}&status=False&idEmpresa=${idEmpresa}&dataFechamento=${dataFechamento}&dataFechamentoFim=${dataFechamentoFim}`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaAtivaAction", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar FinanceiroVendasControllers.getVendaAtivaAction',
+            });
         }
     }
     async getVendaVendedorAction(req, res) {
@@ -426,8 +443,10 @@ class AdmVendasControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaAtivaAction", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar FinanceiroVendasControllers.getVendaAtivaAction',
+            });
         }
 
     }
@@ -484,8 +503,10 @@ class AdmVendasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro interno ao buscar FinanceiroVendasControllers.getListaVendasById", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasById',
+            });
         }
 
     }
@@ -507,8 +528,10 @@ class AdmVendasControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaConvenio", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar FinanceiroVendasControllers.getVendaConvenio',
+            });
         }
 
     }
@@ -529,13 +552,15 @@ class AdmVendasControllers {
         try {
 
             const apiUrl = `${url}/api/venda/lista-venda-cliente.xsjs?id=${idVenda}&dtInicio=${dataPesquisaInicio}&dtFim=${dataPesquisaFim}&idSubgrupoEmpresarial=${idSubGrupoEmpresarial}&idEmpresa=${idEmpresa}&cpfouIdVenda=${cpfOUidVenda}&nnf=${nnf}&serie=${serie}&pageSize=${pageSize}&page=${page}`;
-            //const apiUrl = `http://164.152.245.77:8000/quality/concentrador_homologacao/api/venda/lista-venda-cliente.xsjs?id=${idVenda}&dtInicio=${dataPesquisaInicio}&dtFim=${dataPesquisaFim}&idSubgrupoEmpresarial=${idSubGrupoEmpresarial}&idEmpresa=${idEmpresa}&cpfouIdVenda=${cpfOUidVenda}&nnf=${nnf}&serie=${serie}&pageSize=${pageSize}&page=${page}`;
+            
             const response = await axios.get(apiUrl)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Error no AdmVendasControllers.getListaVendaCliente:", error);
-            throw error;
+            console.error("Erro interno ao buscar FinanceiroVendasControllers.getListaVendaCliente", error);
+            return res.status(500).json({
+                message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendaCliente',
+            });
         }
 
     }

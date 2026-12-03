@@ -79,7 +79,9 @@ export class MaloteFinanceiroController {
 
     } catch (error) {
       console.error("Erro no FinanceiroControllers.getListasMalotes verifique se os parâmetros estão sendo preenchidos:", error);
-      throw error;
+      return res.status(500).json({
+        message: 'Erro interno ao buscar FinanceiroControllers.getListasMalotes',
+      });
     }
   }
 

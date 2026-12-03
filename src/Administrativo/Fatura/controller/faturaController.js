@@ -10,15 +10,16 @@ const faturaService = new FaturaService(faturaClient);
 class FaturaControllers {
     async getDetalheFatura(req, res) {
 
-        let { idEmpresa, pageSize, dataPesquisaInicio, dataPesquisaFim } = req.query;
+        let { idEmpresa, page, pageSize, dataPesquisaInicio, dataPesquisaFim } = req.query;
         if (!isNaN(idEmpresa)) {
             idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
-            pageSize = pageSize ? pageSize : '';
             dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
             dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
+            page = page ? page : '';
+            pageSize = pageSize ? pageSize : '';
 
             try {
-                const apiUrl = `${url}/api/administrativo/detalhe-fatura.xsjs?pagesize=${pageSize}&idEmpresa=${idEmpresa}&dataPesquisaInic=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`
+                const apiUrl = `${url}/api/administrativo/detalhe-fatura.xsjs?page=${page}&pageSize=${pageSize}&idEmpresa=${idEmpresa}&dataPesquisaInic=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`
                 const response = await axios.get(apiUrl)
 
                 return res.json(response.data); // Retorna

@@ -28,14 +28,17 @@ class ModulosControllers  {
     }
 
     async getListaMenusPorUsuario(req, res) {
-        let { idUsuario, idMenuFilho, idPerfil } = req.query;
+        let { idUsuario, idMenuFilho, idPerfil, page, pageSize } = req.query;
       
         idUsuario = idUsuario ? idUsuario : '';
         idMenuFilho = idMenuFilho ? idMenuFilho : '';
         idPerfil = idPerfil ? idPerfil : '';
+        page = page ? page : '';
+        pageSize = pageSize ? pageSize : '';
+
         try {
        
-            const apiUrl = `${url}/api/perfilUsuario/menus-usuario-exececao.xsjs?idUsuario=${idUsuario}&idMenuFilho=${idMenuFilho}&idPerfil=${idPerfil}`;
+            const apiUrl = `${url}/api/perfilUsuario/menus-usuario-exececao.xsjs?idUsuario=${idUsuario}&idMenuFilho=${idMenuFilho}&idPerfil=${idPerfil}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl);
       
             
