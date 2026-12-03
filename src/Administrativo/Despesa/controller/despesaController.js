@@ -31,14 +31,15 @@ class DespesasControllersADM {
 
     async getDetalheDespesas(req, res) {
 
-        let { idEmpresa, pageSize,  dataPesquisa } = req.query;
+        let { idEmpresa, page, pageSize,  dataPesquisa } = req.query;
         if (!isNaN(idEmpresa)) {
             idEmpresa = idEmpresa ? Number(idEmpresa) : '';
             dataPesquisa = dataPesquisa ? dataPesquisa : '';
+            page = page ? page : '';
             pageSize = pageSize ? pageSize : '';
 
             try {
-                const apiUrl = `${url}/api/administrativo/detalhe-despesa.xsjs?pagesize=${pageSize}&idEmpresa=${idEmpresa}&dataPesquisa=${dataPesquisa}`
+                const apiUrl = `${url}/api/administrativo/detalhe-despesa.xsjs?page=${page}&pagesize=${pageSize}&idEmpresa=${idEmpresa}&dataPesquisa=${dataPesquisa}`
                 const response = await axios.get(apiUrl)
 
                 return res.json(response.data);

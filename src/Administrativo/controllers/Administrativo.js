@@ -76,7 +76,7 @@ class AdministrativoControllers {
         if (!isNaN(idEmpresa)) {
             idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
             pageSize = pageSize ? pageSize : '';
-            dataFechamento = dataFormatada(dataFechamento)
+            dataFechamento = dataFechamento ? dataFechamento : '';
          
             try {
                 const apiUrl = `${url}/api/administrativo/lista-caixas-fechados.xsjs?pagesize=${pageSize}&idEmpresa=${idEmpresa}&dataFechamento=${dataFechamento}`
@@ -84,8 +84,10 @@ class AdministrativoControllers {
 
                 return res.json(response.data); // Retorna
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro interno ao buscar AdministrativoControllers.retornoListaCaixasFechados", error);
+                return res.status(500).json({
+                    message: 'Erro interno ao buscar AdministrativoControllers.retornoListaCaixasFechados',
+                });
                 
             }
         }
@@ -508,12 +510,14 @@ class AdministrativoControllers {
             pageSize = pageSize ? pageSize : '';
            
             try {
-                const apiUrl = `${url}/api/administrativo/detalhe-voucher.xsjs?pagesize=${pageSize}&idEmpresa=${idEmpresa}&dataPesquisa=${datapesq}`
+                const apiUrl = `${url}/api/administrativo/detalhe-voucher.xsjs?page=${page}&pagesize=${pageSize}&idEmpresa=${idEmpresa}&dataPesquisa=${datapesq}`
                 const response = await axios.get(apiUrl)
                 return res.json(response.data); // Retorna
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error('Erro interno ao buscar AdministrativoControllers.getDetalheVoucher ', error)
+                return res.status(500).json({
+                    message: 'Erro interno ao buscar AdministrativoControllers.getDetalheVoucher',
+                });
             }
 
         }
