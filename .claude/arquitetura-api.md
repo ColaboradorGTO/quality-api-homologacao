@@ -1,7 +1,22 @@
 # Arquitetura da API — soft-quality
 
-> Referência para quem (pessoa ou agente) for mexer no backend em `api/`.
-> Descreve o que o código faz **hoje**, não o ideal. Divergências do padrão estão em "Pontos de atenção".
+Como ela se divide
+1. Papel no sistema: BFF / gateway
+A API não tem banco de dados nem regra de negócio pesada. Os dados e a maior parte da lógica ficam no SAP HANA, nos endpoints *.xsjs. A API recebe a chamada do React, valida, repassa ao XSJS e devolve a resposta.
+
+2. Organização das pastas: por domínio (package by feature)
+O código é separado por área de negócio, não por tipo de arquivo. Exemplos: src/Financeiro/Malotes, src/Administrativo/Vendas, src/Gerencia/....
+
+3. Dentro de cada módulo: camadas (Controller → Service → Client)
+
+Camada	Papel
+routes	Define a URL, mas na prática todas as rotas estão em src/routes.js
+controllers	Recebe a requisição HTTP e devolve a resposta
+schema	Valida a entrada com Joi
+services	Aplica as regras de negócio
+client	Faz a chamada HTTP ao XSJS com axios
+
+
 
 ## 1. Visão geral
 
