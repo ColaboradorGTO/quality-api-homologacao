@@ -104,7 +104,7 @@ class AdiantamentosControllers {
           message: 'Erro interno ao buscar AdiantamentosControllers.getListaCaixaZerados.',
       });
     }
-  }
+  } 
 
   async getListaAdiantamentoDepartamentos(req, res) {
     let { idAdiantamento, idEmpresa, status, statusPagamento, departamento, dataPesquisaInicio, dataPesquisaFim, dataInicioPagamento, dataFimPagamento, page, pageSize } = req.query;
