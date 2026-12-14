@@ -67,6 +67,22 @@ const atualizarDetalhePedidoSchema = Joi.object({
     .messages({
         'number.base': 'VRUNITBRUTO deve ser um número',
     }),
+    VRPERCIPI: Joi.number().optional().default(0)
+    .messages({
+        'number.base': 'VRPERCIPI deve ser um número',
+    }),
+    VRIPI: Joi.number().optional().default(0)
+    .messages({
+        'number.base': 'VRIPI deve ser um número',
+    }),
+    VRPERCENCARGOS: Joi.number().optional().default(0)
+    .messages({
+        'number.base': 'VRPERCENCARGOS deve ser um número',
+    }),
+    VRENCARGOS: Joi.number().optional().default(0)
+    .messages({
+        'number.base': 'VRENCARGOS deve ser um número',
+    }),
     DESC01: Joi.number().optional()
     .messages({
         'number.base': 'DESC01 deve ser um número',

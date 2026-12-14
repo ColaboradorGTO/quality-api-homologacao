@@ -48,7 +48,11 @@ export class ComprasService {
         IDPRODUTO,
         IDRESPATUALIZACAO,
         GRADE,
-        STPEDIDOPORINTEMEDIARIO
+        STPEDIDOPORINTEMEDIARIO,
+        VRPERCIPI,
+        VRIPI,
+        VRPERCENCARGOS,
+        VRENCARGOS
     ) {
         if (!idDetPedido) {
             throw new Error('ID do detalhe do pedido é obrigatório.');
@@ -90,7 +94,11 @@ export class ComprasService {
             IDPRODUTO,
             IDRESPATUALIZACAO,
             GRADE,
-            STPEDIDOPORINTEMEDIARIO
+            STPEDIDOPORINTEMEDIARIO,
+            VRPERCIPI,
+            VRIPI,
+            VRPERCENCARGOS,
+            VRENCARGOS
         );
         return response.data;
     }

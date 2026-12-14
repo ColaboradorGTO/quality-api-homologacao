@@ -203,21 +203,32 @@ class ComprasControllers {
 
 
     async getListaPedidos(req, res) {
-        let {idPedido, dataPesquisaFim, dataPesquisaInicio, idMarca, idFornecedor, idFabricante, idComprador, stSituacaoSap, page, pageSize } = req.query;
-        idPedido = idPedido ? idPedido : '';
-        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
-        idMarca = idMarca ? idMarca : '';
-        idFornecedor = idFornecedor ? idFornecedor : '';
-        idFabricante = idFabricante ? idFabricante : '';
-        idComprador = idComprador ? idComprador : '';
-        stSituacaoSap = stSituacaoSap ? stSituacaoSap : '';
-        page = page ? page : '';
-        pageSize = pageSize ? pageSize : '';
+        // Aceita tanto os nomes "da API" quanto os nomes usados pelo legado (idFornPesquisa, idMarcaPesquisa, ...)
+        const q = req.query;
+        const idPedido = q.idPedido || q.idpedido || q.NuPedidoPesquisa || '';
+        const dataPesquisaInicio = q.dataPesquisaInicio || '';
+        const dataPesquisaFim = q.dataPesquisaFim || '';
+        const idMarca = q.idMarca || q.idMarcaPesquisa || '';
+        const idFornecedor = q.idFornecedor || q.idFornPesquisa || '';
+        const idFabricante = q.idFabricante || q.idFabPesquisa || '';
+        const idComprador = q.idComprador || q.idCompradorPesquisa || '';
+        const stSituacaoSap = q.stSituacaoSap || q.stSituacaoSAP || '';
+        const tpPedido = q.tpPedido || '';
+        const stRelacao = q.stRelacao || '';
+        const page = q.page || '';
+        const pageSize = q.pageSize || '';
 
         try {
-            
-            const apiUrl = `${url}/api/compras/lista_pedidos.xsjs?dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idFornPesquisa=${idFornecedor}&idMarcaPesquisa=${idMarca}&idpedido=${idPedido}&idFabPesquisa=${idFabricante}&idCompradorPesquisa=${idComprador}&stSituacaoSAP=${stSituacaoSap}`;
+            // Parâmetros opcionais só entram na URL quando informados (como no legado)
+            const opcionais = [
+                pageSize && `pageSize=${pageSize}`,
+                page && `page=${page}`,
+                tpPedido && `tpPedido=${tpPedido}`,
+                stRelacao && `stRelacao=${stRelacao}`,
+                stRelacao && idPedido && `idPedido=${idPedido}`,
+            ].filter(Boolean).join('&');
+
+            const apiUrl = `${url}/api/compras/lista_pedidos.xsjs?dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idFornPesquisa=${idFornecedor}&idMarcaPesquisa=${idMarca}&idpedido=${idPedido}&idFabPesquisa=${idFabricante}&idCompradorPesquisa=${idComprador}&stSituacaoSAP=${stSituacaoSap}${opcionais ? `&${opcionais}` : ''}`;
             
             const response = await axios.get(apiUrl)
             
@@ -1937,10 +1948,14 @@ class ComprasControllers {
                 value.IDPRODUTO,
                 value.IDRESPATUALIZACAO,
                 value.GRADE,
-                value.STPEDIDOPORINTEMEDIARIO
+                value.STPEDIDOPORINTEMEDIARIO,
+                value.VRPERCIPI,
+                value.VRIPI,
+                value.VRPERCENCARGOS,
+                value.VRENCARGOS
             );
-     
-          
+
+
             return res.status(200).json(response);
         } catch (error) {
             console.error("error no ComprasControllers.putDetalhePedido:", error);
@@ -2650,6 +2665,7 @@ class ComprasControllers {
             STCANCELADO,
             TPFISCAL,
             STRASCUNHO,
+            STPEDIDOPORINTEMEDIARIO,
         } = req.body;
 
         try {
@@ -2685,12 +2701,13 @@ class ComprasControllers {
                 STCANCELADO,
                 TPFISCAL,
                 STRASCUNHO,
+                STPEDIDOPORINTEMEDIARIO,
             }]);
-     
-          
+
+
             return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.postFinalizarPedido:", error);
+            console.error("error no ComprasControllers.postPedido:", error);
             throw error;
         }
     }
