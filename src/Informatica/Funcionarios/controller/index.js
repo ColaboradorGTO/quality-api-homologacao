@@ -7,7 +7,6 @@ import { inativarFuncionarioSchema } from '../schema/funcionarioInativarSchema.j
 import funcionarioSchemaPut from '../schema/index.js';
 import CriarFuncionarioSchema from '../schema/criarFuncionario.js';
 import { funcionarioDescontoSchema } from '../schema/funcionarioDescontoSchema.js';
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import { cadastroHashSchema } from "../schema/hashFuncionarioShema.js";
 
 const url = process.env.API_URL;
@@ -32,8 +31,9 @@ class FuncionarioController {
         return res.status(500).json({ message: "Erro ao buscar caixas." });
       }
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no FuncionarioController.getListaAtualizarFuncionario:", error);
+      return res.status(500).json({ error: "Erro FuncionarioController.getListaAtualizarFuncionario" });
+
     }
 
   }
@@ -55,8 +55,8 @@ class FuncionarioController {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no FuncionarioController.getListaFuncionariosLoja:", error);
+      return res.status(500).json({ error: "Erro FuncionarioController.getListaFuncionariosLoja" });
     }
 
   }
@@ -64,8 +64,8 @@ class FuncionarioController {
   async getListaVendasContigenciaIformatica(req, res) {
     let { idEmpresa, dataPesquisaInicio, dataPesquisaFim, page, pageSize } = req.query;
     idEmpresa = idEmpresa ? idEmpresa : '';
-    dataPesquisaInicio = dataPesquisaInicio ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataPesquisaFim ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     page = page ? page : '';
     pageSize = pageSize ? pageSize : '';
 
@@ -77,13 +77,13 @@ class FuncionarioController {
       return res.json(response.data);
 
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no FuncionarioController.getListaVendasContigenciaIformatica:", error);
+      return res.status(500).json({ error: "Erro FuncionarioController.getListaVendasContigenciaIformatica" });
     }
 
   }
 
-   async putCadastrarHashFuncionario(req, res) {
+  async putCadastrarHashFuncionario(req, res) {
 
     try {
       const { error, value } = cadastroHashSchema.validate(req.body, {
@@ -244,7 +244,7 @@ class FuncionarioController {
 
       return res.status(200).json(response);
     } catch (error) {
-      console.error("Erro no FuncionarioController.inativarFuncionario:", error);
+      console.error("Erro no FuncionarioController.putInativarFuncionario:", error);
       return res.status(500).json({ error: "Erro no servidor" });
     }
   }

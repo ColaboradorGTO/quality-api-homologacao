@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../utils/dataFormatada.js";
 import 'dotenv/config';
 import updateResumoOTSchema from "../schema/updateResumoOTSchema.js";
 import updateStatusDivergenciaSchema from "../schema/updateStatusDivergencia.js";
@@ -23,17 +22,17 @@ class ConferenciaCegaControllers {
         dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
         dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
 
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio)
-        dataPesquisaFim = dataFormatada(dataPesquisaFim)
+        dataPesquisaInicio = dataPesquisaInicio
+        dataPesquisaFim = dataPesquisaFim
 
         try {
 
             const response = await axios.get(`${url}/api/conferencia-cega/resumo-ordem-transferencia.xsjs?id=${idResumoOT}&idtipofiltro=${idTipoFiltro}&idEmpresaOrigem=${idEmpresaOrigem}&idEmpresaDestino=${idEmpresaDestino}&datapesqinicio=${dataPesquisaInicio}&datapesqfim=${dataPesquisaFim}`)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ConferenciaCegaControllers.getListaOrdemTransferenciaConferenciaCega:", error);
+            return res.status(500).json({ error: "Erro ConferenciaCegaControllers.getListaOrdemTransferenciaConferenciaCega" });
         }
     }
 
@@ -49,10 +48,10 @@ class ConferenciaCegaControllers {
 
             const response = await axios.get(`${url}/api/conferencia-cega/detalhe-ordem-transferencia.xsjs?id=${idResumoOT}&idtipofiltro=${idTipoFiltro}&page=${page}&pageSize=${pageSize}`)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ConferenciaCegaControllers.getDetalheOrdemTransferenciaConferenciaCega:", error);
+            return res.status(500).json({ error: "Erro ConferenciaCegaControllers.getDetalheOrdemTransferenciaConferenciaCega" });
         }
 
     }
@@ -68,8 +67,8 @@ class ConferenciaCegaControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ConferenciaCegaControllers.getListaStatusOTConfrecencia:", error);
+            return res.status(500).json({ error: "Erro ConferenciaCegaControllers.getListaStatusOTConfrecencia" });
         }
     }
 
@@ -102,7 +101,7 @@ class ConferenciaCegaControllers {
 
             console.error("Erro no ConferenciaCegaController.putStatusDivergencia:", error);
             res.status(500).json({ error: "Erro ao atualizar ot" });
-            throw error;
+
         }
     }
 
@@ -135,7 +134,7 @@ class ConferenciaCegaControllers {
 
             console.error("Erro no ConferenciaCegaController.postStatusDivergencia:", error);
             res.status(500).json({ error: "Erro ao atualizar ot" });
-            throw error;
+
         }
     }
 
@@ -193,7 +192,6 @@ class ConferenciaCegaControllers {
 
             console.error("Erro no ConferenciaCegaController.putResumoOrdemTransferencia:", error);
             res.status(500).json({ error: "Erro ao atualizar ot" });
-            throw error;
         }
     }
 

@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import axios from "axios";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import alterarVendaPagamentoSchema from '../schema/alteracaoPagamento.js';
 import atualizarVendaCancelamentoSchema from '../schema/atualizarVendaCancelamento.js';
 import { VendasServices } from '../services/index.js';
@@ -19,8 +18,8 @@ class AdmVendasControllers {
     async getRecebimentosFormaPagamento(req, res) {
         let { idMarca, idEmpresa, dataPesquisaInicio, dataPesquisaFim, idFuncionario, dsFormaPagamento, dsParcela, page, pageSize } = req.query;
         idEmpresa = idEmpresa ? idEmpresa : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         idFuncionario = idFuncionario ? idFuncionario : '';
         dsFormaPagamento = dsFormaPagamento ? dsFormaPagamento : '';
         dsParcela = dsParcela ? dsParcela : '';
@@ -43,8 +42,8 @@ class AdmVendasControllers {
     async getListaVendaTotalRecebido(req, res) {
         let { idMarca, idEmpresa, dataPesquisaInicio, dataPesquisaFim, idFuncionario, dsFormaPagamento, dsParcela, page, pageSize } = req.query;
         idEmpresa = idEmpresa ? idEmpresa : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         idFuncionario = idFuncionario ? idFuncionario : '';
         dsFormaPagamento = dsFormaPagamento ? dsFormaPagamento : '';
         dsParcela = dsParcela ? dsParcela : '';
@@ -55,8 +54,8 @@ class AdmVendasControllers {
 
             const apiUrl = `${url}/api/administrativo/venda-total-recebido-periodo.xsjs?pageSize=${pageSize}&page=${page}&idEmpresa=${idEmpresa}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idFunc=${idFuncionario}&dSFormaPag=${dsFormaPagamento}&dSParc=${dsParcela}&idEmpGrupo=${idMarca}`;
             const response = await axios.get(apiUrl)
-            
-            return res.json(response.data); // Retorna
+
+            return res.json(response.data);
         } catch (error) {
             console.error("Unable to connect to the database:", error);
             return res.status(500).json({ error: error.message });
@@ -91,8 +90,8 @@ class AdmVendasControllers {
         let { idEmpresa, idGrupo, dataPesquisaInicio, dataPesquisaFim } = req.query;
         idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
         idGrupo = Number(idGrupo) ? Number(idGrupo) : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
 
         try {
             const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?idMarca=${idGrupo}&idEmpresa=${idEmpresa}&dataFechamento=${dataPesquisaInicio}&dataFechamentoFim=${dataPesquisaFim}&status=True`
@@ -110,8 +109,8 @@ class AdmVendasControllers {
         let { idEmpresa, idGrupo, dataPesquisaInicio, dataPesquisaFim } = req.query;
         idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
         idGrupo = Number(idGrupo) ? Number(idGrupo) : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
 
         try {
             const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?idMarca=${idGrupo}&idEmpresa=${idEmpresa}&dataFechamento=${dataPesquisaInicio}&dataFechamentoFim=${dataPesquisaFim}&statusContingencia=True&status=False`
@@ -130,8 +129,8 @@ class AdmVendasControllers {
 
         idMarca = Number(idMarca) ? Number(idMarca) : '';
         idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         stCancelado = stCancelado ? stCancelado : '';
         stCanceladoWeb = stCanceladoWeb ? stCanceladoWeb : '';
         stCanceladoPDVEmitida = stCanceladoPDVEmitida ? stCanceladoPDVEmitida : '';
@@ -158,14 +157,14 @@ class AdmVendasControllers {
             idGrupo = Number(idGrupo);
             const pageSize = 100;
             const offset = (pageNumber - 1) * pageSize;
-            datapesq = dataFormatada(datapesq)
+            datapesq = datapesq ? datapesq : '';
 
             try {
                 const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?pagesize=${pageSize}&idMarca=${idGrupo}&idEmpresa=${idEmpresa}&dataFechamento=${datapesq}&dataFechamentoFim=${datapesq}&status=True`
                 const response = await axios.get(apiUrl)
 
 
-                return res.json(response.data); // Retorna
+                return res.json(response.data);
             } catch (error) {
                 console.error("Unable to connect to the database:", error);
                 throw error;
@@ -180,8 +179,8 @@ class AdmVendasControllers {
 
             const pageSize = 100;
             const offset = (pageNumber - 1) * pageSize;
-            dataPesquisaInicio = dataFormatada(dataPesquisaInicio)
-            dataPesquisaFim = dataFormatada(dataPesquisaFim)
+            dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+            dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : ''
 
             try {
                 const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?pagesize=${pageSize}&idEmpresa=${idEmpresa}&dataFechamento=${dataPesquisaInicio}&dataFechamentoFim=${dataPesquisaFim}&status=True`
@@ -229,7 +228,7 @@ class AdmVendasControllers {
                 const apiUrl = `${url}/api/dashboard/venda/resumo-venda-convenio.xsjs?pagesize=${pageSize}&idEmpresa=${idEmpresa}dataFechamento=${datapesq}&status=${statusCancelado}`
                 const response = await axios.get(apiUrl)
 
-                return res.json(response.data); // Retorna
+                return res.json(response.data);
             } catch (error) {
                 console.error("AdmVendasControllers.getResumoVendaConvenio:", error.code || '', error.message);
                 return res.status(500).json({
@@ -256,7 +255,7 @@ class AdmVendasControllers {
                 return res.status(500).json({
                     message: 'Erro interno ao buscar FinanceiroVendasControllers.getResumoVenda.',
                 });
-                
+
             }
         }
     }
@@ -284,7 +283,7 @@ class AdmVendasControllers {
             idEmpresa = Number(idEmpresa);
             const pageSize = 100;
             const offset = (pageNumber - 1) * pageSize;
-            datapesq = dataFormatada(datapesq)
+            datapesq = datapesq ? datapesq : '';
             try {
                 const apiUrl = `${url}/api/dashboard/venda/resumo-venda-convenio-desconto.xsjs?pagesize=${pageSize}&idEmpresa=${idEmpresa}&offset=${offset}&dataFechamento=${datapesq}`
                 const response = await axios.get(apiUrl)
@@ -306,8 +305,8 @@ class AdmVendasControllers {
 
         idMarca = Number(idMarca) ? Number(idMarca) : '';
         idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         stCancelado = stCancelado ? stCancelado : '';
         stCanceladoWeb = stCanceladoWeb ? stCanceladoWeb : '';
         stCanceladoPDVEmitida = stCanceladoPDVEmitida ? stCanceladoPDVEmitida : '';
@@ -318,7 +317,7 @@ class AdmVendasControllers {
             const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?idMarca=${idMarca}&idEmpresa=${idEmpresa}&dataFechamento=${dataPesquisaInicio}&dataFechamentoFim=${dataPesquisaFim}&status=${stCancelado}&stCanceladoWeb=${stCanceladoWeb}&stCanceladoPDVEmitida=${stCanceladoPDVEmitida}&stCanceladoApos30Min=${stCanceladoApos30Min}&stCanceladoPDVEmTela=${stCanceladoPDVEmTela}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaCanceladaWeb", error);
             return res.status(500).json({
@@ -334,8 +333,8 @@ class AdmVendasControllers {
 
         idMarca = Number(idMarca) ? Number(idMarca) : '';
         idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         stCancelado = stCancelado ? stCancelado : '';
         stCanceladoWeb = stCanceladoWeb ? stCanceladoWeb : '';
         stCanceladoPDVEmitida = stCanceladoPDVEmitida ? stCanceladoPDVEmitida : '';
@@ -346,7 +345,7 @@ class AdmVendasControllers {
             const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?idMarca=${idMarca}&idEmpresa=${idEmpresa}&dataFechamento=${dataPesquisaInicio}&dataFechamentoFim=${dataPesquisaFim}&status=${stCancelado}&stCanceladoWeb=${stCanceladoWeb}&stCanceladoPDVEmitida=${stCanceladoPDVEmitida}&stCanceladoApos30Min=${stCanceladoApos30Min}&stCanceladoPDVEmTela=${stCanceladoPDVEmTela}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaCanceladaEmitidaPDV", error);
             return res.status(500).json({
@@ -361,8 +360,8 @@ class AdmVendasControllers {
         let { cpfCliente, dataPesquisaInicio, dataPesquisaFim } = req.query;
 
         cpfCliente = cpfCliente ? cpfCliente : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
 
         try {
             const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?pageSize=1000&cpfCliente=${cpfCliente}&dataFechamento=${dataPesquisaInicio}&dataFechamentoFim=${dataPesquisaFim}`
@@ -385,8 +384,8 @@ class AdmVendasControllers {
             idEmpresa = Number(idEmpresa);
             const pageSize = 100;
             const offset = (pageNumber - 1) * pageSize;
-            dataPesquisaInicio = dataFormatada(dataPesquisaInicio)
-            dataPesquisaFim = dataFormatada(dataPesquisaFim)
+            dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+            dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
 
             try {
                 const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?pagesize=${pageSize}&status=False&idEmpresa=${idEmpresa}&dataFechamento=${dataPesquisaInicio}&dataFechamentoFim=${dataPesquisaFim}`
@@ -407,9 +406,9 @@ class AdmVendasControllers {
         let { idEmpresa, dataFechamento, dataFechamentoFim, page, pageSize } = req.query;
 
         idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
-        
-        dataFechamento = dataFormatada(dataFechamento) ? dataFechamento : '';
-        dataFechamentoFim = dataFormatada(dataFechamentoFim) ? dataFechamentoFim : '';
+
+        dataFechamento = dataFechamento ? dataFechamento : '';
+        dataFechamentoFim = dataFechamentoFim ? dataFechamentoFim : '';
         page = page ? page : '';
         pageSize = pageSize ? pageSize : '';
 
@@ -417,7 +416,7 @@ class AdmVendasControllers {
             const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?page=${page}&pagesize=${pageSize}&status=False&idEmpresa=${idEmpresa}&dataFechamento=${dataFechamento}&dataFechamentoFim=${dataFechamentoFim}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaAtivaAction", error);
             return res.status(500).json({
@@ -430,8 +429,8 @@ class AdmVendasControllers {
 
         idEmpresa = idEmpresa ? Number(idEmpresa) : '';
         idGrupo = idGrupo ? Number(idGrupo) : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         byId = byId ? byId : '';
         page = page ? page : '';
         pageSize = pageSize ? pageSize : '';
@@ -441,7 +440,7 @@ class AdmVendasControllers {
             const apiUrl = `${url}/api/administrativo/venda-vendedor.xsjs?idGrupo=${idGrupo}&idEmpresa=${idEmpresa}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&uf=${uf}&page=${page}&pageSize=${pageSize}&byId=${byId}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaAtivaAction", error);
             return res.status(500).json({
@@ -472,7 +471,7 @@ class AdmVendasControllers {
         try {
             const apiUrl = `${url}/api/administrativo/venda-ativa.xsjs?cpfCliente=${cpfCliente}&ufVenda=${ufVenda}&idMarca=${idGrupo}&idEmpresa=${idEmpresa}&dataFechamento=${dataPesquisaInicio}&dataFechamentoFim=${dataPesquisaFim}&statusContingencia=${statusContingencia}&status=${statusCancelado}&stCanceladoWeb=${statusCanceladoWeb}&stCanceladoPDVEmitida=${stCanceladoPDVEmitida}&stCanceladoApos30Min=${statusCanceladoDepois30Minutos}&stCanceladoPDVEmTela=${stCanceladoPDVEmTela}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-            
+
 
             return res.json(response.data);
         } catch (error) {
@@ -517,8 +516,8 @@ class AdmVendasControllers {
         idEmpresa = idEmpresa ? Number(idEmpresa) : '';
         idMarca = idMarca ? Number(idMarca) : '';
         const numPage = 100;
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         descontoFuncionario = descontoFuncionario ? descontoFuncionario : '';
         dsmotdesc = dsmotdesc ? dsmotdesc : '';
 
@@ -526,7 +525,7 @@ class AdmVendasControllers {
             const apiUrl = `${url}/api/administrativo/desconto-motivo-vendas.xsjs?idMarca=${idMarca}&idEmpresa=${idEmpresa}&dataInicial=${dataPesquisaInicio}&dataFinal=${dataPesquisaFim}&dsmotdesc=${dsmotdesc}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro interno ao buscar FinanceiroVendasControllers.getVendaConvenio", error);
             return res.status(500).json({
@@ -552,7 +551,7 @@ class AdmVendasControllers {
         try {
 
             const apiUrl = `${url}/api/venda/lista-venda-cliente.xsjs?id=${idVenda}&dtInicio=${dataPesquisaInicio}&dtFim=${dataPesquisaFim}&idSubgrupoEmpresarial=${idSubGrupoEmpresarial}&idEmpresa=${idEmpresa}&cpfouIdVenda=${cpfOUidVenda}&nnf=${nnf}&serie=${serie}&pageSize=${pageSize}&page=${page}`;
-            
+
             const response = await axios.get(apiUrl)
 
             return res.json(response.data);

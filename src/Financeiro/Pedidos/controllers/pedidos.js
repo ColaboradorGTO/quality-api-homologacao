@@ -12,7 +12,7 @@ class PedidosControllers {
     idFornecedor = idFornecedor ? idFornecedor : '';
     idMarca = idMarca ? idMarca : '';
     idPedido = idPedido ? idPedido : '';
-  
+
     try {
 
       const apiUrl = `${url}/api/financeiro/pedidos_compra.xsjs?pageSize=${pageSize}&page=${page}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idFornPesquisa=${idFornecedor}&idMarcaPesquisa=${idMarca}&idpedido=${idPedido}`
@@ -20,16 +20,18 @@ class PedidosControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+
+      console.error("Erro no PedidosControllers.getListaPedidosCompras:", error);
+      return res.status(500).json({ error: "Erro PedidosControllers.getListaPedidosCompras" });
     }
   }
+
   async getListaPedidosFinanceiro(req, res) {
     let { idPedido, page, pageSize } = req.query;
-      idPedido = idPedido ? idPedido : '';
-      page = page ? page : '';
-      pageSize = pageSize ? pageSize : '';
-  
+    idPedido = idPedido ? idPedido : '';
+    page = page ? page : '';
+    pageSize = pageSize ? pageSize : '';
+
     try {
 
       const apiUrl = `${url}/api/financeiro/lista_pedidos.xsjs?idpedido=${idPedido}&pageSize=${pageSize}&page=${page}`
@@ -38,7 +40,7 @@ class PedidosControllers {
       return res.json(response.data);
     } catch (error) {
       console.error("Erro no PedidosControllers.getListaPedidosFinanceiro:", error);
-      throw error;
+      return res.status(500).json({ error: "Erro PedidosControllers.getListaPedidosFinanceiro" });
     }
   }
 }

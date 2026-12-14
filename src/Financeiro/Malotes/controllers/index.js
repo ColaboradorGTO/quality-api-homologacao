@@ -1,7 +1,6 @@
 import { MaloteClient } from "../client/index.js";
 import { MaloteService } from "../services/index.js";
 import maloteSchema from "../schema/index.js";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import axios from "axios";
 import criarMaloteLojaSchema from "../schema/criarMaloteLojaSchema.js";
 
@@ -17,10 +16,10 @@ export class MaloteFinanceiroController {
     idEmpresa = idEmpresa ? idEmpresa : '';
     idMalote = idMalote ? idMalote : '';
     idHistoricoMalote = idHistoricoMalote ? idHistoricoMalote : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
-    dataConferenciaInicio = dataFormatada(dataConferenciaInicio) ? dataFormatada(dataConferenciaInicio) : '';
-    dataConferenciaFim = dataFormatada(dataConferenciaFim) ? dataFormatada(dataConferenciaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
+    dataConferenciaInicio = dataConferenciaInicio ? dataConferenciaInicio : '';
+    dataConferenciaFim = dataConferenciaFim ? dataConferenciaFim : '';
     page = page ? page : '';
     pageSize = pageSize ? pageSize : '';
 
@@ -29,8 +28,9 @@ export class MaloteFinanceiroController {
       const response = await axios.get(apiUrl)
       return res.json(response.data);
     } catch (error) {
-      console.error("Erro no FinanceiroControllers.getListasHistoricosMalotes verifique se os parâmetros estão sendo preenchidos:", error);
-      throw error;
+
+      console.error("Erro no MaloteFinanceiroController.getListasHistoricosMalotes:", error);
+      return res.status(500).json({ error: "Erro MaloteFinanceiroController.getListasHistoricosMalotes" });
     }
   }
 
@@ -50,8 +50,9 @@ export class MaloteFinanceiroController {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Erro no FinanceiroControllers.getListaPendenciasMalotes verifique se os parâmetros estão sendo preenchidos:", error);
-      throw error;
+      console.error("Erro no MaloteFinanceiroController.getListaPendenciasMalotes:", error);
+      return res.status(500).json({ error: "Erro MaloteFinanceiroController.getListaPendenciasMalotes" });
+
     }
   }
 
@@ -62,11 +63,11 @@ export class MaloteFinanceiroController {
     idMalote = idMalote ? idMalote : '';
     statusMalote = statusMalote ? statusMalote : '';
     pendenciaMalote = pendenciaMalote ? pendenciaMalote : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     idMarca = idMarca ? idMarca : '';
-    dataConferenciaInicio = dataFormatada(dataConferenciaInicio) ? dataFormatada(dataConferenciaInicio) : '';
-    dataConferenciaFim = dataFormatada(dataConferenciaFim) ? dataFormatada(dataConferenciaFim) : '';
+    dataConferenciaInicio = dataConferenciaInicio ? dataConferenciaInicio : '';
+    dataConferenciaFim = dataConferenciaFim ? dataConferenciaFim : '';
     page = page ? page : '';
     pageSize = pageSize ? pageSize : '';
 
@@ -78,10 +79,8 @@ export class MaloteFinanceiroController {
       return res.json(response.data);
 
     } catch (error) {
-      console.error("Erro no FinanceiroControllers.getListasMalotes verifique se os parâmetros estão sendo preenchidos:", error);
-      return res.status(500).json({
-        message: 'Erro interno ao buscar FinanceiroControllers.getListasMalotes',
-      });
+      console.error("Erro no MaloteFinanceiroController.getListasMalotesLojas:", error);
+      return res.status(500).json({ error: "Erro MaloteFinanceiroController.getListasMalotesLojas" });
     }
   }
 
@@ -108,7 +107,7 @@ export class MaloteFinanceiroController {
       const response = await axios.get(apiUrl);
       return res.json(response.data);
     } catch (error) {
-      console.error("Erro no GerenciaControllers.getListaMalortesPorLoja verifique se os parâmetros estão sendo preenchidos:", error);
+      console.error("Erro no MaloteFinanceiroController.getListaPendenciasMalotes verifique se os parâmetros estão sendo preenchidos:", error);
       return res.status(500).json({ error: "Erro ao conectar ao banco de dados." });
     }
   }
@@ -136,7 +135,7 @@ export class MaloteFinanceiroController {
       return res.json(response.data);
 
     } catch (error) {
-      console.error("Erro no GerenciaControllers.getDetalhesMalortesPorLoja verifique se os parâmetros estão sendo preenchidos:", error);
+      console.error("Erro no MaloteFinanceiroController.getDetalhesMalortesPorLoja verifique se os parâmetros estão sendo preenchidos:", error);
       return res.status(500).json({ error: "Erro ao conectar ao banco de dados." });
     }
   }

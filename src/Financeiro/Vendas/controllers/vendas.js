@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import 'dotenv/config';
 import { VendasServices } from "../service/vendasService.js";
 import { VendasClient } from "../client/vendasClient.js";
@@ -45,7 +44,7 @@ class FinanceiroVendasControllers {
     } catch (error) {
       console.error("FinanceiroVendasControllers.getListaVendasDigital:", error.code || '', error.message);
       return res.status(500).json({
-          message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasDigital.',
+        message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasDigital.',
       });
     }
   }
@@ -53,8 +52,8 @@ class FinanceiroVendasControllers {
   async getListaVendasDigitalMarca(req, res) {
     let { idEmpresa, dataPesquisaInicio, dataPesquisaFim, page, pageSize } = req.query;
     idEmpresa = idEmpresa ? idEmpresa : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     page = page ? page : '';
     pageSize = pageSize ? pageSize : '';
     try {
@@ -65,7 +64,7 @@ class FinanceiroVendasControllers {
     } catch (error) {
       console.error("FinanceiroVendasControllers.getListaVendasDigitalMarca:", error.code || '', error.message);
       return res.status(500).json({
-          message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasDigitalMarca.',
+        message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasDigitalMarca.',
       });
     }
 
@@ -77,8 +76,8 @@ class FinanceiroVendasControllers {
     try {
       idGrupo = idGrupo ? idGrupo : '';
       idLoja = idLoja ? idLoja : '';
-      dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-      dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+      dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+      dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
       page = page ? page : '';
       pageSize = pageSize ? pageSize : '';
       const apiUrl = `${url}/api/financeiro/venda-conciliacao.xsjs?page=${page}&idGrupo=${idGrupo}&dtInicio=${dataPesquisaInicio}&dtFim=${dataPesquisaFim}&idLoja=${idLoja}`
@@ -88,7 +87,7 @@ class FinanceiroVendasControllers {
     } catch (error) {
       console.error("FinanceiroVendasControllers.getListaVendasConciliar:", error.code || '', error.message);
       return res.status(500).json({
-          message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasConciliar.',
+        message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasConciliar.',
       });
     }
 
@@ -107,7 +106,7 @@ class FinanceiroVendasControllers {
     } catch (error) {
       console.error("FinanceiroVendasControllers.getListaVendasTotal:", error.code || '', error.message);
       return res.status(500).json({
-          message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasTotal.',
+        message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasTotal.',
       });
     }
   }
@@ -129,7 +128,7 @@ class FinanceiroVendasControllers {
     } catch (error) {
       console.error("FinanceiroVendasControllers.getListaRemessaVendas:", error.code || '', error.message);
       return res.status(500).json({
-          message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaRemessaVendas.',
+        message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaRemessaVendas.',
       });
     }
 
@@ -150,7 +149,7 @@ class FinanceiroVendasControllers {
     } catch (err) {
       console.error("FinanceiroVendasControllers.getListaVendasPagamentos:", error.code || '', error.message);
       return res.status(500).json({
-          message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasPagamentos.',
+        message: 'Erro interno ao buscar FinanceiroVendasControllers.getListaVendasPagamentos.',
       });
     }
   }
@@ -160,8 +159,8 @@ class FinanceiroVendasControllers {
 
     try {
       idMarca = Number(idMarca) ? Number(idMarca) : '';
-      dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-      dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+      dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+      dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
       pageSize = pageSize ? pageSize : '';
       page = page ? page : '';
 
@@ -183,8 +182,8 @@ class FinanceiroVendasControllers {
       idMarca = Number(idMarca) ? Number(idMarca) : '';
       idLoja = idLoja ? idLoja : '';
       empresaLista = empresaLista ? empresaLista : '';
-      dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-      dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+      dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+      dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
       page = page ? page : '';
       pageSize = pageSize ? pageSize : '';
       const apiUrl = `${url}/api/financeiro/venda-pix-consolidado-loja.xsjs?pageSize=${pageSize}&idMarca=${idMarca}&idLoja=${idLoja}&empresasList=${empresaLista}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&page=${page}`
@@ -246,8 +245,8 @@ class FinanceiroVendasControllers {
     let { idEmpresa, dataPesquisaInicio, dataPesquisaFim, pageSize, page } = req.query;
 
     idEmpresa = idEmpresa ? idEmpresa : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     page = page ? page : '';;
     pageSize = pageSize ? pageSize : '';
 
@@ -266,8 +265,8 @@ class FinanceiroVendasControllers {
     let { idEmpresa, dataPesquisaInicio, dataPesquisaFim, pageSize, page } = req.query;
 
     idEmpresa = idEmpresa ? idEmpresa : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     page = page ? page : '';;
     pageSize = pageSize ? pageSize : '';
 
@@ -296,8 +295,8 @@ class FinanceiroVendasControllers {
     try {
       const apiUrl = `${url}/api/financeiro/venda-marca-periodo.xsjs?idMarca=${idMarca}&idLoja=${idEmpresa}&idLojasPesq=${idLojaPesquisa}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&page=${page}&pageSize=${pageSize}`
       const response = await axios.get(apiUrl)
-     
-     
+
+
       return res.json(response.data);
     } catch (error) {
       console.error("VendasControllers.getListaVendasMarca:", error.code || '', error.message);
@@ -410,8 +409,8 @@ class FinanceiroVendasControllers {
 
     if (!isNaN(idMarca)) {
       idMarca = Number(idMarca);
-      dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-      dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+      dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+      dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
       page = page ? page : '';
       pageSize = pageSize ? pageSize : '';
       try {
@@ -435,8 +434,8 @@ class FinanceiroVendasControllers {
       idMarca = Number(idMarca);
       const pageSize = 100;
       const offset = (pageNumber - 1) * pageSize;
-      dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-      dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+      dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+      dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
       idLoja = idLoja ? idLoja : '';
       idLojaPesquisa = idLojaPesquisa ? idLojaPesquisa : '';
       try {
@@ -457,8 +456,8 @@ class FinanceiroVendasControllers {
 
 
     idEmpresa = idEmpresa ? idEmpresa : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     nomeTef = nomeTef ? nomeTef : '';
     nomeAutorizador = nomeAutorizador ? nomeAutorizador : '';
     numeroParcelas = numeroParcelas ? numeroParcelas : '';
@@ -478,7 +477,7 @@ class FinanceiroVendasControllers {
   async getListaVendasResumidaFinanceiro(req, res) {
     let { dataPesquisa } = req.query;
     const pageSize = 100;
-    dataPesquisa = dataFormatada(dataPesquisa)
+    dataPesquisa = dataPesquisa
 
     try {
       const apiUrl = `${url}/api/financeiro/venda-total.xsjs?dataPesquisa=${dataPesquisa}`
@@ -514,7 +513,7 @@ class FinanceiroVendasControllers {
         value.STCONFERIDO,
         value.DATA_COMPENSACAO,
         value.IDVENDA
-  
+
       );
 
       return res.status(200).json(response);

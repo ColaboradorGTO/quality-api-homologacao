@@ -1,7 +1,6 @@
 import axios from "axios";
 import { BalancoClient } from '../client/index.js'
 import { BalancoServices } from '../services/index.js'
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import updateBalancoConsolidadoSchema from '../schema/confirmarConsolidarBalanco.js';
 import updateDetalheBalancoAvulsoSchema from '../schema/atualizarDetalheBalancoAvulso.js';
 import atualizarConsolidarBalancoSchema from "../schema/atualizarConsolidarBalanco.js";
@@ -21,8 +20,8 @@ class AdmBalancoControllers {
 
         idEmpresa = idEmpresa ? Number(idEmpresa) : '';
         dsDescricao = dsDescricao ? dsDescricao : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : ''
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : ''
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : ''
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : ''
         page = page ? Number(page) : '';
         pageSize = pageSize ? Number(pageSize) : '';
 
@@ -48,7 +47,6 @@ class AdmBalancoControllers {
         pageSize = pageSize ? pageSize : '';
 
         try {
-            //http://164.152.245.77:8000/quality/concentrador/api/administrativo/coletor-balanco.xsjs?page=2&idEmpresa=1&idresumo=1720
             const apiUrl = `${url}/api/administrativo/coletor-balanco.xsjs?idresumo=${idResumo}&idempresa=${idEmpresa}&descProduto=${descricaoProduto}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
 
@@ -152,8 +150,8 @@ class AdmBalancoControllers {
 
         idEmpresa = idEmpresa ? idEmpresa : '';
         const numPage = 100;
-        dataPesqInicio = dataFormatada(dataPesqInicio) ? dataPesqInicio : '';
-        dataPesqFim = dataFormatada(dataPesqFim) ? dataPesqFim : '';
+        dataPesqInicio = dataPesqInicio ? dataPesqInicio : '';
+        dataPesqFim = dataPesqFim ? dataPesqFim : '';
         descricao = descricao ? descricao : '';
 
         try {
@@ -350,9 +348,9 @@ class AdmBalancoControllers {
                 STATIVO
             }]);
 
-            
+
             return res.status(200).json(response.data);
-        } catch(error) {
+        } catch (error) {
             console.error("Erro no AdmBalancoControllers.atualizarStatusBalanco")
             throw error;
         }

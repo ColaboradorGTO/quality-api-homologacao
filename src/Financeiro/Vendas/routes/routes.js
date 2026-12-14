@@ -27,5 +27,4 @@ VendasRoutes.get('/resumoVendaFinanceiro', FinanceiroVendasControllers.getListaV
 VendasRoutes.put('/venda-pix-status-conferido', FinanceiroVendasControllers.putListaVendaPixStatusConferido)
 
 
-
 export default VendasRoutes;

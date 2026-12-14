@@ -1,18 +1,18 @@
-
-import { DepositoService } from "../services/index.js";
-import { ServiceLayerClient } from "../client/index.js";
-const sapClient = new ServiceLayerClient(process.env.API_URL);
-const depositoService = new DepositoService(sapClient);
 import axios from "axios";
 import 'dotenv/config';
+import { DepositoService } from "../services/index.js";
+import { ServiceLayerClient } from "../client/index.js";
+
+const sapClient = new ServiceLayerClient(process.env.API_URL);
+const depositoService = new DepositoService(sapClient);
 const url = process.env.API_URL;
 
 class ServiceLayerControllers {
     async postMigrarProdutoAvulso(req, res) {
         try {
-          
+
             let { IDDETALHEPRODUTOPEDIDO } = req.body;
-   
+
             const response = await axios.post(`${url}/api/service-layer/pedido-compra/por-codigo/produtos-avulso.xsjs?codProdAvulso=${IDDETALHEPRODUTOPEDIDO}`)
 
             return res.status(200).json(response.data);
@@ -23,17 +23,17 @@ class ServiceLayerControllers {
     }
 
     async postDepositoIntegrarNoSAP(req, res) {
-        
+
         try {
 
             let { IDDEPOSITOLOJA } = req.body;
 
-     
-            
+
+
             const response = await axios.post(`${url}/api/service-layer/deposito/jobs/depositos-integracao.xsjs?`, [{
                 IDDEPOSITOLOJA
             }])
-          
+
             res.status(200).json(response.data);
         } catch (error) {
             console.error('Erro ao integrar depósito no SAP:', error);
@@ -43,9 +43,9 @@ class ServiceLayerControllers {
 
     async postVoucher(req, res) {
         try {
-          
+
             let { } = req.body;
-   
+
             const response = await axios.post(`${url}/api/service-layer/devolucao/devolucao-produtos-voucher-nova/jobs/gerar-devolucao-rotina-completa.xsjs`)
 
             return res.status(200).json(response.data);
@@ -57,10 +57,10 @@ class ServiceLayerControllers {
 
     async postIntegrarAdiantamentoSalarial(req, res) {
         try {
-          
+
             let { IDADIANTAMENTOSALARIO, IDFUNCIONARIO } = req.body;
-   
-          
+
+
             const response = await axios.post(`${url}/api/service-layer/adiantamento-salarial/jobs/adiantamentos-salariais-integracao.xsjs`, [{
                 IDADIANTAMENTOSALARIO,
                 IDFUNCIONARIO,
@@ -75,9 +75,9 @@ class ServiceLayerControllers {
 
     async postIntegrarQuebraCaixaSAP(req, res) {
         try {
-          
+
             let { IDQUEBRACAIXA, IDFUNCIONARIO } = req.body;
-   
+
             const response = await axios.post(`${url}/api/service-layer/quebra-caixa/jobs/quebras-de-caixas-integracao.xsjs`, [{
                 IDQUEBRACAIXA,
                 IDFUNCIONARIO,
@@ -92,9 +92,9 @@ class ServiceLayerControllers {
 
     async postIntegrarPagamentoPixSAP(req, res) {
         try {
-          
+
             let { IDVENDAPAGAMENTO } = req.body;
-   
+
             const response = await axios.post(`${url}/api/service-layer/pagamentos/jobs/pix-integracao.xsjs`, [{
                 IDVENDAPAGAMENTO,
             }])
@@ -108,14 +108,14 @@ class ServiceLayerControllers {
 
     async postIntegrarDespesaSAP(req, res) {
         try {
-          
+
             let { IDDESPESASLOJA, IDFUNCIONARIO } = req.body;
-   
+
             const response = await axios.post(`${url}/api/service-layer/despesa/jobs/despesas-integracao.xsjs`, [{
                 IDDESPESASLOJA,
                 IDFUNCIONARIO,
             }])
- 
+
             console.log(response.data, 'response')
             return res.status(200).json(response.data);
         } catch (error) {
@@ -123,12 +123,12 @@ class ServiceLayerControllers {
             return res.status(400).json({ error: error.message });
         }
     }
-    
+
     async postMigrarProdutoSAP(req, res) {
         try {
-          
+
             let { IDRESUMOPEDIDO } = req.body;
-   
+
             const response = await axios.post(`${url}/api/service-layer/pedido-compra/por-codigo/incluir-atualizar/produtos.xsjs`, [{
                 IDRESUMOPEDIDO
             }])
@@ -139,12 +139,12 @@ class ServiceLayerControllers {
             return res.status(400).json({ error: error.message });
         }
     }
-   
+
     async postMigrarPedidoSAP(req, res) {
         try {
-          
+
             let { IDRESUMOPEDIDO } = req.body;
-   
+
             const response = await axios.post(`${url}/api/service-layer/pedido-compra/por-codigo/pedido-compra.xsjs`, [{
                 IDRESUMOPEDIDO
             }])

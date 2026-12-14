@@ -1,4 +1,3 @@
-
 import axios from "axios";
 import 'dotenv/config';
 const url = process.env.API_URL;
@@ -6,7 +5,6 @@ const url = process.env.API_URL;
 class EstabelecimentoControllers {
   async getListaEstabelecimentos(req, res) {
     let { idGrupo, idEstabelecimento, idEmpresa, page, pageSize } = req.query;
-
 
     pageSize = pageSize ? pageSize : ''
     page = page ? page : '';
@@ -18,10 +16,9 @@ class EstabelecimentoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no EstabelecimentoControllers.getListaEstabelecimentos:", error);
+      return res.status(500).json({ error: "Erro EstabelecimentoControllers.getListaEstabelecimentos" });
     }
-
   }
 }
 

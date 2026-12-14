@@ -9,7 +9,6 @@ import 'dotenv/config';
 import schemaAdiantamentoStatus from "../schema/schemaAdiantamentoStatus.js";
 import { AdiantamentoService } from '../service/serviceAdiantamento.js';
 import { AdiantamentosClient } from '../client/adiantamentoClient.js';
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import schemaFecharCaixaZerado from "../schema/schemaFecharCaixaZerado.js";
 import schemaAtualizarAdiantamentoDepartamento  from "../schema/atualizarAdiantamentoDepartamento.js";
 import schemaCriarAdiantamentoDepartamento from "../schema/criarAdiantamentoDepartamento.js";
@@ -44,8 +43,8 @@ class AdiantamentosControllers {
     let { idMarca, dataPesquisaInicio, dataPesquisaFim, idLoja, idLojaPesquisa, page, pageSize } = req.query;
 
     idMarca = idMarca ? idMarca : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     idLoja = idLoja ? idLoja : '';
     idLojaPesquisa = idLojaPesquisa ? idLojaPesquisa : '';
     page = page ? page : '';
@@ -89,8 +88,8 @@ class AdiantamentosControllers {
     let { idEmpresa, idMarca, dataPesquisaInicio, dataPesquisaFim, page, pageSize } = req.query;
     idEmpresa = idEmpresa ? idEmpresa : '';
     idMarca = idMarca ? idMarca : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     page = page ? page : ''
     pageSize = pageSize ? pageSize : ''
     try {

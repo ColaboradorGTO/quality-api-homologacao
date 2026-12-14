@@ -26,8 +26,8 @@ class MetasControllers {
             
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+             console.error("Erro no MetasControllers.getListaMetasGrupo:", error);
+            return res.status(500).json({ error: "Erro MetasControllers.getListaMetasGrupo" });
         }
 
     }

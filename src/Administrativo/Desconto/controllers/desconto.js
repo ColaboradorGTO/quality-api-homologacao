@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import 'dotenv/config';
 const url = process.env.API_URL;
 
@@ -9,8 +8,8 @@ class AdmDescontoControllers {
 
         idEmpresa = idEmpresa ? Number(idEmpresa) : '';
         idGrupo = idGrupo ? Number(idGrupo) : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         dsMotivoDesc = dsMotivoDesc ? dsMotivoDesc : '';
         page = page ? page : '';
         pageSize = pageSize ? pageSize : '';

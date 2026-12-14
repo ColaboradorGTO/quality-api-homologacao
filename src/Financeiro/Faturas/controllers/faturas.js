@@ -14,7 +14,6 @@ const url = process.env.API_URL;
 const faturaClient = new FaturaClient(url);
 const faturaService = new FaturaService(faturaClient);
 
-
 class FaturasControllers {
   async getListaFaturasPixPeriodo(req, res) {
     let { idMarca, dataPesquisaInicio, dataPesquisaFim, idLojaPesquisa, empresaLista, page, pageSize } = req.query;
@@ -32,8 +31,9 @@ class FaturasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no FaturasControllers.getListaFaturasPixPeriodo:", error);
+      return res.status(500).json({ error: "Erro FaturasControllers.getListaFaturasPixPeriodo" });
+
     }
   }
 
@@ -53,8 +53,9 @@ class FaturasControllers {
 
       return res.json(response);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+       console.error("Erro no FaturasControllers.getListaFaturasPixConsolidado2:", error);
+      return res.status(500).json({ error: "Erro FaturasControllers.getListaFaturasPixConsolidado2" });
+
     }
   }
 
@@ -76,8 +77,8 @@ class FaturasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Erro no FaturasController.getDetalheFaturaFinanceiro:", error);
-      throw error;
+      console.error("Erro no FaturasControllers.getDetalheFaturaFinanceiro:", error);
+      return res.status(500).json({ error: "Erro FaturasControllers.getDetalheFaturaFinanceiro" });
     }
   }
 
@@ -99,8 +100,8 @@ class FaturasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+       console.error("Erro no FaturasControllers.getListaVendaFaturaPixPeriodo:", error);
+      return res.status(500).json({ error: "Erro FaturasControllers.getListaVendaFaturaPixPeriodo" });
     }
   }
 
@@ -121,8 +122,8 @@ class FaturasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no FaturasControllers.getListaVendaFaturaPixPeriodoCompensacao:", error);
+      return res.status(500).json({ error: "Erro FaturasControllers.getListaVendaFaturaPixPeriodoCompensacao" });
     }
   }
 
@@ -143,8 +144,8 @@ class FaturasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+     console.error("Erro no FaturasControllers.getListaFaturaPixConsolidadoLoja:", error);
+      return res.status(500).json({ error: "Erro FaturasControllers.getListaFaturaPixConsolidadoLoja" });
     }
   }
 
@@ -163,8 +164,8 @@ class FaturasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Erro no FaturasController.getPreviaFaturasConsolidadas:", error);
-      throw error;
+      console.error("Erro no FaturasControllers.getPreviaFaturasConsolidadas:", error);
+      return res.status(500).json({ error: "Erro FaturasControllers.getPreviaFaturasConsolidadas" });
     }
 
   }
@@ -185,13 +186,13 @@ class FaturasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Erro no FaturasController.getConsolidacaoFaturas:", error);
-      throw error;
+     console.error("Erro no FaturasControllers.getConsolidacaoFaturas:", error);
+      return res.status(500).json({ error: "Erro FaturasControllers.getConsolidacaoFaturas" });
     }
 
   }
- 
-   async postConsolidacaoFaturaSAP(req, res) {
+
+  async postConsolidacaoFaturaSAP(req, res) {
 
     try {
       const { error, value } = schemaCriarConsolidacaoFaturaSAP.validate(req.body, {
@@ -214,10 +215,10 @@ class FaturasControllers {
         value.IDS_CONSOLIDACOES,
         value.IDFUNCIONARIO
       );
-      
+
       return res.status(200).json(response);
     } catch (error) {
-      console.log('Erro no FaturasControllers.postConsolidacaoFatura', error);
+      console.log('Erro no FaturasControllers.postConsolidacaoFaturaSAP', error);
       return res.status(500).json({ message: 'Erro no FaturasControllers.postConsolidacaoFaturaSAP' });
 
     }
@@ -246,7 +247,7 @@ class FaturasControllers {
         value.IDEMPRESA,
         value.DTPROCESSAMENTO,
         value.QTDTOTALFATURAS,
-        value.VRTOTALRECEBIDO,  
+        value.VRTOTALRECEBIDO,
         value.IDFUNCIONARIO
       );
 
@@ -261,7 +262,7 @@ class FaturasControllers {
       return res.status(200).json(response);
     } catch (error) {
       console.log('Erro no FaturasControllers.postConsolidacaoFatura', error);
-      return res.status(500).json({ message: 'Erro no FaturasControllers.putConsolidacaoFatura' });
+      return res.status(500).json({ message: 'Erro no FaturasControllers.postConsolidacaoFatura' });
 
     }
   }

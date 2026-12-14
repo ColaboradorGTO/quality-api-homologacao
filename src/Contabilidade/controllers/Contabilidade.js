@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../utils/dataFormatada.js";
 import 'dotenv/config';
 import { ContabilidadeClient } from "../client/index.js";
 import { ContabilidadeServices } from "../service/index.js";
@@ -11,8 +10,6 @@ import updateNcmExececaoSchema from "../schema/updateNcmExececaoSchema.js";
 import createNcmExcecaoSchema from "../schema/createNcmExcecaoSchema.js";
 import ncmExcecaoItemSchema from "../schema/createNcmExcecaoSchema.js";
 const url = process.env.API_URL;
-// const url = process.env.API_URL_HML;
-
 
 const contabilidadeClient = new ContabilidadeClient(url)
 const contabilidadeService = new ContabilidadeServices(contabilidadeClient);
@@ -34,8 +31,8 @@ class ContabilidadeControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ContabilidadeControllers.getListaVendasContigencia:", error);
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getListaVendasContigencia" });
     }
   }
 
@@ -53,8 +50,8 @@ class ContabilidadeControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ContabilidadeControllers.getListaDetalheVendasContigencia:", error);
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getListaDetalheVendasContigencia" });
     }
   }
 
@@ -70,8 +67,8 @@ class ContabilidadeControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ContabilidadeControllers.getListaPagamentoVendasContigencia:", error);
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getListaPagamentoVendasContigencia" });
     }
   }
 
@@ -93,8 +90,8 @@ class ContabilidadeControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ContabilidadeControllers.getListaVendasEstoqueComercial:", error);
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getListaVendasEstoqueComercial" });
     }
   }
 
@@ -115,8 +112,8 @@ class ContabilidadeControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ContabilidadeControllers.getBuscarProdutos:", error);
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getBuscarProdutos" });
     }
   }
 
@@ -146,7 +143,7 @@ class ContabilidadeControllers {
       return res.json(response.data);
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.getListaVendasPeriodo:", error);
-      throw error;
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getListaVendasPeriodo" });
     }
   }
 
@@ -172,7 +169,7 @@ class ContabilidadeControllers {
       return res.json(response.data);
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.getListaVendasPeriodoConsolidado:", error);
-      throw error;
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getListaVendasPeriodoConsolidado" });
     }
   }
 
@@ -191,8 +188,8 @@ class ContabilidadeControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Erro no ContabilidadeControllers.getAllEmpresas:", error);
-      throw error;
+      console.error("Erro no ContabilidadeControllers.getTodasEmpresas:", error);
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getTodasEmpresas" });
     }
   }
 
@@ -209,7 +206,7 @@ class ContabilidadeControllers {
       return res.json(response.data);
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.getAlvaras:", error);
-      throw error;
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getAlvaras" });
     }
   }
 
@@ -230,7 +227,7 @@ class ContabilidadeControllers {
       return res.json(response.data);
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.getAlvaraEmpresas:", error);
-      throw error;
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getAlvaraEmpresas" });
     }
   }
 
@@ -247,7 +244,7 @@ class ContabilidadeControllers {
       return res.json(response.data);
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.getEmpresaAlvara:", error);
-      throw error;
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getEmpresaAlvara" });
     }
   }
 
@@ -263,7 +260,7 @@ class ContabilidadeControllers {
       return res.json(response.data);
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.getVinculoAlvaraEmpresa:", error);
-      throw error;
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getVinculoAlvaraEmpresa" });
     }
   }
 
@@ -299,8 +296,8 @@ class ContabilidadeControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Erro no ContabilidadeControllers.getEmpresaAlvara:", error);
-      throw error;
+      console.error("Erro no ContabilidadeControllers.getStatusAlvara:", error);
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getStatusAlvara" });
     }
   }
 
@@ -318,7 +315,7 @@ class ContabilidadeControllers {
       return res.json(response.data);
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.getNcmExcecao:", error);
-      throw error;
+      return res.status(500).json({ error: "Erro ContabilidadeControllers.getNcmExcecao" });
     }
   }
 
@@ -365,7 +362,6 @@ class ContabilidadeControllers {
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.putNcmExcecao:", error);
       res.status(500).json({ error: "Erro ao atualizar putNcmExcecao" });
-      throw error;
     }
   }
 
@@ -453,7 +449,6 @@ class ContabilidadeControllers {
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.putVinculoAlvarasEmpresas:", error);
       res.status(500).json({ error: "Erro ao atualizar putVinculoAlvarasEmpresas" });
-      throw error;
     }
   }
 
@@ -495,7 +490,6 @@ class ContabilidadeControllers {
     } catch (error) {
       console.error("Erro no ContabilidadeControllers.postVinculoAlvarasEmpresas:", error);
       res.status(500).json({ error: "Erro ao atualizar postVinculoAlvarasEmpresas" });
-      throw error;
     }
   }
 

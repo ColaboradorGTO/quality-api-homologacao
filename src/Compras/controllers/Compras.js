@@ -1,15 +1,13 @@
 import axios from "axios";
-import { dataFormatada } from "../../utils/dataFormatada.js";
 import 'dotenv/config';
 const url = process.env.API_URL;
-// const url = process.env.API_URL_HML;
 import atualizarStatusPedidoSchema from "../schema/atualizarStatusPedido.js";
 import atualizarDetalhePedidoSchema from "../schema/atualizarDetalhePedido.js";
 import atualizarDistribuicaoHistoricoSchema from "../schema/atualizarDistribuicaoHistorico.js";
 import cancelarPedidoSchema from "../schema/cancelarPedido.js";
 import atualizarFinalizandoPedidoSchema from "../schema/finalizarPedido.js";
 import reativarPedidoSchema from "../schema/reativarPedido.js";
-import atualizarPedidoSchema  from "../schema/atualizarPedido.js";
+import atualizarPedidoSchema from "../schema/atualizarPedido.js";
 import atualizarStatusProdutoPedidoSchema from "../schema/atualizarStatusProdutoPedido.js";
 import atualizarFornecedorSchema from "../schema/atualizarFornecedor.js";
 import atualizarFornecedorFabricanteSchema from "../schema/atualizarFornecedorFabricante.js";
@@ -38,7 +36,7 @@ import criarSubGrupoEstruturaSchema from "../schema/criarSubGrupoEstrutura.js";
 import criarGrupoEstruturaSchema from "../schema/criarGrupoEstrutura.js";
 import criarVinculoTamanhoCategoriaSchema from "../schema/criarVinculoTamanhoCategoria.js";
 import criarCondicaoPagamentoSchema from "../schema/criarCondicaoPagamento.js";
-import criarTransportadorSchema  from "../schema/criarTransportador.js";
+import criarTransportadorSchema from "../schema/criarTransportador.js";
 import criarFabricanteSchema from "../schema/criarFabricante.js";
 import criarFabricanteFornecedorSchema from "../schema/criarFabricanteFornecedor.js";
 import criarFornecedorSchema from "../schema/criarFornecedor.js";
@@ -52,21 +50,19 @@ import criarPromocaoSchema from "../schema/criarPromocao.js";
 const comprasClient = new ComprasClient(process.env.API_URL);
 const comprasService = new ComprasService(comprasClient);
 
-
-
 class ComprasControllers {
 
     async getListaTodosPedidos(req, res) {
         let { dataPesquisaInicio, dataPesquisaFim } = req.query;
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         try {
             const apiUrl = `${url}/api/compras/lista_pedidos.xsjs?pageSize=1000&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`;
             const response = await axios.get(apiUrl)
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTodosPedidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTodosPedidos" });
         }
     }
 
@@ -81,14 +77,14 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/lista_pedidos_detalhado.xsjs?pageSize=500&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idFornPesquisa=${idFornecedor}&idMarcaPesquisa=${idMarca}&idpedido=${idPedido}`;
             const response = await axios.get(apiUrl)
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaPedidosDetalhado:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaPedidosDetalhado" });
         }
     }
     async getListaDetalhePedidos(req, res) {
-        let { idPedido, idDetalhePedido, dsProduto, refProduto, somenteGradeAtiva, dataPesquisaInicio, dataPesquisaFim, streposicao,sttransformado, page, pageSize } = req.query;
+        let { idPedido, idDetalhePedido, dsProduto, refProduto, somenteGradeAtiva, dataPesquisaInicio, dataPesquisaFim, streposicao, sttransformado, page, pageSize } = req.query;
         idPedido = idPedido ? idPedido : '';
         idDetalhePedido = idDetalhePedido ? idDetalhePedido : '';
         dsProduto = dsProduto ? dsProduto : '';
@@ -105,11 +101,11 @@ class ComprasControllers {
 
             const apiUrl = `${url}/api/compras/lista_detalhepedidos.xsjs?idpedido=${idPedido}&id=${idDetalhePedido}&dsProduto=${dsProduto}&refProduto=${refProduto}&somenteGradeAtiva=${somenteGradeAtiva}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&streposicao=${streposicao}&sttransformado=${sttransformado}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-       
-            return res.json(response.data); 
+
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro no ComprasControllers.getListaDetalhePedidos:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaDetalhePedidos" });
         }
     }
 
@@ -124,11 +120,11 @@ class ComprasControllers {
 
             const apiUrl = `${url}/api/compras/pedido-compras-detalhado.xsjs?id=${idPedido}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-       
-            return res.json(response.data); 
+
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro no ComprasControllers.getListaPedidoDetalhado:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaPedidoDetalhado" });
         }
     }
 
@@ -137,16 +133,16 @@ class ComprasControllers {
         idDetalhePedido = idDetalhePedido ? idDetalhePedido : '';
 
         try {
-           
+
             const apiUrl = `${url}/api/compras/lista_detalhepedidogradeedit.xsjs?idDetPedido=${idDetalhePedido}&page=1`;
             const response = await axios.get(apiUrl)
-            return res.json(response.data); 
+            return res.json(response.data);
         } catch (error) {
             console.error("Unable to connect to the database:", error);
             return res.status(500).json({ error: "erro no ComprasControllers.getListaDetalhePedidoGrade" });
         }
     }
- 
+
     async getListaPromocoes(req, res) {
         let { dataPesquisaInicio, dataPesquisaFim } = req.query;
         dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
@@ -154,10 +150,10 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/lista_promocoes.xsjs?pageSize=1000&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`;
             const response = await axios.get(apiUrl)
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaPromocoes:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaPromocoes" });
         }
 
     }
@@ -168,10 +164,10 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/lista_empresapromocoes.xsjs?idResPromo=${idResumoPromocoes}`;
             const response = await axios.get(apiUrl)
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaEmpresaPromocoes:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaEmpresaPromocoes" });
         }
     }
 
@@ -181,10 +177,10 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/lista_produtosorigempromocoes.xsjs?idResPromo=${idResumoPromocoes}`;
             const response = await axios.get(apiUrl)
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaProdutoOrigemPromocoes:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaProdutoOrigemPromocoes" });
         }
     }
 
@@ -194,16 +190,16 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/lista_produtosdestinopromocoes.xsjs?idResPromo=${idResumoPromocoes}`;
             const response = await axios.get(apiUrl)
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaProdutoDestinoPromocoes:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaProdutoDestinoPromocoes" });
         }
     }
 
 
     async getListaPedidos(req, res) {
-        let {idPedido, dataPesquisaFim, dataPesquisaInicio, idMarca, idFornecedor, idFabricante, idComprador, stSituacaoSap, page, pageSize } = req.query;
+        let { idPedido, dataPesquisaFim, dataPesquisaInicio, idMarca, idFornecedor, idFabricante, idComprador, stSituacaoSap, page, pageSize } = req.query;
         idPedido = idPedido ? idPedido : '';
         dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
         dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
@@ -214,22 +210,20 @@ class ComprasControllers {
         stSituacaoSap = stSituacaoSap ? stSituacaoSap : '';
         page = page ? page : '';
         pageSize = pageSize ? pageSize : '';
-
         try {
-            
             const apiUrl = `${url}/api/compras/lista_pedidos.xsjs?dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idFornPesquisa=${idFornecedor}&idMarcaPesquisa=${idMarca}&idpedido=${idPedido}&idFabPesquisa=${idFabricante}&idCompradorPesquisa=${idComprador}&stSituacaoSAP=${stSituacaoSap}`;
-            
+
             const response = await axios.get(apiUrl)
-            
-            return res.json(response.data); // Retorna
+
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaPedidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaPedidos" });
         }
     }
 
     async getListaDetalhePedidosGrade(req, res) {
-        let {idPedido, idDetalhePedido, dataPesquisaInicio, dataPesquisaFim,  page, pageSize } = req.query;
+        let { idPedido, idDetalhePedido, dataPesquisaInicio, dataPesquisaFim, page, pageSize } = req.query;
         idPedido = idPedido ? idPedido : '';
         idDetalhePedido = idDetalhePedido ? idDetalhePedido : '';
         dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
@@ -240,11 +234,11 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/lista_detalhepedidosgrade.xsjs?dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idpedido=${idPedido}`;
             const response = await axios.get(apiUrl)
-            // const response = await getDetalhePedido(idPedido, idDetalhePedido, dataPesquisaInicio, dataPesquisaFim,  page, pageSize)
-            return res.json(response.data); // Retorna
+
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaDetalhePedidosGrade:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaDetalhePedidosGrade" });
         }
     }
 
@@ -257,15 +251,15 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/ultimo_pedidos.xsjs?idcomprador=${idComprador}&idPedido=${idPedido}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.getListaUltimoPedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaUltimoPedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaUltimoPedido" });
         }
     }
 
     async getListaFornecedores(req, res) {
-        let { idFornecedor, descFornecedor, descFornecedorOuCNPJ, CNPJFornecedor,  page, pageSize } = req.query;
+        let { idFornecedor, descFornecedor, descFornecedorOuCNPJ, CNPJFornecedor, page, pageSize } = req.query;
         idFornecedor = idFornecedor ? idFornecedor : '';
         descFornecedor = descFornecedor ? descFornecedor : '';
         CNPJFornecedor = CNPJFornecedor ? CNPJFornecedor : '';
@@ -274,15 +268,15 @@ class ComprasControllers {
         pageSize = pageSize ? pageSize : '';
 
         try {
-            
+
             const apiUrl = `${url}/api/compras/fornecedor.xsjs?id=${idFornecedor}&descFornecedor=${descFornecedor}&CNPJFornecedor=${CNPJFornecedor}&descFornOrCnpj=${descFornecedorOuCNPJ}&page=${page}&pageSize=${pageSize}`
-    
+
             const response = await axios.get(apiUrl)
-            
+
             return res.json(response.data);
         } catch (error) {
-            console.error("Error no ComprasController.getListaFornecedores:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaFornecedores:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaFornecedores" });
         }
 
     }
@@ -296,10 +290,10 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/fornecedor-produto.xsjs?idFornecedor=${idFornecedor}&idProduto=${idProduto}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaFornecedorProduto:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaFornecedorProduto" });
         }
     }
 
@@ -310,21 +304,18 @@ class ComprasControllers {
         page = page ? page : '';
         pageSize = pageSize ? pageSize : '';
 
-
         try {
-
-
             const apiUrl = `${url}/api/compras/produtospedido.xsjs?PesqProd=${referenciaProduto}&IdForn=${fornecedorPedido}&page=${page}&pageSize=${pageSize}`
-   
+
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.getListaProdutoPedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaProdutoPedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaProdutoPedido" });
         }
     }
-    
+
     async getListaFabricantes(req, res) {
         let { idFabricante, page, pageSize } = req.query;
         idFabricante = idFabricante ? idFabricante : '';
@@ -333,15 +324,15 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/fabricante.xsjs?idFab=${idFabricante}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
-          
-            return res.json(response.data); // Retorna
+
+            return res.json(response.data);
         } catch (error) {
-            console.error("Error no ComprasControllers.getListaFabricantes:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaFabricantes:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaFabricantes" });
         }
 
     }
-    
+
     async getListaCompradores(req, res) {
         let { } = req.query;
 
@@ -349,10 +340,10 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/comprador.xsjs`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaCompradores:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaCompradores" });
         }
 
     }
@@ -368,12 +359,12 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/fornecedor-fabricante.xsjs?idFab=${idFabricante}&descFornecedor=${descricaoFornecedor}&idFor=${idFornecedor}&CNPJFornecedor=${cnpjFornecedor}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
-          
-        
-            return res.json(response.data); // Retorna
+
+
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaFornecedorFabricante:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaFornecedorFabricante" });
         }
 
     }
@@ -389,10 +380,10 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/fabricante-fornecedor.xsjs?idFab=${idFabricante}&descFab=${descricaoFabricante}&idFor=${idFornecedor}&page=${page}&&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaFabricanteCadastro:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaFabricanteCadastro" });
         }
 
     }
@@ -402,15 +393,15 @@ class ComprasControllers {
         idFabricanteFornecedor = idFabricanteFornecedor ? idFabricanteFornecedor : '';
         idFornecedorPedido = idFornecedorPedido ? idFornecedorPedido : '';
         idFabricantePedido = idFabricantePedido ? idFabricantePedido : '';
-        
-         try {
+
+        try {
             const apiUrl = `${url}/api/compras/vincfabforn.xsjs?idvincfornfab=${idFabricanteFornecedor}&idfornpedido=${idFornecedorPedido}&idfabnpedido=${idFabricantePedido}`
             const response = await axios.get(apiUrl)
-          
-            return res.json(response.data); // Retorna
+
+            return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasController.getListaVinculoFornecedorFabricante:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaVinculoFornecedorFabricante:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaVinculoFornecedorFabricante" });
         }
 
     }
@@ -423,10 +414,10 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/condicaopagamento.xsjs?idCondPag=${idCondPagamento}&descCondPag=${descricaoPagamento}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("error no CComprasController.getListaCondicoesPagamento", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaCondicoesPagamento:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaCondicoesPagamento" });
         }
 
     }
@@ -439,10 +430,10 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/transportadora.xsjs`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTransportador:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTransportador" });
         }
 
     }
@@ -456,10 +447,10 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/transportador.xsjs?idTransportador=${idTransportador}&descTransportador=${descricaoTransportador}&CNPJTransportador=${cnpjTransportador}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTransportadora:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTransportadora" });
         }
 
     }
@@ -471,26 +462,26 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/transportador.xsjs?idTransportador=${idTransportador}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaByIdTransportador:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaByIdTransportador" });
         }
 
     }
 
     async getListaEstruturaMercadoria(req, res) {
-        let {idSubGrupoEstrutura, descricao } = req.query;
+        let { idSubGrupoEstrutura, descricao } = req.query;
         idSubGrupoEstrutura = idSubGrupoEstrutura ? idSubGrupoEstrutura : '';
         descricao = descricao ? descricao : '';
         try {
             const apiUrl = `${url}/api/compras/subgrupoestrutura.xsjs?idSubGrupoExt=${idSubGrupoEstrutura}&descSubGrupoExt=${descricao}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaEstruturaMercadoria:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaEstruturaMercadoria" });
         }
     }
 
@@ -508,16 +499,16 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/imagemproduto.xsjs?NuRefImgProd=${numeroRefProduto}&IDFabImagem=${idFabricante}&IDSubEstImagem=${idSubEstrutura}&idPedido=${idPedido}&idNomeCodBarrasProd=${idNomeCodBarrasProd}`
 
             const response = await axios.get(apiUrl)
-            
-            return res.json(response.data); // Retorna
+
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro no ComprasControllers.getListaImagemProduto:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaImagemProduto" });
         }
     }
 
     async getListaProdutosImagens(req, res) {
-        let { numeroRefProduto} = req.query;
+        let { numeroRefProduto } = req.query;
         numeroRefProduto = numeroRefProduto ? numeroRefProduto : '';
 
 
@@ -525,10 +516,10 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/produtos-imagens.xsjs?nuRefProd=${numeroRefProduto}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.getListaProdutosImagens:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaProdutosImagens:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaProdutosImagens" });
         }
     }
 
@@ -541,10 +532,10 @@ class ComprasControllers {
             const apiUrl = `${url}/api/compras/lista_produtosimagem.xsjs?IDImagens=${idImagem}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaDetalheImagemProduto:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaDetalheImagemProduto" });
         }
     }
 
@@ -557,8 +548,8 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTPDocumento:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTPDocumento" });
         }
     }
 
@@ -571,13 +562,13 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTPDocumento:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTPDocumento" });
         }
     }
 
     async getListaGrupoEstrutura(req, res) {
-        let { idGrupoEstrutura, descricaoGrupoEstrutura} = req.query;
+        let { idGrupoEstrutura, descricaoGrupoEstrutura } = req.query;
         idGrupoEstrutura = idGrupoEstrutura ? idGrupoEstrutura : '';
         descricaoGrupoEstrutura = descricaoGrupoEstrutura ? descricaoGrupoEstrutura : '';
         try {
@@ -586,13 +577,13 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaGrupoEstrutura:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaGrupoEstrutura" });
         }
     }
 
     async getListaUnidadesMedidas(req, res) {
-        let { idUnidadeMedida, descricao} = req.query;
+        let { idUnidadeMedida, descricao } = req.query;
         idUnidadeMedida = idUnidadeMedida ? idUnidadeMedida : '';
         descricao = descricao ? descricao : '';
         try {
@@ -601,13 +592,13 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro ComprasControllers.getListaUnidadesMedidas:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaUnidadesMedidas:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaUnidadesMedidas" });
         }
     }
 
     async getListaCores(req, res) {
-        let { idCor, descricao, idGrupoCor, page, pageSize} = req.query;
+        let { idCor, descricao, idGrupoCor, page, pageSize } = req.query;
         idCor = idCor ? idCor : '';
         descricao = descricao ? descricao : '';
         idGrupoCor = idGrupoCor ? idGrupoCor : '';
@@ -616,17 +607,17 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/cores.xsjs?idCor=${idCor}&descCor=${descricao}&idGrupoCor=${idGrupoCor}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
-       
-          
+
+
             return res.json(response.data);
         } catch (error) {
-            console.error("erro no ComprasControllers.getListaCores:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaCores:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaCores" });
         }
     }
 
     async getListaGrupoCores(req, res) {
-        let { idCor, descricao} = req.query;
+        let { idCor, descricao } = req.query;
         idCor = idCor ? idCor : '';
         descricao = descricao ? descricao : '';
         try {
@@ -635,27 +626,27 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos ComprasControllers.getListaGrupoCores:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaGrupoCores:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaGrupoCores" });
         }
     }
 
     async getListaTamanhos(req, res) {
         let { } = req.query;
-     
+
         try {
             const apiUrl = `${url}/api/compras/tamanho.xsjs`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos ComprasControllers.getListaTamanhos:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTamanhos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTamanhos" });
         }
     }
 
     async getListaEstilos(req, res) {
-        let { idEstilo, idGrupoEstilo, descEstilo, page, pageSize} = req.query;
+        let { idEstilo, idGrupoEstilo, descEstilo, page, pageSize } = req.query;
         idEstilo = idEstilo ? idEstilo : '';
         idGrupoEstilo = idGrupoEstilo ? idGrupoEstilo : '';
         descEstilo = descEstilo ? descEstilo : '';
@@ -665,32 +656,31 @@ class ComprasControllers {
         try {
             const apiUrl = `${url}/api/compras/estilos.xsjs?idEstilo=${idEstilo}&descEstilo=${descEstilo}&idGrupoEstilo=${idGrupoEstilo}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
-            // const response = await getEstilos(idEstilo, idGrupoEstilo, descEstilo, page, pageSize)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaEstilos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaEstilos" });
         }
     }
 
     async getListaTipoTecidos(req, res) {
-        let { idTecido, descricao} = req.query;
+        let { idTecido, descricao } = req.query;
         idTecido = idTecido ? idTecido : '';
         descricao = descricao ? descricao : '';
         try {
             const apiUrl = `${url}/api/compras/tipotecidos.xsjs?idTecido=${idTecido}&descTecido=${descricao}`
             const response = await axios.get(apiUrl)
-       
+
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTipoTecidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTipoTecidos" });
         }
     }
 
     async getListaCategoriaPedidos(req, res) {
-        let { idCategoriaPedido, descricao} = req.query;
+        let { idCategoriaPedido, descricao } = req.query;
         idCategoriaPedido = idCategoriaPedido ? idCategoriaPedido : '';
         descricao = descricao ? descricao : '';
         try {
@@ -699,29 +689,29 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaCategoriaPedidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaCategoriaPedidos" });
         }
     }
 
     async getListaCategoriaPedido(req, res) {
-        let { idCategoriaPedido, descricao, tipoCategoria} = req.query;
+        let { idCategoriaPedido, descricao, tipoCategoria } = req.query;
         idCategoriaPedido = idCategoriaPedido ? idCategoriaPedido : '';
         descricao = descricao ? descricao : '';
         tipoCategoria = tipoCategoria ? tipoCategoria : '';
         try {
             const apiUrl = `${url}/api/compras/categoriapedido.xsjs?idtipopedido=${idCategoriaPedido}`
             const response = await axios.get(apiUrl)
-            
+
             return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasController.getListaCategoriaPedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaCategoriaPedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaCategoriaPedido" });
         }
     }
 
     async getListaTamanhosPedidos(req, res) {
-        let { idTamanhoPedido, descricao} = req.query;
+        let { idTamanhoPedido, descricao } = req.query;
         idTamanhoPedido = idTamanhoPedido ? idTamanhoPedido : '';
         descricao = descricao ? descricao : '';
         try {
@@ -730,13 +720,13 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro no ComprasController.getListaTamanhosPedidos:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTamanhosPedidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTamanhosPedidos" });
         }
     }
 
     async getListaTamanhosCategoriaPedidos(req, res) {
-        let { idCategoriaPedido, descricao, idTamanhoPedido} = req.query;
+        let { idCategoriaPedido, descricao, idTamanhoPedido } = req.query;
         idCategoriaPedido = idCategoriaPedido ? idCategoriaPedido : '';
         descricao = descricao ? descricao : '';
         idTamanhoPedido = idTamanhoPedido ? idTamanhoPedido : '';
@@ -746,13 +736,13 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro no ComprasController.getListaTamanhosCategoriaPedidos:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTamanhosCategoriaPedidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTamanhosCategoriaPedidos" });
         }
     }
 
     async getListaUnidadeMedida(req, res) {
-        let { idUnidadeMedida, descricao} = req.query;
+        let { idUnidadeMedida, descricao } = req.query;
         idUnidadeMedida = idUnidadeMedida ? idUnidadeMedida : '';
         descricao = descricao ? descricao : '';
         try {
@@ -761,13 +751,13 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaUnidadeMedida:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaUnidadeMedida" });
         }
     }
 
     async getListaTipoTecido(req, res) {
-        let { idTecido, descricao} = req.query;
+        let { idTecido, descricao } = req.query;
         idTecido = idTecido ? idTecido : '';
         descricao = descricao ? descricao : '';
         try {
@@ -776,28 +766,28 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaTipoTecido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaTipoTecido" });
         }
     }
 
     async getListaLocalExposicao(req, res) {
         let { } = req.query;
-   
+
         try {
             const apiUrl = `${url}/api/compras/localexposicao.xsjs`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaLocalExposicao:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaLocalExposicao" });
         }
     }
 
     async getListaDistribuicaoHistorico(req, res) {
-        let {idFornecedor, dataPesquisaInicio, dataPesquisaFim, page, pageSize } = req.query;
-        
+        let { idFornecedor, dataPesquisaInicio, dataPesquisaFim, page, pageSize } = req.query;
+
         idFornecedor = idFornecedor ? idFornecedor : '';
         dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
         dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
@@ -809,14 +799,14 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaDistribuicaoHistorico:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaDistribuicaoHistorico" });
         }
     }
 
     async getListaDetalheDistribuicao(req, res) {
-        let {idPedido, idResumoPedido } = req.query;
-        
+        let { idPedido, idResumoPedido } = req.query;
+
         idPedido = idPedido ? idPedido : '';
         idResumoPedido = idResumoPedido ? idResumoPedido : '';
         try {
@@ -825,13 +815,13 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaDetalheDistribuicao:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaDetalheDistribuicao" });
         }
     }
     async getListaDistribuicaoSugestoesHistorico(req, res) {
-        let {idPedido } = req.query;
-        
+        let { idPedido } = req.query;
+
         idPedido = idPedido ? idPedido : '';
         try {
             const apiUrl = `${url}/api/compras/distribuicao-compras-sugestoes-historico.xsjs?page=&id=${idPedido}`
@@ -839,14 +829,14 @@ class ComprasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaDistribuicaoSugestoesHistorico:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaDistribuicaoSugestoesHistorico" });
         }
     }
-    
+
     async getListaVinculoEstiloGrupo(req, res) {
-        let {idVinculoEstilo } = req.query;
-        
+        let { idVinculoEstilo } = req.query;
+
         idVinculoEstilo = idVinculoEstilo ? idVinculoEstilo : '';
         try {
             const apiUrl = `${url}/api/compras/vincestilogrupo.xsjs?idEstGrupo=${idVinculoEstilo}`
@@ -860,7 +850,7 @@ class ComprasControllers {
     }
 
     async getListaProdutosEntreFiliais(req, res) {
-        let {idFilialOrigem, idFilialDestino, idProduto, descricaoProduto, codBarras, page, pageSize} = req.query;
+        let { idFilialOrigem, idFilialDestino, idProduto, descricaoProduto, codBarras, page, pageSize } = req.query;
 
         idFilialOrigem = idFilialOrigem ? idFilialOrigem : '';
         idFilialDestino = idFilialDestino ? idFilialDestino : '';
@@ -869,105 +859,104 @@ class ComprasControllers {
         codBarras = codBarras ? codBarras : '';
         page = page ? page : '';
         pageSize = pageSize ? pageSize : '';
-        
+
         try {
             const apiUrl = `${url}/api/compras/lista-produtos-entre-filiais.xsjs?idFilialOrigem=${idFilialOrigem}&idFilialDestino=${idFilialDestino}&idProd=${idProduto}&descProd=${descricaoProduto}&codBarrasProd=${codBarras}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaProdutosEntreFiliais:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaProdutosEntreFiliais" });
         }
     }
 
     async getListaProdutosPorPedido(req, res) {
-        let {idResumoPedido, idFilial, dataInicio, dataFim, idProduto, descricaoProduto, codBarras, page, pageSize} = req.query;
-            idResumoPedido = idResumoPedido ? idResumoPedido : '';
-            idFilial = idFilial ? idFilial : '';
-            dataInicio = dataInicio ? dataInicio : '';
-            dataFim = dataFim ? dataFim : '';
-            idProduto = idProduto ? idProduto : '';
-            descricaoProduto = descricaoProduto ? descricaoProduto : '';
-            codBarras = codBarras ? codBarras : '';
-            page = page ? page : '';
-            pageSize = pageSize ? pageSize : '';
-        
+        let { idResumoPedido, idFilial, dataInicio, dataFim, idProduto, descricaoProduto, codBarras, page, pageSize } = req.query;
+        idResumoPedido = idResumoPedido ? idResumoPedido : '';
+        idFilial = idFilial ? idFilial : '';
+        dataInicio = dataInicio ? dataInicio : '';
+        dataFim = dataFim ? dataFim : '';
+        idProduto = idProduto ? idProduto : '';
+        descricaoProduto = descricaoProduto ? descricaoProduto : '';
+        codBarras = codBarras ? codBarras : '';
+        page = page ? page : '';
+        pageSize = pageSize ? pageSize : '';
+
         try {
             const apiUrl = `${url}/api/compras/lista-produtos-por-pedido-e-filial.xsjs?dtInicio=${dataInicio}&dtFim=${dataFim}&idFilial=${idFilial}&idResumoPedido=${idResumoPedido}&idProd=${idProduto}&descProd=${descricaoProduto}&codBarrasProd=${codBarras}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaProdutosPorPedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaProdutosPorPedido" });
         }
     }
     async getListaFornecedorSap(req, res) {
-        let {nomeFornecedor, cnpjFinal, cnpjFornecedorSemFormatar, page, pageSize} = req.query;
-            nomeFornecedor = nomeFornecedor ? nomeFornecedor : '';
-            cnpjFinal = cnpjFinal ? cnpjFinal : '';
-            cnpjFornecedorSemFormatar = cnpjFornecedorSemFormatar ? cnpjFornecedorSemFormatar : '';
-            page = page ? page : '';
-            pageSize = pageSize ? pageSize : '';
-        
+        let { nomeFornecedor, cnpjFinal, cnpjFornecedorSemFormatar, page, pageSize } = req.query;
+        nomeFornecedor = nomeFornecedor ? nomeFornecedor : '';
+        cnpjFinal = cnpjFinal ? cnpjFinal : '';
+        cnpjFornecedorSemFormatar = cnpjFornecedorSemFormatar ? cnpjFornecedorSemFormatar : '';
+        page = page ? page : '';
+        pageSize = pageSize ? pageSize : '';
+
         try {
             const apiUrl = `${url}/api/service-layer/pedido-compra/por-codigo/consulta-fornecedor-sap.xsjs?descFornecedor=${nomeFornecedor}&cnpjfor=${cnpjFinal}&cnpjforsemformat=${cnpjFornecedorSemFormatar}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.getListaFornecedorSap:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.getListaFornecedorSap" });
         }
     }
 
-    //  UPDATE
     async putProdutoImagem(req, res) {
         try {
             const { error, value } = await atualizarImagemProdutoSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-           
+
             const response = await comprasService.updateImagemProduto(
                 value.IDIMAGEMPRODUTO,
                 value.STATIVO
             )
 
-            return res.status(200).json(response); // Retorna
+            return res.status(200).json(response);
         } catch (error) {
-            console.error("Erro no ComprasControllers.updateProdutoImagem:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putProdutoImagem:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putProdutoImagem" });
         }
     }
 
     async putImagem(req, res) {
         try {
             const { error, value } = await atualizarImagemSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.updateImagem(
@@ -975,31 +964,31 @@ class ComprasControllers {
                 value.IDIMAGEM
             )
 
-            return res.status(200).json(response); // Retorna
+            return res.status(200).json(response);
         } catch (error) {
             console.error("Erro no ComprasControllers.putImagem:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro ComprasControllers.putImagem" });
         }
     }
 
     async putCadastroTransportador(req, res) {
         try {
             const { error, value } = await atualizarTransportadorSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-          
+
             const response = await comprasService.updateTransportador(
                 value.IDTRANSPORTADORA,
                 value.IDGRUPOEMPRESARIAL,
@@ -1026,30 +1015,30 @@ class ComprasControllers {
                 value.DTULTATUALIZACAO,
                 value.STATIVO
             );
-           
+
             return res.status(200).json(response);
         } catch (error) {
-            console.error("Error no ComprasControllers.putCadastroTransportador:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putCadastroTransportador:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putCadastroTransportador" });
         }
     }
 
     async putCondicaoPagamento(req, res) {
-        
+
         try {
             const { error, value } = await atualizarCondicaoPagamentoSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.updateCondicaoPagamento(
@@ -1087,21 +1076,21 @@ class ComprasControllers {
 
         try {
             const { error, value } = await atualizarSubGrupoEstruturaSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-         
+
             const response = await comprasService.updateSubGrupoEstrutura(
                 value.IDGRUPOESTRUTURAANTIGA,
                 value.IDGRUPOESTRUTURA,
@@ -1121,18 +1110,18 @@ class ComprasControllers {
     async putGrupoEstrutura(req, res) {
         try {
             const { error, value } = await atualizarGrupoEstruturaSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.updateGrupoEstrutura(
@@ -1151,18 +1140,18 @@ class ComprasControllers {
     async putUnidadeMedida(req, res) {
         try {
             const { error, value } = await atualizarUnidadeMedidaSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
             const response = await comprasService.updateUnidadeMedida(
                 value.IDUNIDADEMEDIDA,
@@ -1172,7 +1161,7 @@ class ComprasControllers {
                 value.DTULTATUALIZACAO,
                 value.STATIVO
             );
-            
+
             return res.status(200).json(response);
         } catch (error) {
             console.error("Erro no ComprasControllers.putUnidadeMedida:", error);
@@ -1183,27 +1172,20 @@ class ComprasControllers {
     async putCores(req, res) {
         try {
             const { error, value } = await atualizarCoresSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
-            // Produção
-            // const response = await comprasService.updateCores(
-            //     value.IDGRUPOCOR,
-            //     value.DSCOR,
-            //     value.STATIVO,
-            //     value.IDCOR
-            // );
-          
+
             const response = await comprasService.updateCores(
                 value.IDGRUPOCOR,
                 value.DSCOR,
@@ -1223,21 +1205,21 @@ class ComprasControllers {
     async putEstilos(req, res) {
         try {
             const { error, value } = await atualizarEstilosSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-        
+
             const response = await comprasService.updateEstilos(
                 value.IDVINCESTILOSESTRUTURA,
                 value.IDGRUPOESTRUTURAANTIGA,
@@ -1246,7 +1228,7 @@ class ComprasControllers {
                 value.IDGRUPOESTRUTURA,
                 value.STATIVO
             );
-            
+
             return res.status(200).json(response);
         } catch (error) {
             console.error("Erro no ComprasControllers.putEstilos:", error);
@@ -1257,18 +1239,18 @@ class ComprasControllers {
     async putTipoTecidos(req, res) {
         try {
             const { error, value } = await atualizarTipoTecidoSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.updateTipoTecidos(
@@ -1280,26 +1262,26 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("erro no ComprasControllers.updateTipoTecidos:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putTipoTecidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putTipoTecidos" });
         }
     }
 
     async putCategoriaPedidos(req, res) {
         try {
             const { error, value } = await atualizarCategoriaPedidosSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
             const response = await comprasService.updateCategoriaPedidos(
                 value.IDCATEGORIAPEDIDO,
@@ -1309,26 +1291,26 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.putCategoriaPedidos:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putCategoriaPedidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putCategoriaPedidos" });
         }
     }
 
     async putFabricante(req, res) {
         try {
             const { error, value } = await atualizarFabricanteSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
             const response = await comprasService.updateFabricante(
                 value.IDFABRICANTE,
@@ -1339,26 +1321,26 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.putFabricante:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putFabricante:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putFabricante" });
         }
     }
 
     async putFabricanteFornecedor(req, res) {
         try {
             const { error, value } = await atualizarFabricanteFornecedorSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
             const response = await comprasService.updateFabricanteFornecedor(
                 value.IDFABRICANTEFORN,
@@ -1368,15 +1350,15 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.putFabricanteFornecedor:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putFabricanteFornecedor:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putFabricanteFornecedor" });
         }
     }
-    
+
     async updateVinculoTamanhoCategoria(req, res) {
         let { IDCATPEDIDOTAMANHO } = req.query;
 
-        if(!IDCATPEDIDOTAMANHO) {
+        if (!IDCATPEDIDOTAMANHO) {
             return res.status(400).json({ error: "IDCATPEDIDOTAMANHO is required" });
         }
 
@@ -1393,18 +1375,18 @@ class ComprasControllers {
     async putFornecedorFabricante(req, res) {
         try {
             const { error, value } = await atualizarFornecedorSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
             const response = await comprasService.updateFornecedorFabricante(
                 value.IDFABRICANTEFORN,
@@ -1422,20 +1404,20 @@ class ComprasControllers {
     async postFornecedorFabricante(req, res) {
         try {
             const { error, value } = await criarFornecedorFabricanteSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
-          
+
             const response = await comprasService.createFornecedorFabricante(
                 value.IDFABRICANTE,
                 value.IDFORNECEDOR,
@@ -1443,28 +1425,28 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.postFornecedorFabricante:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postFornecedorFabricante:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postFornecedorFabricante" });
         }
     }
 
     async putFornecedor(req, res) {
         try {
             const { error, value } = await atualizarFornecedorSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
-        
+
             const response = await comprasService.updateFornecedor(
                 value.IDFORNECEDOR,
                 value.IDGRUPOEMPRESARIAL,
@@ -1508,35 +1490,35 @@ class ComprasControllers {
     }
 
     async putExcluirVinculoFornecedorFabricante(req, res) {
-        let {  IDFABRICANTEFORNOCEDOR    } = req.query;
+        let { IDFABRICANTEFORNOCEDOR } = req.query;
 
-        if(!IDFABRICANTEFORNOCEDOR) {
+        if (!IDFABRICANTEFORNOCEDOR) {
             return res.status(400).json({ error: "IDFABRICANTEFORNOCEDOR is required" });
         }
 
         try {
-                                    
+
             const apiUrl = `${url}/api/compras/del_vincfabforn.xsjs?IDFABRICANTEFORN=${IDFABRICANTEFORNOCEDOR}`
-        
+
             const response = await axios.put(apiUrl);
             return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.putExcluirVinculoFornecedor:", error);
+            console.error("error no ComprasControllers.putExcluirVinculoFornecedorFabricante:", error);
             return res.status(500).json({ error: error.message });
         }
     }
-   
+
     async putMigrarFornecedorSAP(req, res) {
-        let {  IDFORNECEDOR    } = req.query;
+        let { IDFORNECEDOR } = req.query;
 
         try {
 
-            if(!IDFORNECEDOR) {
+            if (!IDFORNECEDOR) {
                 return res.status(400).json({ error: "IDFORNECEDOR is required" });
             }
 
             const apiUrl = `${url}/api/service-layer/pedido-compra/por-codigo/fornecedor.xsjs?codFornecedor=${IDFORNECEDOR}`
-        
+
             const response = await axios.put(apiUrl);
             return res.json(response.data);
         } catch (error) {
@@ -1548,18 +1530,18 @@ class ComprasControllers {
     async putAtualizarStatusPedido(req, res) {
         try {
             const { error, value } = await atualizarStatusPedidoSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.updateStatusPedido(
@@ -1582,28 +1564,28 @@ class ComprasControllers {
         try {
 
             const { error, value } = await atualizarStatusProdutoPedidoSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.updateStatusProdutoPedido(
-                value.IDDETALHEPEDIDO, 
-                value.STCANCELADO, 
-                value.IDRESPCANCELAMENTO, 
+                value.IDDETALHEPEDIDO,
+                value.STCANCELADO,
+                value.IDRESPCANCELAMENTO,
                 value.TXTOBSCANCELAMENTO,
                 value.IDRESUMOPEDIDO
             )
-        
+
 
             return res.status(200).json(response);
         } catch (error) {
@@ -1616,27 +1598,27 @@ class ComprasControllers {
 
         try {
             const { error, value } = await reativarPedidoSchema.validate(req.body, {
-                abortEarly: false, 
+                abortEarly: false,
                 stripUnknown: true,
             });
-           
-           if (error) {
+
+            if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
 
             const response = await comprasService.updateReativarPedido(
-                value.IDRESUMOPEDIDO,   
-                value.IDRESPREATIVACAO, 
+                value.IDRESUMOPEDIDO,
+                value.IDRESPREATIVACAO,
                 value.TXTMOTIVOREATIVACAO
             )
-        
+
             return res.status(200).json(response);
         } catch (error) {
             console.error("error no ComprasControllers.putReativarPedido:", error);
@@ -1659,18 +1641,18 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.updateCancelarPedido(
-                value.IDRESUMOPEDIDO,   
-                value.IDANDAMENTO, 
-                value.IDRESPCANCELAMENTO, 
-                value.DSMOTIVOCANCELAMENTO, 
-                value.DTCANCELAMENTO, 
+                value.IDRESUMOPEDIDO,
+                value.IDANDAMENTO,
+                value.IDRESPCANCELAMENTO,
+                value.DSMOTIVOCANCELAMENTO,
+                value.DTCANCELAMENTO,
                 value.STCANCELADO
             )
-        
+
 
             return res.status(200).json(response);
         } catch (error) {
@@ -1693,10 +1675,10 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
-            
-        
+
+
             const response = await comprasService.updateFinalizarPedido(
                 value.IDGRUPOEMPRESARIAL,
                 value.IDSUBGRUPOEMPRESARIAL,
@@ -1736,7 +1718,7 @@ class ComprasControllers {
     }
 
     async putPedido(req, res) {
-  
+
         try {
             const { error, value } = await atualizarPedidoSchema.validate(req.body, {
                 abortEarly: false,
@@ -1750,11 +1732,11 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-  
-        
+
+
             const response = await comprasService.updatePedido(
                 value.IDRESUMOPEDIDO,
                 value.IDGRUPOEMPRESARIAL,
@@ -1810,10 +1792,10 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
-            
-        
+
+
             const response = await comprasService.updateDistribuicaoHistoricoADM(
                 value.IDPEDIDOCOMPRA,
                 value.IDUSUARIO,
@@ -1843,10 +1825,10 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
-            
-        
+
+
             const response = await comprasService.updateDistribuicaoHistorico(
                 value.IDDISTRIBUICAOCOMPRASHISTORICO,
                 value.IDPEDIDOCOMPRA,
@@ -1868,22 +1850,22 @@ class ComprasControllers {
     async putListaPedidos(req, res) {
         let { IDRESUMOPEDIDO } = req.query;
 
-        if(!IDRESUMOPEDIDO) {
+        if (!IDRESUMOPEDIDO) {
             return res.status(400).json({ error: "IDRESUMOPEDIDO is required" });
         }
 
         try {
             const apiUrl = `${url}/api/compras/lista_pedidos.xsjs?idrespedido=${IDRESUMOPEDIDO}`
-        
+
             const response = await axios.put(apiUrl, [{
                 IDRESUMOPEDIDO,
             }]);
-     
-          
+
+
             return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.putListaPedidos:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putListaPedidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putListaPedidos" });
         }
     }
 
@@ -1901,10 +1883,10 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-          
+
             const response = await comprasService.updateDetalhePedido(
                 value.idDetPedido,
                 value.IDCOR,
@@ -1939,12 +1921,12 @@ class ComprasControllers {
                 value.GRADE,
                 value.STPEDIDOPORINTEMEDIARIO
             );
-     
-          
+
+
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.putDetalhePedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putDetalhePedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putDetalhePedido" });
         }
     }
 
@@ -1962,10 +1944,10 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-          
+
             const response = await comprasService.updateListaPromocao(
                 value.DSPROMOCAOMARKETING,
                 value.DTHORAINICIO,
@@ -1982,12 +1964,12 @@ class ComprasControllers {
                 value.STDETPROMOORIGEM,
                 value.STDETPROMODESTINO
             );
-     
-          
+
+
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.putListaPromocao:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putListaPromocao:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putListaPromocao" });
         }
     }
 
@@ -2005,25 +1987,24 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-          
+
             const response = await comprasService.updateAndamentoPedido(
                 value.IDRESUMOPEDIDO,
                 value.IDANDAMENTO,
                 value.TXTOBSDEVPEDIDO
             );
-     
-          
+
+
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.putAndamentoPedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.putAndamentoPedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.putAndamentoPedido" });
         }
     }
 
-    // CREATE
     async postSubGrupoEstrutura(req, res) {
         try {
             const { error, value } = await criarSubGrupoEstruturaSchema.validate(req.body, {
@@ -2038,7 +2019,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.createSubGrupoEstrutura(
@@ -2051,8 +2032,8 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasController.postGrupoEstrutura:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postSubGrupoEstrutura:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postSubGrupoEstrutura" });
         }
     }
 
@@ -2070,7 +2051,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.createGrupoEstrutura(
@@ -2080,8 +2061,8 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasController.postGrupoEstrutura:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postGrupoEstrutura:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postGrupoEstrutura" });
         }
     }
 
@@ -2099,7 +2080,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const apiUrl = `${url}/api/compras/condicaopagamento.xsjs`
@@ -2124,13 +2105,13 @@ class ComprasControllers {
                 value.DTULTALTERACAO,
                 value.STATIVO,
                 value.QTDDIAS,
-             
+
             );
-        
+
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasController.createCondicaoPagamento:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postCondicaoPagamento:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postCondicaoPagamento" });
         }
     }
 
@@ -2148,7 +2129,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.createUnidadeMedida(
@@ -2160,8 +2141,8 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("erro nos campos do banco:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postUnidadeMedida:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postUnidadeMedida" });
         }
     }
 
@@ -2179,7 +2160,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.createCor(
@@ -2190,8 +2171,8 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("erro ComprasController.postCores:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postCores:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postCores" });
         }
     }
 
@@ -2209,7 +2190,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.createEstilo(
@@ -2220,7 +2201,7 @@ class ComprasControllers {
                 value.IDGRUPOESTRUTURA,
                 value.STATIVO,
             );
-         
+
             return res.status(200).json(response);
         } catch (error) {
             console.error("Erro no ComprasController.postEstilos:", error);
@@ -2244,8 +2225,8 @@ class ComprasControllers {
             }]);
             return res.json(response.data);
         } catch (error) {
-            console.error("erro no ComprasControllers.createTipoTecidos:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.createTipoTecidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.createTipoTecidos" });
         }
     }
 
@@ -2264,7 +2245,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.createCategoriaPedidos(
@@ -2275,8 +2256,8 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error ComprasController.postCategoriaPedidos:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postCategoriaPedidos:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postCategoriaPedidos" });
         }
     }
 
@@ -2294,10 +2275,10 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-   
+
             const response = await comprasService.createVinculoCategoriaPedido(
                 value.IDCATEGORIAPEDIDO,
                 value.IDTAMANHO,
@@ -2305,8 +2286,8 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasController.postVinculoCategoriaPedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postVinculoCategoriaPedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postVinculoCategoriaPedido" });
         }
     }
 
@@ -2325,9 +2306,9 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
-           
+
             const response = await comprasService.createCadastroTransportador(
                 value.IDGRUPOEMPRESARIAL,
                 value.IDSUBGRUPOEMPRESARIAL,
@@ -2355,8 +2336,8 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("Error no ComprasCOntrollers.postCadastroTransportador:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postCadastroTransportador:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postCadastroTransportador" });
         }
     }
 
@@ -2369,7 +2350,7 @@ class ComprasControllers {
             STATIVO,
         } = req.body;
 
-        if(!DSFABRICANTE) {
+        if (!DSFABRICANTE) {
             return res.status(400).json({ error: "O campo 'DSFABRICANTE' é obrigatório e não pode estar vazio." });
         }
 
@@ -2386,7 +2367,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
 
@@ -2398,8 +2379,8 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.postFabricanteFornecedor:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postFabricante:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postFabricante" });
         }
     }
 
@@ -2413,11 +2394,11 @@ class ComprasControllers {
             const response = await axios.post(apiUrl, {
                 codFabricante,
             });
-            console.log(response.data,'response.data');
+            console.log(response.data, 'response.data');
             return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.postMigrarFabricanteSap:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postMigrarFabricanteSap:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postMigrarFabricanteSap" });
         }
     }
 
@@ -2436,10 +2417,10 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-         
+
             const response = await comprasService.createFabricanteFornecedor(
                 value.IDFABRICANTE,
                 value.IDFORNECEDOR,
@@ -2447,14 +2428,14 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.postFabricanteFornecedor:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postFabricanteFornecedor:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postFabricanteFornecedor" });
         }
     }
 
     async postFornecedor(req, res) {
         try {
-    
+
             const { error, value } = await criarFornecedorSchema.validate(req.body, {
                 abortEarly: false,
                 stripUnknown: true,
@@ -2467,7 +2448,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.createFornecedor(
@@ -2506,13 +2487,13 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.postFornecedor:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postFornecedor:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postFornecedor" });
         }
     }
 
     async postImagemProduto(req, res) {
-     
+
         try {
             const { error, value } = await criarImagemProdutoSchema.validate(req.body, {
                 abortEarly: false,
@@ -2526,7 +2507,7 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
             const response = await comprasService.createImagemProduto(
@@ -2539,14 +2520,14 @@ class ComprasControllers {
             );
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.postImagemProduto:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postImagemProduto:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postImagemProduto" });
         }
     }
-    
+
 
     async postFinalizarPedido(req, res) {
-        let {  
+        let {
             IDRESUMOPEDIDO,
             IDGRUPOEMPRESARIAL,
             IDSUBGRUPOEMPRESARIAL,
@@ -2580,7 +2561,7 @@ class ComprasControllers {
 
         try {
             const apiUrl = `${url}/api/compras/finalizar-pedido.xsjs`
-        
+
             const response = await axios.post(apiUrl, {
                 IDRESUMOPEDIDO,
                 IDGRUPOEMPRESARIAL,
@@ -2614,13 +2595,13 @@ class ComprasControllers {
             });
             return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.postFinalizarPedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postFinalizarPedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postFinalizarPedido" });
         }
     }
 
     async postPedido(req, res) {
-        let {  
+        let {
             IDRESUMOPEDIDO,
             IDGRUPOEMPRESARIAL,
             IDSUBGRUPOEMPRESARIAL,
@@ -2654,7 +2635,7 @@ class ComprasControllers {
 
         try {
             const apiUrl = `${url}/api/compras/lista_pedidos.xsjs`
-        
+
             const response = await axios.post(apiUrl, [{
                 IDRESUMOPEDIDO,
                 IDGRUPOEMPRESARIAL,
@@ -2686,12 +2667,12 @@ class ComprasControllers {
                 TPFISCAL,
                 STRASCUNHO,
             }]);
-     
-          
+
+
             return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.postFinalizarPedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postPedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postPedido" });
         }
     }
 
@@ -2709,10 +2690,10 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-        
+
             const response = await comprasService.createDetalhePedido(
                 value.IDRESUMOPEDIDO,
                 value.IDCOR,
@@ -2750,42 +2731,42 @@ class ComprasControllers {
                 value.GRADE,
                 value.STPEDIDOPORINTEMEDIARIO
             );
-     
-          
+
+
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.postDetalhePedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postDetalhePedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postDetalhePedido" });
         }
     }
 
     async postClonarPedido(req, res) {
-        let {  
-          IDRESUMOPEDIDOCLONAR,
-          IDRESPCADASTRO
+        let {
+            IDRESUMOPEDIDOCLONAR,
+            IDRESPCADASTRO
         } = req.body;
 
         try {
 
-            if(!IDRESUMOPEDIDOCLONAR) {
+            if (!IDRESUMOPEDIDOCLONAR) {
                 return res.status(400).json({ error: "O campo 'IDRESUMOPEDIDOCLONAR' é obrigatório e não pode estar vazio." });
             }
-            
+
             const apiUrl = `${url}/api/compras/clonar_pedidos.xsjs`
-        
+
             const response = await axios.post(apiUrl, [{
                 IDRESUMOPEDIDOCLONAR,
                 IDRESPCADASTRO
             }]);
-     
-          
+
+
             return res.json(response.data);
         } catch (error) {
-            console.error("error no ComprasControllers.postClonarPedido:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postClonarPedido:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postClonarPedido" });
         }
     }
- 
+
     async postListaPromocao(req, res) {
         try {
             const { error, value } = await criarPromocaoSchema.validate(req.body, {
@@ -2800,10 +2781,10 @@ class ComprasControllers {
                         field: detail.path.join('.'),
                         message: detail.message
                     }))
-                });  
+                });
             }
 
-          
+
             const response = await comprasService.createListaPromocao(
                 value.DSPROMOCAOMARKETING,
                 value.DTHORAINICIO,
@@ -2820,12 +2801,12 @@ class ComprasControllers {
                 value.STDETPROMOORIGEM,
                 value.STDETPROMODESTINO
             );
-     
-          
+
+
             return res.status(200).json(response);
         } catch (error) {
-            console.error("error no ComprasControllers.postListaPromocao:", error);
-            throw error;
+            console.error("Erro no ComprasControllers.postListaPromocao:", error);
+            return res.status(500).json({ error: "Erro ComprasControllers.postListaPromocao" });
         }
     }
 }

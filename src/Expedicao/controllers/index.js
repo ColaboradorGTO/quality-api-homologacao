@@ -1,11 +1,11 @@
 import axios from "axios";
-import { dataFormatada } from "../../utils/dataFormatada.js";
 import { OTClient } from "../OT/Client/index.js";
 import { OTService } from "../OT/Services/index.js";
 import criarOTSchema from '../OT/Schema/criarOTSchema.js';
 import atualizarOTSchema from '../OT/Schema/atualizarOTSchema.js';
 import 'dotenv/config';
 import consultaNFESchema from "../OT/Schema/consultaNFESchema.js";
+
 const url = process.env.API_URL;
 const otClient = new OTClient(url);
 const otService = new OTService(otClient);
@@ -27,8 +27,8 @@ class ExpedicaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaProdutosExpedicao:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaProdutosExpedicao" });
         }
 
     }
@@ -74,8 +74,8 @@ class ExpedicaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaOrdemTransferenciaExpedicao:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaOrdemTransferenciaExpedicao" });
         }
 
     }
@@ -93,8 +93,8 @@ class ExpedicaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaDetalheOT:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaDetalheOT" });
         }
     }
 
@@ -106,8 +106,8 @@ class ExpedicaoControllers {
         dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
         dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
 
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio)
-        dataPesquisaFim = dataFormatada(dataPesquisaFim)
+        dataPesquisaInicio = dataPesquisaInicio
+        dataPesquisaFim = dataPesquisaFim
 
         try {
 
@@ -116,8 +116,8 @@ class ExpedicaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaOT:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaOT" });
         }
     }
     async getListaSD(req, res,) {
@@ -128,8 +128,8 @@ class ExpedicaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaSD:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaSD" });
         }
     }
 
@@ -144,13 +144,13 @@ class ExpedicaoControllers {
         dataFimFatura = dataFimFatura ? dataFimFatura : '';
         idStatusOt = idStatusOt ? idStatusOt : '';
         try {
-            
+
             const response = await axios.get(`${url}/api/expedicao/resumo-ordem-transferencia.xsjs?page=1&idtipofiltro=1&idEmpresaOrigem=${idLojaOrigem}&idEmpresaDestino=${idLojaDestino}&datapesqinicio=${dataPesquisaInicio}&datapesqfim=${dataPesquisaFim}&idstatusot=${idStatusOt}&dtinifat=${dataInicioFatura}&dtfimfat=${dataFimFatura}`)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaFaturasOT:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaFaturasOT" });
         }
     }
     async getListaOTDepLoja(req, res,) {
@@ -159,8 +159,8 @@ class ExpedicaoControllers {
         idEmpresaDestino = idEmpresaDestino ? idEmpresaDestino : '';
         idEmpresaOrigem = idEmpresaOrigem ? idEmpresaOrigem : '';
         idTipoFiltro = idTipoFiltro ? idTipoFiltro : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         idRotina = idRotina ? idRotina : '';
         pageSize = pageSize ? pageSize : '';
         page = page ? page : '';
@@ -170,8 +170,8 @@ class ExpedicaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaOTDepLoja:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaOTDepLoja" });
         }
     }
 
@@ -183,8 +183,8 @@ class ExpedicaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaStatusOT:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaStatusOT" });
         }
     }
 
@@ -199,8 +199,8 @@ class ExpedicaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaRotinaMovimentacao:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaRotinaMovimentacao" });
         }
     }
     async getListaImpressaoEtiquetaOT(req, res,) {
@@ -212,11 +212,11 @@ class ExpedicaoControllers {
         pageSize = pageSize ? pageSize : '';
         try {
             const response = await axios.get(`${url}/api/expedicao/impressao-etiqueta-ot.xsjs?id=${idResumoOT}&stAtivo=${stAtivo}&pageSize=${pageSize}&page=${page}`)
-           
+
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaImpressaoEtiquetaOT:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaImpressaoEtiquetaOT" });
         }
     }
 
@@ -229,11 +229,11 @@ class ExpedicaoControllers {
         pageSize = pageSize ? pageSize : '';
         try {
             const response = await axios.get(`${url}/api/expedicao/impressao-entrega.xsjs?id=${idResumoOT}&pageSize=${pageSize}&page=${page}`)
-          
+
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database getListaImpressaoEntrega:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaImpressaoEntrega:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaImpressaoEntrega" });
         }
     }
 
@@ -249,8 +249,8 @@ class ExpedicaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.getListaNFESaidaTransferencia:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.getListaNFESaidaTransferencia" });
         }
     }
 
@@ -300,8 +300,8 @@ class ExpedicaoControllers {
 
             return res.status(200).json(response.data);
         } catch (error) {
-            console.log('Erro ao atualizar ordem de transferência:', error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.updateOrdemTransferencia:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.updateOrdemTransferencia" });
         }
     }
 
@@ -321,8 +321,8 @@ class ExpedicaoControllers {
 
             return res.status(200).json({ message: 'Atualizado com sucesso' });
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.updateAlterarSD:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.updateAlterarSD" });
         }
     }
 
@@ -342,130 +342,10 @@ class ExpedicaoControllers {
 
             return res.status(200).json({ message: 'Cadastrado com sucesso' });
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ExpedicaoControllers.storeInserirSD:", error);
+            return res.status(500).json({ error: "Erro ExpedicaoControllers.storeInserirSD" });
         }
     }
-
-    /*    async putResumoOrdemTransferencia(req, res) {
-           
-           try {
-               const {error, value} = atualizarOTSchema.validate(req.body, {
-                   abortEarly: false,
-                   stripUnknown: true
-               });
-       
-               if(error) {
-                   return res.status(400).json({
-                       message: 'Dados inválidos',
-                       errors: error.details.map(detail => ({
-                           field: detail.path.join('.'),
-                           message: detail.message
-                       }))
-                   });
-               }
-   
-               if(!value.IDRESUMOOT) {
-                   return res.status(400).json({message: 'IDRESUMOOT é obrigatório.'});
-               }
-        
-   
-               const response = await otService.updateOT(
-                       value.IDRESUMOOT,
-                       value.IDEMPRESAORIGEM,
-                       value.IDEMPRESADESTINO,
-                       value.IDOPERADOREXPEDICAO,
-                       value.NUTOTALITENS,
-                       value.QTDTOTALITENS,
-                       value.QTDTOTALITENSRECEPCIONADO,
-                       value.QTDTOTALITENSDIVERGENCIA,
-                       value.NUTOTALVOLUMES,
-                       value.TPVOLUME,
-                       value.VRTOTALCUSTO,
-                       value.VRTOTALVENDA,
-                       value.DTRECEPCAO,
-                       value.IDOPERADORRECEPTOR,
-                       value.DSOBSERVACAO,
-                       value.IDUSRCANCELAMENTO,
-                       value.IDSTDIVERGENCIA,
-                       value.OBSDIVERGENCIA,
-                       value.STEMISSAONFE,
-                       value.NUMERONFE,
-                       value.STENTRADAINVENTARIO,
-                       value.QTDCONFERENCIA,
-                       value.IDSTATUSOT,
-                       value.IDUSRAJUSTE,
-                       value.DTAJUSTE,
-                       value.QTDTOTALITENSAJUSTE,
-                       value.dadosdetalheot,
-       
-               );
-              
-               return res.status(200).json(response);
-           } catch(error) {
-               console.log('Erro ao atualizar ordem de transferência:', error);
-               return res.status(500).json({message: 'Erro ao atualizar ordem de transferência.'});
-               
-           }
-       } */
-
-    /*     async putResumoOrdemTransferencia(req, res) {
-            try {
-                const { error, value } = atualizarOTSchema.validate(req.body, {
-                    abortEarly: false,
-                    stripUnknown: true
-                });
-    
-                if (error) {
-                    return res.status(400).json({
-                        message: 'Dados inválidos',
-                        errors: error.details.map(detail => ({
-                            field: detail.path.join('.'),
-                            message: detail.message
-                        }))
-                    });
-                }
-                const dadosdetalheot = value.dadosdetalheot;
-                const response = await otService.updateOT({
-    
-                    IDRESUMOOT: value.IDRESUMOOT,
-                    IDPRODUTO: value.IDPRODUTO,
-                    IDEMPRESAORIGEM: value.IDEMPRESAORIGEM,
-                    IDEMPRESADESTINO: value.IDEMPRESADESTINO,
-                    IDOPERADOREXPEDICAO: value.IDOPERADOREXPEDICAO,
-                    NUTOTALITENS: value.NUTOTALITENS,
-                    QTDTOTALITENS: value.QTDTOTALITENS,
-                    QTDTOTALITENSRECEPCIONADO: value.QTDTOTALITENSRECEPCIONADO,
-                    QTDTOTALITENSDIVERGENCIA: value.QTDTOTALITENSDIVERGENCIA,
-                    NUTOTALVOLUMES: value.NUTOTALVOLUMES,
-                    TPVOLUME: value.TPVOLUME,
-                    VRTOTALCUSTO: value.VRTOTALCUSTO,
-                    VRTOTALVENDA: value.VRTOTALVENDA,
-                    DTRECEPCAO: value.DTRECEPCAO,
-                    IDOPERADORRECEPTOR: value.IDOPERADORRECEPTOR,
-                    DSOBSERVACAO: value.DSOBSERVACAO,
-                    IDUSRCANCELAMENTO: value.IDUSRCANCELAMENTO,
-                    IDSTDIVERGENCIA: value.IDSTDIVERGENCIA,
-                    OBSDIVERGENCIA: value.OBSDIVERGENCIA,
-                    STEMISSAONFE: value.STEMISSAONFE,
-                    NUMERONFE: value.NUMERONFE,
-                    STENTRADAINVENTARIO: value.STENTRADAINVENTARIO,
-                    QTDCONFERENCIA: value.QTDCONFERENCIA,
-                    IDSTATUSOT: value.IDSTATUSOT,
-                    IDUSRAJUSTE: value.IDUSRAJUSTE,
-                    DTAJUSTE: value.DTAJUSTE,
-                    QTDTOTALITENSAJUSTE: value.QTDTOTALITENSAJUSTE,
-                    dadosdetalheot,
-                });
-    
-                return res.status(200).json(response);
-            } catch (error) {
-    
-                console.error("Erro no ConferenciaCegaController.putResumoOrdemTransferencia:", error);
-                res.status(500).json({ error: "Erro ao atualizar ot" });
-                throw error;
-            }
-        } */
 
     async putResumoOrdemTransferencia(req, res) {
         try {
@@ -525,7 +405,6 @@ class ExpedicaoControllers {
 
             console.error("Erro no ConferenciaCegaController.putResumoOrdemTransferencia:", error);
             res.status(500).json({ error: "Erro ao atualizar ot" });
-            throw error;
         }
     }
 

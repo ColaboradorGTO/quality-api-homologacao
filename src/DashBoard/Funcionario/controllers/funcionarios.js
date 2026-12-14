@@ -19,13 +19,13 @@ class DashBoardFuncionariosControllers {
 
             const apiUrl = `${url}/api/dashboard/funcionario.xsjs?idEmpresa=${idEmpresa}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl);
-        
-            return res.json(response.data); 
+
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error; 
+            console.error("Erro no DashBoardFuncionariosControllers.getListaFuncionarios:", error);
+            return res.status(500).json({ error: "Erro DashBoardFuncionariosControllers.getListaFuncionarios" });
         }
     }
 }
 
-export default new DashBoardFuncionariosControllers();
+export default new DashBoardFuncionariosControllers(); 

@@ -2,7 +2,6 @@ import axios from "axios";
 import 'dotenv/config';
 import { CredSystemInformaticaClient } from "../client/index.js";
 import { CredSystemInformaticaServices } from "../service/index.js";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 
 const url = process.env.API_URL;
 const credSystemInformaticaClient = new CredSystemInformaticaClient(url);
@@ -15,8 +14,8 @@ class CredSystemInformaticaControllers {
 
         try {
             idEmpresa = idEmpresa ? idEmpresa : '';
-            dataPesquisaInicio = dataPesquisaInicio ? dataFormatada(dataPesquisaInicio) : '';
-            dataPesquisaFim = dataPesquisaFim ? dataFormatada(dataPesquisaFim) : '';
+            dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+            dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
             page = page ? page : '';
             pageSize = pageSize ? pageSize : '';
 
@@ -25,8 +24,9 @@ class CredSystemInformaticaControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no CredSystemInformaticaControllers.getListaCadastroClienteCredSystem:", error);
+            return res.status(500).json({ error: "Erro CredSystemInformaticaControllers.getListaCadastroClienteCredSystem" });
+
         }
     }
 
@@ -35,8 +35,8 @@ class CredSystemInformaticaControllers {
 
         try {
             idEmpresa = idEmpresa ? idEmpresa : '';
-            dataPesquisaInicio = dataPesquisaInicio ? dataFormatada(dataPesquisaInicio) : '';
-            dataPesquisaFim = dataPesquisaFim ? dataFormatada(dataPesquisaFim) : '';
+            dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+            dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
             page = page ? page : '';
             pageSize = pageSize ? pageSize : '';
 
@@ -45,8 +45,8 @@ class CredSystemInformaticaControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no CredSystemInformaticaControllers.getListaMeioPagamentoCredSystem:", error);
+            return res.status(500).json({ error: "Erro CredSystemInformaticaControllers.getListaMeioPagamentoCredSystem" });
         }
     }
 
@@ -55,8 +55,8 @@ class CredSystemInformaticaControllers {
 
         try {
             idEmpresa = idEmpresa ? idEmpresa : '';
-            dataPesquisaInicio = dataPesquisaInicio ? dataFormatada(dataPesquisaInicio) : '';
-            dataPesquisaFim = dataPesquisaFim ? dataFormatada(dataPesquisaFim) : '';
+            dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+            dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
             page = page ? page : '';
             pageSize = pageSize ? pageSize : '';
             const apiUrl = `${url}/api/informatica/parceria-credsystem.xsjs?idEmpresa=${idEmpresa}&dtInicio=${dataPesquisaInicio}&dtFim=${dataPesquisaFim}&page=${page}&pageSize=${pageSize}`
@@ -64,8 +64,8 @@ class CredSystemInformaticaControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no CredSystemInformaticaControllers.getListaParceriaCredSystem:", error);
+            return res.status(500).json({ error: "Erro CredSystemInformaticaControllers.getListaParceriaCredSystem" });
         }
     }
 }

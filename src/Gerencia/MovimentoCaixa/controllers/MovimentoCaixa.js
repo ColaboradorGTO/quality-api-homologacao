@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import 'dotenv/config';
 import { MovimentoCaixaClient } from "../client/index.js";
 import { MovimentoCaixaService } from "../services/index.js";
@@ -8,7 +7,6 @@ import schemaListaAjusteRecebimento from "../schema/schemaListaAjusteRecebimento
 
 const movimentoCaixaClient = new MovimentoCaixaClient(process.env.API_URL);
 const movimentoCaixaService = new MovimentoCaixaService(movimentoCaixaClient);
-//const url = 'http://164.152.245.77:8000/quality/concentrador_node';
 const url = process.env.API_URL;
 
 class MovimentoCaixaControllers {
@@ -19,15 +17,16 @@ class MovimentoCaixaControllers {
             idEmpresa = Number(idEmpresa);
             const pageSize = 100;
             const offset = (pageNumber - 1) * pageSize;
-            dataPesq = dataFormatada(dataPesq)
+            dataPesq = dataPesq
             try {
                 const apiUrl = `${url}/api/movimento-caixa/ajuste-fisicodinheiro.xsjs?pagesize=${pageSize}&idEmpresa=${idEmpresa}&offset=${offset}`
                 const response = await axios.get(apiUrl)
 
                 return res.json(response.data);
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no MovimentoCaixaControllers.getlistaCaixasMovimentojuste:", error);
+                return res.status(500).json({ error: "Erro MovimentoCaixaControllers.getlistaCaixasMovimentojuste" });
+
             }
         }
     }
@@ -45,8 +44,9 @@ class MovimentoCaixaControllers {
 
                 return res.json(response.data);
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no MovimentoCaixaControllers.getlistaAjusteMovimentoCaixa:", error);
+                return res.status(500).json({ error: "Erro MovimentoCaixaControllers.getlistaAjusteMovimentoCaixa" });
+
             }
         }
     }
@@ -66,8 +66,8 @@ class MovimentoCaixaControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Error no MovimentoCaixaControllers.listaCaixasMovimentoGerencia:", error);
-            return res.status(500).json({ error: error.message });
+            console.error("Erro no MovimentoCaixaControllers.getlistaCaixasMovimentoGerencia:", error);
+            return res.status(500).json({ error: "Erro MovimentoCaixaControllers.getlistaCaixasMovimentoGerencia" });
         }
     }
 
@@ -86,8 +86,8 @@ class MovimentoCaixaControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Error no MovimentoCaixaControllers.getListaFechamentoCaixa:", error);
-            return res.status(500).json({ error: error.message });
+            console.error("Erro no MovimentoCaixaControllers.getListaFechamentoCaixa:", error);
+            return res.status(500).json({ error: "Erro MovimentoCaixaControllers.getListaFechamentoCaixa" });
         }
     }
 
@@ -116,9 +116,8 @@ class MovimentoCaixaControllers {
 
             return res.status(200).json(response);
         } catch (error) {
-            console.log('Erro no MovimentoCaixaControllers.putListaAtualizacaoStatus:', error);
-            return res.status(500).json({ message: 'Erro ExtratosControllers.postListaAjusteExtrato' });
-
+            console.error("Erro no MovimentoCaixaControllers.putListaAtualizacaoStatus:", error);
+            return res.status(500).json({ error: "Erro MovimentoCaixaControllers.putListaAtualizacaoStatus" });
         }
     }
 
@@ -155,8 +154,8 @@ class MovimentoCaixaControllers {
 
             return res.status(200).json(response);
         } catch (error) {
-            console.log('Erro no MovimentoCaixaControllers.putListaAjusteRecebimento:', error);
-            return res.status(500).json({ message: 'Erro ExtratosControllers.postListaAjusteExtrato' });
+            console.error("Erro no MovimentoCaixaControllers.putListaAjusteRecebimento:", error);
+            return res.status(500).json({ error: "Erro MovimentoCaixaControllers.putListaAjusteRecebimento" });
         }
     }
 }
