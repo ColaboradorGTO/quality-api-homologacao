@@ -65,27 +65,28 @@ class DepositosControllers {
   }
 
   async getListaConciliarBancoConsolidado(req, res) {
-    let { idConta, pageSize, page, dataPesquisaInicio, dataPesquisaFim, dataCompensacaoInicio, dataCompensacaoFim, dataMovimentoInicio, dataMovimentoFim } = req.query;
+    let { idConta, pageSize, page, dataPesquisaInicio, dataPesquisaFim, dataCompInicio, dataCompFim, dataMovInicio, dataMovFim } = req.query;
 
     pageSize = pageSize ? pageSize : '';
     page = page ? page : '';
     idConta = idConta ? idConta : '';
     dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
     dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
-    dataCompensacaoInicio = dataCompensacaoInicio ? dataCompensacaoInicio : '';
-    dataCompensacaoFim = dataCompensacaoFim ? dataCompensacaoFim : '';
-    dataMovimentoInicio = dataMovimentoInicio ? dataMovimentoInicio : '';
-    dataMovimentoFim = dataMovimentoFim ? dataMovimentoFim : '';
+    dataCompInicio = dataCompInicio ? dataCompInicio : '';
+    dataCompFim = dataCompFim ? dataCompFim : '';
+    dataMovInicio = dataMovInicio ? dataMovInicio : '';
+    dataMovFim = dataMovFim ? dataMovFim : '';
 
     try {
-      const apiUrl =
-        `${url}/api/financeiro/deposito-loja-consolidado.xsjs?page=${page}&pageSize=${pageSize}&idConta=${idConta}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&dataCompensacaoInicio=${dataCompensacaoInicio}&dataCompensacaoFim=${dataCompensacaoFim}&dataMovimentoInicio=${dataMovimentoInicio}&dataMovimentoFim=${dataMovimentoFim}`;
+      const apiUrl = `${url}/api/financeiro/deposito-loja-consolidado.xsjs?page=${page}&pageSize=${pageSize}&idConta=${idConta}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&dataCompInicio=${dataCompInicio}&dataCompFim=${dataCompFim}&datamovinicio=${dataMovInicio}&datamovfim=${dataMovFim}`;
       const response = await axios.get(apiUrl)
-
+      
       return res.json(response.data);
     } catch (error) {
-      console.error("Erro no DepositosControllers.getListaConciliarBanco:", error);
-      return res.status(500).json({ error: "Erro DepositosControllers.getListaConciliarBanco" });
+      console.error("Unable to connect to the database:", error);
+      return res.status(500).json({
+        message: 'Erro interno ao buscar DepositosControllers.getListaConciliarBancoConsolidado.',
+      });
     }
 
   }

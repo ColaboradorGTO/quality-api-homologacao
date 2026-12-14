@@ -50,7 +50,11 @@ export class ComprasClient {
         IDPRODUTO,
         IDRESPATUALIZACAO,
         GRADE,
-        STPEDIDOPORINTEMEDIARIO    
+        STPEDIDOPORINTEMEDIARIO,
+        VRPERCIPI,
+        VRIPI,
+        VRPERCENCARGOS,
+        VRENCARGOS
     ) {
         const response = await this.api.put(`${url}/api/compras/lista_detalhepedidos.xsjs`, [{
             idDetPedido,
@@ -67,6 +71,10 @@ export class ComprasClient {
             NUCAIXA,
             UND,
             VRUNITBRUTO,
+            VRPERCIPI,
+            VRIPI,
+            VRPERCENCARGOS,
+            VRENCARGOS,
             DESC01,
             DESC02,
             DESC03,
