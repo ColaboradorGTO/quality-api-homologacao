@@ -6,5 +6,6 @@ const authRoutes = new Router();
 
 
 authRoutes.post('/login', AuthentiCationController.login);
+authRoutes.post('/hash-senha', AuthentiCationController.criarHashSenha);
 
 export default authRoutes;

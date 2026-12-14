@@ -6,7 +6,6 @@ import { empresaDiarioSchema } from "../schema/empresaDiario.js";
 import { caixaSchema } from "../schema/index.js";
 import { todosCaixasSchema } from "../schema/todosCaixas.js";
 import { caixaServices as CaixaServices } from "../services/index.js";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 
 const url = process.env.API_URL;
 const caixaClient = new CaixaClient(url);
@@ -22,8 +21,8 @@ class CaixaControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no CaixaControllers.getUf:", error);
+            return res.status(500).json({ error: "Erro CaixaControllers.getUf" });
         }
     }
 
@@ -33,7 +32,7 @@ class CaixaControllers {
         try {
             idEmpresa = idEmpresa ? idEmpresa : '';
             idCaixaWeb = idCaixaWeb ? idCaixaWeb : '';
-            dataUltimaAtualizacao = dataUltimaAtualizacao ? dataFormatada(dataUltimaAtualizacao) : '';
+            dataUltimaAtualizacao = dataUltimaAtualizacao ? dataUltimaAtualizacao : '';
             page = page ? page : '';
             pageSize = pageSize ? pageSize : '';
             byId = byId ? byId : '';
@@ -45,8 +44,8 @@ class CaixaControllers {
             return res.json(response.data);
 
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no CaixaControllers.getListaCaixas:", error);
+            return res.status(500).json({ error: "Erro CaixaControllers.getListaCaixas" });
         }
 
     }
@@ -63,8 +62,8 @@ class CaixaControllers {
                     return res.status(500).json({ message: "Erro ao buscar caixas." });
                 }
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no CaixaControllers.getListaCaixasID:", error);
+                return res.status(500).json({ error: "Erro CaixaControllers.getListaCaixasID" });
             }
         }
     }

@@ -7,6 +7,7 @@ AdministrativoCaixa.get('/listaCaixasMovimento', ADMCaixasControllers.getListaCa
 AdministrativoCaixa.get('/quebra-caixa-loja-resumo', ADMCaixasControllers.getListaQuebraCaixaResumoADM)
 AdministrativoCaixa.get('/listaCaixasFechados', ADMCaixasControllers.getRetornoListaCaixasFechados)
 AdministrativoCaixa.get('/pesquisa-movimento-caixa', ADMCaixasControllers.getPesquisaMovimentoDeCaixa)
+AdministrativoCaixa.get('/listaCaixasMovimento', ADMCaixasControllers.getRetornoListaCaixasMovimento)
 
 export default AdministrativoCaixa;
 

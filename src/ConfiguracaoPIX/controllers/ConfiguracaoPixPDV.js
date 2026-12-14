@@ -19,8 +19,8 @@ class ConfiguracaoPixPDVControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ConfiguracaoPixPDVControllers.getListaConfiguracaoPixPDV:", error);
+            return res.status(500).json({ error: "Erro ConfiguracaoPixPDVControllers.getListaConfiguracaoPixPDV" });
         }
     }
 

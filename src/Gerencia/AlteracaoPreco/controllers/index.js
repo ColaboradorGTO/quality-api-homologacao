@@ -4,7 +4,6 @@ import { GerenciaService } from "../service/gerenciaService.js";
 import { GerenciaClient } from "../client/gerenciaClient.js";
 
 const url = process.env.API_URL;
-//const url = 'http://164.152.245.77:8000/quality/concentrador_node';
 
 const gerenciaClient = new GerenciaClient(url);
 const gerenciaService = new GerenciaService(gerenciaClient);
@@ -43,13 +42,11 @@ class GERAlteracaoPrecoControllers {
             const apiUrl = `${url}/api/administrativo/alteracao-preco.xsjs?idEmpresa=${idEmpresa}&grupo=${grupo}&subgrupo=${subGrupo}&descProduto=${descProduto}&codBarras=${codBarras}&estoque=${estoque}&dataInicio=${dataPesquisaInicio}&dataFim=${dataPesquisaFim}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl);
            
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro no GeRAlteracaoPrecoControllers:", error);
             res.status(500).json({ error: "Erro ao buscar dados de alteração de preço" });
-            throw error;
         }
-        
     }
 
         async getVendasDigitais(req, res) {

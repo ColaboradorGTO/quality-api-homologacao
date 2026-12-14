@@ -18,8 +18,8 @@ class BancoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Error no FinanceiroControllers.getListaBanco:", error);
-            throw error;
+            console.error("Erro no BancoControllers.getListaBanco:", error);
+            return res.status(500).json({ error: "Erro BancoControllers.getListaBanco" });
         }
     }
 
@@ -37,8 +37,8 @@ class BancoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Error no FinanceiroControllers.getListaContaBanco:", error);
-            throw error;
+              console.error("Erro no BancoControllers.getListaContaBanco:", error);
+            return res.status(500).json({ error: "Erro BancoControllers.getListaContaBanco" });
         }
     }
 

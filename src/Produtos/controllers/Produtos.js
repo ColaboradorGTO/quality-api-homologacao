@@ -1,8 +1,6 @@
 import axios from "axios";
-import { dataFormatada } from "../../utils/dataFormatada.js";
 import 'dotenv/config';
 const url = process.env.API_URL;
-//const url = process.env.API_URL_HML;
 
 import schemaCriarAlteracaoPrecoProduto from "../schema/criarAlteracaoPrecoProduto.js";
 import schemaAtualizarProdutoAvulso from "../schema/atualizarProdutoAvulso.js";
@@ -12,7 +10,7 @@ import { ProdutosClient } from "../client/index.js.js";
 import { ProdutosServices } from "../service/index.js";
 const produtosClient = new ProdutosClient(url);
 const produtosServices = new ProdutosServices(produtosClient);
-
+ 
 class ProdutoControllers {
 
     async getListaPedidos(req, res) {
@@ -34,8 +32,9 @@ class ProdutoControllers {
             const response = await axios.get(apiUrl)
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaPedidos:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaPedidos" });
+
         }
 
     }
@@ -53,8 +52,8 @@ class ProdutoControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaParceiroNegocio:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaParceiroNegocio" });
         }
     }
 
@@ -75,8 +74,8 @@ class ProdutoControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaProdutosLojaQuality:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaProdutosLojaQuality" });
         }
     }
 
@@ -94,8 +93,8 @@ class ProdutoControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaProdutosPrecoInformatica:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaProdutosPrecoInformatica" });
         }
     }
 
@@ -117,8 +116,8 @@ class ProdutoControllers {
             const response = await axios.get(apiUrl)
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaProdutosInformaticaQuality:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaProdutosInformaticaQuality" });
         }
     }
 
@@ -138,8 +137,8 @@ class ProdutoControllers {
             const response = await axios.get(apiUrl)
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaProdutosLojaSap:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaProdutosLojaSap" });
         }
     }
 
@@ -171,8 +170,8 @@ class ProdutoControllers {
             const response = await axios.get(apiUrl)
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaGrade:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaGrade" });
         }
     }
 
@@ -219,8 +218,8 @@ class ProdutoControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaResponsavelAlteracaoPreco:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaResponsavelAlteracaoPreco" });
         }
     }
 
@@ -244,8 +243,8 @@ class ProdutoControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaAlteracaoPrecoResumo:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaAlteracaoPrecoResumo" });
         }
     }
 
@@ -262,8 +261,8 @@ class ProdutoControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaAlteracaoPrecoDetalhe:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaAlteracaoPrecoDetalhe" });
         }
     }
 
@@ -281,8 +280,8 @@ class ProdutoControllers {
 
             const apiUrl = `${url}/api/produtos/lista-produtos-etiqueta-SAP.xsjs?idLista=${idLista}&id=${idProduto}&descProd=${descricao}&codeBars=${codBarras}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-           
-            return res.json(response.data); 
+
+            return res.json(response.data);
         } catch (error) {
             console.error("ProdutoControllers.ListaProdutosEtiquetagem:", error.code || '', error.message);
             return res.status(500).json({
@@ -302,11 +301,11 @@ class ProdutoControllers {
 
             const apiUrl = `${url}/api/produtos/grupo-estrutura-mercadologica.xsjs?dsGrupoEstrutura=${dsGrupoEstrutura}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-           
+
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no ProdutoControllers.getProdutosEstruturaMercadologica:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro ProdutoControllers.getProdutosEstruturaMercadologica" });
         }
     }
 
@@ -321,11 +320,11 @@ class ProdutoControllers {
 
             const apiUrl = `${url}/api/produtos/subgrupo-estrutura-mercadologica.xsjs?idsGrpEstruturas=${idSubGrupo}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-     
+
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no ProdutoControllers.getProdutosSubGrupoEstruturaMercadologica:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro ProdutoControllers.getProdutosSubGrupoEstruturaMercadologica" });
         }
     }
 
@@ -346,29 +345,29 @@ class ProdutoControllers {
 
             const apiUrl = `${url}/api/produtos/produto.xsjs?id=${idProduto}&nome=${nomeProduto}&codBarras=${codBarras}&dtInicio=${dataPesquisaInicio}&dtFim=${dataPesquisaFim}&stAtivo=${stAtivo}&NomeOuCodBarras=${nomeCodBarras}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-     
+
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ProdutoControllers.getProdutosSubGrupoEstruturaMercadologica:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaProdutosCadastradosAvulso:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaProdutosCadastradosAvulso" });
         }
     }
 
     async getListaProdutosParaAlterar(req, res) {
-        let { 
+        let {
             dataPesquisaInicio,
-            dataPesquisaFim, 
+            dataPesquisaFim,
             idProduto,
-            idEmpresa, 
-            idGrupoEmpresarial, 
-            codBarras, 
+            idEmpresa,
+            idGrupoEmpresarial,
+            codBarras,
             descricaoProduto,
             idGrupoEstrutura,
             idSubGrupo,
             precoInicial,
             precoFinal,
-            page, 
-            pageSize 
+            page,
+            pageSize
         } = req.query;
 
         dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
@@ -389,22 +388,22 @@ class ProdutoControllers {
 
             const apiUrl = `${url}/api/produtos/busca-produtos-para-alterar.xsjs?dtCadProdInicio=${dataPesquisaInicio}&dtCadProdFim=${dataPesquisaFim}&id=${idProduto}&idEmpresa=${idEmpresa}&idGrupoEmpresarial=${idGrupoEmpresarial}&codeBars=${codBarras}&descProd=${descricaoProduto}&idGrpEstrutura=${idGrupoEstrutura}&idsSubgrpEstrutura=${idSubGrupo}&precoInicial=${precoInicial}&precoFinal=${precoFinal}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-            
+
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ProdutoControllers.getProdutosSubGrupoEstruturaMercadologica:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.getListaProdutosParaAlterar:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaProdutosParaAlterar" });
         }
     }
-  
+
     async getListaDetalhePromocaoPrecoClube(req, res) {
-        let { 
+        let {
             idPromocao,
             dataInicio,
             dataFim,
             status,
-            page, 
-            pageSize 
+            page,
+            pageSize
         } = req.query;
 
         idPromocao = idPromocao ? idPromocao : '';
@@ -418,11 +417,11 @@ class ProdutoControllers {
 
             const apiUrl = `${url}/api/produtos/detalhe-promocao-produto-clube.xsjs?idPromocao=${idPromocao}&dataInicio=${dataInicio}&dataFim=${dataFim}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-            
+
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no ProdutoControllers.getListaDetalhePromocaoPrecoClube:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro ProdutoControllers.getListaDetalhePromocaoPrecoClube" });
         }
     }
 
@@ -445,8 +444,8 @@ class ProdutoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("erro no ProdutoControllers  putAlteracoesPrecoProduto:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.putAlteracoesPrecoProduto:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.putAlteracoesPrecoProduto" });
         }
     }
 
@@ -497,8 +496,8 @@ class ProdutoControllers {
 
             return res.status(200).json(response);
         } catch (error) {
-            console.error("erro no ProdutoControllers  putProdutoAvulso:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.putProdutoAvulso:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.putProdutoAvulso" });
         }
     }
 
@@ -548,8 +547,8 @@ class ProdutoControllers {
 
             return res.status(200).json(response);
         } catch (error) {
-            console.error("erro no ProdutoControllers  postProdutoAvulso:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.postProdutoAvulso:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.postProdutoAvulso" });
         }
     }
 
@@ -587,8 +586,8 @@ class ProdutoControllers {
 
             return res.status(200).json(response);
         } catch (error) {
-            console.error("erro no ProdutoControllers  putAlteracoesPrecoProduto:", error);
-            throw error;
+            console.error("Erro no ProdutoControllers.postAlteracoesPrecoProduto:", error);
+            return res.status(500).json({ error: "Erro ProdutoControllers.postAlteracoesPrecoProduto" });
         }
     }
 
@@ -602,7 +601,7 @@ class ProdutoControllers {
         try {
             const apiUrl = `${url}/api/produtos/produto-preco-clube-produtos.xsjs?idProduto=${encodeURIComponent(idProduto)}&idPromocao=${idPromocao}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl);
-            
+
             return res.json(response.data);
         } catch (error) {
             console.error("erro no ProdutoControllers.getProdutoPrecoClubePromocao:", error);
@@ -612,12 +611,12 @@ class ProdutoControllers {
 
     async getPromocaoProdutoClube(req, res) {
         let { idPromocao, dataInicio, dataFim, status, page, pageSize } = req.query;
-            idPromocao = idPromocao ? idPromocao : '';
-            status = status ? status : '';
-            dataInicio = dataInicio ? dataInicio : '';
-            dataFim = dataFim ? dataFim : '';
-            page = page ? page : '';
-            pageSize = pageSize ? pageSize : '';
+        idPromocao = idPromocao ? idPromocao : '';
+        status = status ? status : '';
+        dataInicio = dataInicio ? dataInicio : '';
+        dataFim = dataFim ? dataFim : '';
+        page = page ? page : '';
+        pageSize = pageSize ? pageSize : '';
 
         try {
             const apiUrl = `${url}/api/produtos/promocao-produto-clube.xsjs?idPromocao=${idPromocao}&dataInicio=${dataInicio}&dataFim=${dataFim}&status=${status}&page=${page}&pageSize=${pageSize}`;
@@ -644,7 +643,7 @@ class ProdutoControllers {
         try {
             const apiUrl = `${url}/api/produtos/produto-preco-clube.xsjs?idEmpresa=${idEmpresa}&idProduto=${encodeURIComponent(idProduto)}&idPromocao=${idPromocao}&dataInicio=${dataInicio}&dataFim=${dataFim}&status=${status}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl);
-            
+
             return res.json(response.data);
         } catch (error) {
             console.error("erro no ProdutoControllers.getProdutoPrecoClube:", error);
@@ -663,7 +662,7 @@ class ProdutoControllers {
 
             } = req.body;
 
-            
+
 
             const response = await axios.put(`${url}/api/produtos/produto-preco-clube.xsjs`, [{
                 DTHORAFIMVIGENCIA,
@@ -671,7 +670,7 @@ class ProdutoControllers {
                 IDPROMOCAO,
                 IDPRODUTO
             }]);
-            
+
             return res.status(200).json(response.data);
         } catch (error) {
             console.error("erro no ProdutoControllers.putAlteracoesPrecoProdutoClube:", error?.response?.data || error);
@@ -680,7 +679,7 @@ class ProdutoControllers {
     }
 
 
-    async postAlteracoesPrecoProdutoClube (req, res) {
+    async postAlteracoesPrecoProdutoClube(req, res) {
         try {
             let {
                 DSPROMOCAO,
@@ -694,7 +693,7 @@ class ProdutoControllers {
                 DTHORAINICIOVIGENCIA,
                 DTHORAFIMVIGENCIA,
                 PRODUTOS
-        }]);
+            }]);
 
             return res.status(200).json(response.data);
         } catch (error) {
@@ -721,7 +720,7 @@ class ProdutoControllers {
                 STATIVO,
                 IDPROMOCAO,
                 PRODUTOS
-        }]);
+            }]);
 
             return res.status(200).json(response.data);
         } catch (error) {
@@ -731,7 +730,7 @@ class ProdutoControllers {
     }
 
     // Grava os produtos (PRODUTOPRECOCLUBE) vinculados a uma promoção já criada
-    async postProdutosPrecoClube (req, res) {
+    async postProdutosPrecoClube(req, res) {
         try {
             let {
                 IDPROMOCAO,
@@ -759,6 +758,6 @@ class ProdutoControllers {
             return res.status(500).json({ error: error?.response?.data?.message || "Erro no servidor ao cadastrar produtos do clube." });
         }
     }
-}   
+}
 
 export default new ProdutoControllers();

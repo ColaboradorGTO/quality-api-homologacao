@@ -3,7 +3,6 @@ import 'dotenv/config';
 const url = process.env.API_URL;
 import { EmpresaInformaticaClient } from "../client/index.js";
 import { EmpresaInformaticaServices } from "../service/index.js";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 
 const empresaInformaticaClient = new EmpresaInformaticaClient(url);
 const empresaInformaticaServices = new EmpresaInformaticaServices(empresaInformaticaClient);
@@ -15,8 +14,8 @@ class EmpresasInformaticaControllers {
         try {
             idEmpresa = idEmpresa ? idEmpresa : '';
             status = status ? status : '';
-            dataPesquisaInicio = dataPesquisaInicio ? dataFormatada(dataPesquisaInicio) : '';
-            dataPesquisaFim = dataPesquisaFim ? dataFormatada(dataPesquisaFim) : '';
+            dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+            dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
             page = page ? page : '';
             pageSize = pageSize ? pageSize : '';
             const apiUrl = `${url}/api/informatica/vendas-lojas.xsjs?idEmpresa=${idEmpresa}&status=${status}&dataInicio=${dataPesquisaInicio}&dataFim=${dataPesquisaFim}&page=${page}&pageSize=${pageSize}`
@@ -25,8 +24,9 @@ class EmpresasInformaticaControllers {
             return res.json(response.data);
 
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EmpresasInformaticaControllers.getListaVendasLojaInformatica:", error);
+            return res.status(500).json({ error: "Erro EmpresasInformaticaControllers.getListaVendasLojaInformatica" });
+
         }
 
     }
@@ -47,8 +47,8 @@ class EmpresasInformaticaControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EmpresasInformaticaControllers.getListaEmpresasInformatica:", error);
+            return res.status(500).json({ error: "Erro EmpresasInformaticaControllers.getListaEmpresasInformatica" });
         }
     }
 
@@ -60,8 +60,8 @@ class EmpresasInformaticaControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EmpresasInformaticaControllers.getListaMarcas:", error);
+            return res.status(500).json({ error: "Erro EmpresasInformaticaControllers.getListaMarcas" });
         }
     }
 
@@ -74,8 +74,8 @@ class EmpresasInformaticaControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EmpresasInformaticaControllers.getListaGrupoEmpresas:", error);
+            return res.status(500).json({ error: "Erro EmpresasInformaticaControllers.getListaGrupoEmpresas" });
         }
 
     }
@@ -93,8 +93,8 @@ class EmpresasInformaticaControllers {
             return res.json(response.data);
 
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EmpresasInformaticaControllers.getListaAtualizaEmpresaDiario:", error);
+            return res.status(500).json({ error: "Erro EmpresasInformaticaControllers.getListaAtualizaEmpresaDiario" });
 
         }
 
@@ -118,8 +118,8 @@ class EmpresasInformaticaControllers {
             return res.json(response.data);
 
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EmpresasInformaticaControllers.getListaVendasAlloc:", error);
+            return res.status(500).json({ error: "Erro EmpresasInformaticaControllers.getListaVendasAlloc" });
         }
 
     }

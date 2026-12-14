@@ -24,8 +24,9 @@ class DevolucaoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no DevolucaoControllers.getListaMotivosDevolucao:", error);
+      return res.status(500).json({ error: "Erro DevolucaoControllers.getListaMotivosDevolucao" });
+
     }
   }
 
@@ -60,7 +61,7 @@ class DevolucaoControllers {
     }
   }
 
-    async postMotivoDevolucao(req, res) {
+  async postMotivoDevolucao(req, res) {
 
     try {
       const { error, value } = criarDevolucaoSchema.validate(req.body, {

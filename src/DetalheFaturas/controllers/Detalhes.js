@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../utils/dataFormatada.js";
 import 'dotenv/config';
 const url = process.env.API_URL;
 
@@ -10,17 +9,16 @@ class DetalheFaturasControllers {
     let { idEmpresa, page, pageSize, dataPesquisaInicio, dataPesquisaFim, } = req.query;
     if (!isNaN(idEmpresa)) {
       idEmpresa = Number(idEmpresa);
-      dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataPesquisaInicio : '';
-      dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataPesquisaFim : '';
+      dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+      dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
       page = page ? page : '';
       pageSize = pageSize ? pageSize : '';
-
 
       try {
         const apiUrl = `${url}/api/detalhe-fatura.xsjs?idEmpresa=${idEmpresa}&dataPesquisaInic=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`
         const response = await axios.get(apiUrl)
 
-        return res.json(response.data); // Retorna
+        return res.json(response.data); 
       } catch (error) {
         console.error("Unable to connect to the database:", error);
         throw error;

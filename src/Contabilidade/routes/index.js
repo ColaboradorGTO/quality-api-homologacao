@@ -20,6 +20,7 @@ routes.get('/status-alvara', ContabilidadeControllers.getStatusAlvara)
 routes.get('/ncm-excecao', ContabilidadeControllers.getNcmExcecao)
 routes.post('/cadastrar-ncm-excecao', ContabilidadeControllers.postNcmExcecao)
 routes.put('/ncm-excecao/:id', ContabilidadeControllers.putNcmExcecao)
+routes.get('/buscar-produtos', ContabilidadeControllers.getBuscarProdutos)
 
 routes.put('/vinculoAlvarasEmpresa/:id', ContabilidadeControllers.putVinculoAlvarasEmpresas)
 routes.put('/arquivosAnexosAlvara/:id', ContabilidadeControllers.putArquivosAnexosAlvara)

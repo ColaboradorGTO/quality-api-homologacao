@@ -2,7 +2,6 @@ import axios from "axios";
 import 'dotenv/config';
 import { ExtratoServices } from "../service/index.js";
 import { ExtratoClient } from "../client/index.js";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 const url = process.env.API_URL;
 
 const extratoClient = new ExtratoClient(url)
@@ -25,10 +24,10 @@ class DashBoardExtratoControllers {
                 const response = await axios.get(apiUrl)
 
 
-                return res.json(response.data); // Retorna
+                return res.json(response.data);
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no DashBoardExtratoControllers.getListaExtratoDaLojaPeriodo:", error);
+                return res.status(500).json({ error: "Erro DashBoardExtratoControllers.getListaExtratoDaLojaPeriodo" });
             }
         }
     }
@@ -39,18 +38,18 @@ class DashBoardExtratoControllers {
         if (!isNaN(idEmpresa)) {
             idEmpresa = Number(idEmpresa);
 
-            dataPesquisaInicio = dataFormatada(dataPesquisaInicio)
-            dataPesquisaFim = dataFormatada(dataPesquisaFim)
+            dataPesquisaInicio = dataPesquisaInicio
+            dataPesquisaFim = dataPesquisaFim
 
 
             try {
                 const apiUrl = `${url}/api/dashboard/extrato-loja-periodo.xsjs?pageSize=500&page=1&idEmpresa=${idEmpresa}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`
                 const response = await axios.get(apiUrl)
 
-                return res.json(response.data); // Retorna
+                return res.json(response.data);
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no DashBoardExtratoControllers.getListaExtratoDaLojaPeriodoADM:", error);
+                return res.status(500).json({ error: "Erro DashBoardExtratoControllers.getListaExtratoDaLojaPeriodoADM" });
             }
         }
     }

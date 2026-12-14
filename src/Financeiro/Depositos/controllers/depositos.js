@@ -2,7 +2,6 @@ import axios from "axios";
 import 'dotenv/config';
 import { DepositoService } from "../services/index.js";
 import { DepositoClient } from "../client/index.js";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import schemaAtualizarDepositoLoja from "../schema/schemaAtualizarDepositoLoja.js";
 
 const url = process.env.API_URL;
@@ -29,11 +28,12 @@ class DepositosControllers {
     try {
       const apiUrl = `${url}/api/financeiro/deposito-loja.xsjs?idConta=${idConta}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&dataCompInicio=${dataCompensacaoInicio}&dataCompFim=${dataCompensacaoFim}&dataMovInicio=${dataMovimentoInicio}&dataMovFim=${dataMovimentoFim}&page=${page}&pageSize=${pageSize}`
       const response = await axios.get(apiUrl);
-     
+
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no DepositosControllers.getListaConciliarBanco:", error);
+      return res.status(500).json({ error: "Erro DepositosControllers.getListaConciliarBanco" });
+
     }
 
   }
@@ -58,8 +58,8 @@ class DepositosControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no DepositosControllers.getListaConciliarBanco:", error);
+      return res.status(500).json({ error: "Erro DepositosControllers.getListaConciliarBanco" });
     }
 
   }
@@ -84,8 +84,8 @@ class DepositosControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no DepositosControllers.getListaConciliarBanco:", error);
+      return res.status(500).json({ error: "Erro DepositosControllers.getListaConciliarBanco" });
     }
 
   }

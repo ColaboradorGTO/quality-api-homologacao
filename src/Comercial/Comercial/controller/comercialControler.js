@@ -19,13 +19,13 @@ class ComercialControllers {
         pageSize = pageSize ? pageSize : '';
         try {
             const apiUrl = `${url}/api/comercial/empresa.xsjs?idmarca=${idMarca}`;
-            
+
             const response = await axios.get(apiUrl)
-            
+
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("ComercialControllers.getListaEmpresaComercial:", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaEmpresaComercial:", error);
+            return res.status(500).json({ error: "Erro ComercialControllers.getListaEmpresaComercial" });
         }
 
     }
@@ -46,7 +46,7 @@ class ComercialControllers {
             return res.json(response.data); // Retorna
         } catch (error) {
             console.error("Erro no ComercialControllers.getListaVendasMarcaPorPeriodoComercial:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro ComercialControllers.getListaVendasMarcaPorPeriodoComercial" });
         }
 
     }
@@ -69,10 +69,10 @@ class ComercialControllers {
 
                 const response = await axios.get(apiUrl)
 
-                return res.json(response.data); 
+                return res.json(response.data);
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no ComercialControllers.getListaVendasEstoqueGrupoSubGrupoComercial:", error);
+                return res.status(500).json({ error: "Erro ComercialControllers.getListaVendasEstoqueGrupoSubGrupoComercial" });
             }
         }
     }
@@ -86,8 +86,8 @@ class ComercialControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database tabela :", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaColaboradorRelatorio:", error);
+            return res.status(500).json({ error: "Erro ComercialControllers.getListaColaboradorRelatorio" });
         }
     }
 
@@ -109,10 +109,10 @@ class ComercialControllers {
             const apiUrl = `${url}/api/comercial/custo-por-loja.xsjs?page=&dataInicio=${dataPesquisaInicio}&dataFim=${dataPesquisaFim}&idGrupoEmpresarial=${idGrupoEmpresarial}&idEmpresa=${idEmpresa}&descricaoProduto=${descricaoProduto}&uf=${ufPesquisa}&idFornecedor=${idFornecedor}&idGrupoGrade=${idGrupo}&idGrade=${idGrade}&idMarcaProduto=${idMarcaProduto}`;
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); 
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ComercialControllers.getListaVendasCustoLojas:", error);
+            return res.status(500).json({ error: "Erro ComercialControllers.getListaVendasCustoLojas" });
         }
     }
 }

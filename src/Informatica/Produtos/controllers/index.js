@@ -26,8 +26,9 @@ class ProdutosInformaticaControllers {
                     return res.status(500).json({ message: "Erro ao buscar produtos." });
                 }
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no ProdutosInformaticaControllers.getListaProdutoPreco:", error);
+                return res.status(500).json({ error: "Erro ProdutosInformaticaControllers.getListaProdutoPreco" });
+
             }
         }
     }
@@ -48,12 +49,11 @@ class ProdutosInformaticaControllers {
                 return res.status(500).json({ message: "Erro ao buscar produtos." });
             }
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ProdutosInformaticaControllers.getListaProdutoPrecoInformatica:", error);
+            return res.status(500).json({ error: "Erro ProdutosInformaticaControllers.getListaProdutoPrecoInformatica" });
+
         }
-
     }
-
 }
 
 

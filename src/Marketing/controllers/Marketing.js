@@ -8,8 +8,8 @@ import { atualizarProdutoEmpresaSchema } from '../schema/atualizarCampanhaEmpres
 import { createProdutoEmpresaSchema } from '../schema/createCampanhaEmpresa.js';
 import { createCampanhaClientSchema } from '../schema/createCampanhaClient.js';
 import { createProdutoPromocaoSchema } from '../schema/createProdutoPromocao.js';
-const url = process.env.API_URL;
 
+const url = process.env.API_URL;
 const marketingClient = new MarketingClient(url)
 const marketingService = new MarketingServices(marketingClient);
 
@@ -27,8 +27,8 @@ class MarketingControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no MarketingControllers.getListaProdutosPromocao:", error);
+            return res.status(500).json({ error: "Erro MarketingControllers.getListaProdutosPromocao" });
         }
     }
 
@@ -43,8 +43,8 @@ class MarketingControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no MarketingControllers.getListaPromocao:", error);
+            return res.status(500).json({ error: "Erro MarketingControllers.getListaPromocao" });
         }
     }
 
@@ -59,8 +59,8 @@ class MarketingControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no MarketingControllers.getListaCampanha:", error);
+            return res.status(500).json({ error: "Erro MarketingControllers.getListaCampanha" });
         }
     }
 
@@ -78,8 +78,8 @@ class MarketingControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no MarketingControllers.getListaCampanhaCliente:", error);
+            return res.status(500).json({ error: "Erro MarketingControllers.getListaCampanhaCliente" });
         }
 
     }
@@ -324,7 +324,7 @@ class MarketingControllers {
 
             return res.status(200).json(response);
         } catch (error) {
-            console.error("Erro no MarketingControllers.putCaixaLoja", error);
+            console.error("Erro no MarketingControllers.postProdutoPromocao", error);
             return res.status(500).json({ error: "Erro no servidor" });
         }
     }

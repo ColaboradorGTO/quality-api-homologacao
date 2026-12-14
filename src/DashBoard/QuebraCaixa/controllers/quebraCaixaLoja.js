@@ -49,7 +49,6 @@ class QuebraCaixaControllers {
         try {
 
             const apiUrl = `${url}/api/dashboard/quebra-caixa/lista-quebra-caixa.xsjs?pageSize=${pageSize}&page=${page}&idEmpresa=${idEmpresa}&dataPesquisaInic=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idMarca=${idMarca}&cpfquebraop=${cpfOperadorQuebra}&stQuebraPositivaNegativa=${stQuebraPositivaNegativa}&uf=${uf}`;
-            // const apiUrl = `http://164.152.245.77:8000/quality/concentrador_homologacao/api/dashboard/quebra-caixa/lista-quebra-caixa.xsjs?pageSize=${pageSize}&page=${page}&idEmpresa=${idEmpresa}&dataPesquisaInic=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idMarca=${idMarca}&cpfquebraop=${cpfOperadorQuebra}&stQuebraPositivaNegativa=${stQuebraPositivaNegativa}&uf=${uf}`;
             const response = await axios.get(apiUrl);
 
             return res.json(response.data);
@@ -76,8 +75,8 @@ class QuebraCaixaControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no QuebraCaixaControllers.getQuebraCaixaID:", error);
+            return res.status(500).json({ error: "Erro QuebraCaixaControllers.getQuebraCaixaID" });
         }
     }
 
@@ -85,8 +84,8 @@ class QuebraCaixaControllers {
         let { idEmpresa, dataPesquisaInicio, dataPesquisaFim, quebra, idMarca, cpfOperadorQuebra } = req.query;
 
         idEmpresa = idEmpresa ? idEmpresa : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         quebra = quebra ? quebra : '';
         idMarca = idMarca ? idMarca : '';
         cpfOperadorQuebra = cpfOperadorQuebra ? cpfOperadorQuebra : '';
@@ -98,8 +97,8 @@ class QuebraCaixaControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no QuebraCaixaControllers.getListaQuebraCaixaPositiva:", error);
+            return res.status(500).json({ error: "Erro QuebraCaixaControllers.getListaQuebraCaixaPositiva" });
         }
 
     }
@@ -108,12 +107,11 @@ class QuebraCaixaControllers {
         let { idEmpresa, dataPesquisaInicio, dataPesquisaFim, quebra, idMarca, cpfOperadorQuebra } = req.query;
 
         idEmpresa = idEmpresa ? idEmpresa : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         quebra = quebra ? quebra : '';
         idMarca = idMarca ? idMarca : '';
         cpfOperadorQuebra = cpfOperadorQuebra ? cpfOperadorQuebra : '';
-
 
         try {
 
@@ -122,8 +120,8 @@ class QuebraCaixaControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no QuebraCaixaControllers.getListaQuebraCaixaNegativa:", error);
+            return res.status(500).json({ error: "Erro QuebraCaixaControllers.getListaQuebraCaixaNegativa" });
         }
     }
 
@@ -209,8 +207,8 @@ class QuebraCaixaControllers {
             return res.status(200).json(response);
 
         } catch (error) {
-            console.error("Erro no putStatusQuebraCaixaLoja:", error);
-            res.status(500).json({ error: "Erro ao criar  putStatusQuebraCaixaLoja" });
+            console.error("Erro no putListaStatusQuebraCaixa:", error);
+            res.status(500).json({ error: "Erro ao criar  putListaStatusQuebraCaixa" });
         }
     }
 

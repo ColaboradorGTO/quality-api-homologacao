@@ -1,6 +1,5 @@
 import axios from "axios";
 import 'dotenv/config';
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 const url = process.env.API_URL;
 
 class DashBoardVendasControllers {
@@ -16,8 +15,8 @@ class DashBoardVendasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Error no DashBoardVendasControllers.getRetornoVendasAtivasDetalheProduto:", error);
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getRetornoVendasAtivasDetalheProduto:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getRetornoVendasAtivasDetalheProduto" });
         }
     }
 
@@ -36,7 +35,7 @@ class DashBoardVendasControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no DashBoardVendasControllers.getListaVendaDetalhe:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaVendaDetalhe" });
         }
     }
 
@@ -58,7 +57,7 @@ class DashBoardVendasControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no DashBoardVendasControllers.getVendasConvenioDescontoFuncionario:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getVendasConvenioDescontoFuncionario" });
         }
     }
 
@@ -78,7 +77,7 @@ class DashBoardVendasControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no DashBoardVendasControllers.getListaResumoVendasConvenio:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaResumoVendasConvenio" });
         }
     }
 
@@ -97,9 +96,8 @@ class DashBoardVendasControllers {
             const response = await axios.get(apiUrl);
             return res.json(response.data);
         } catch (error) {
-            console.error("Error in DashBoardVendasControllers.getListaVendasLojaResumidoGerencia:", error);
-
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getListaVendasLojaResumidoGerencia:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaVendasLojaResumidoGerencia" });
         }
     }
 
@@ -118,10 +116,10 @@ class DashBoardVendasControllers {
             const apiUrl = `${url}/api/dashboard/venda/venda-vendedor.xsjs?idEmpresa=${idEmpresa}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Error in DashBoardVendasControllers.getListaVendasVendedorPeriodoGerencia:", error);
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getListaVendasVendedorPeriodoGerencia:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaVendasVendedorPeriodoGerencia" });
         }
     }
 
@@ -136,8 +134,8 @@ class DashBoardVendasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getListaRecebimento:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaRecebimento" });
         }
     }
 
@@ -154,8 +152,8 @@ class DashBoardVendasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getListaCaixaMovimentosGerencia:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaCaixaMovimentosGerencia" });
         }
     }
 
@@ -174,10 +172,10 @@ class DashBoardVendasControllers {
             const apiUrl = `${url}/api/dashboard/venda/resumo-venda-caixa.xsjs?idVenda=${idVenda}&status=${status}&idEmpresa=${idEmpresa}&dataFechamento=${dataFechamento}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("erro no  DashBoardVendasControllers.getListaResumoVendasCaixas")
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getListaResumoVendasCaixas:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaResumoVendasCaixas" });
         }
 
     }
@@ -195,10 +193,10 @@ class DashBoardVendasControllers {
             const apiUrl = `${url}/api/dashboard/venda/lista-caixas-fechados-nao-conferidos.xsjs?idEmpresa=${idEmpresa}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("erro no  DashBoardVendasControllers.getListaCaixasFechados")
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getListaCaixasFechados:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaCaixasFechados" });
         }
 
     }
@@ -219,9 +217,8 @@ class DashBoardVendasControllers {
 
                 return res.json(response.data);
             } catch (error) {
-                console.error("Erro ao conectar ao servidor:", error);
-
-                throw error;
+                console.error("Erro no DashBoardVendasControllers.getResumoVendaGerencia:", error);
+                return res.status(500).json({ error: "Erro DashBoardVendasControllers.getResumoVendaGerencia" });
             }
 
         }
@@ -238,8 +235,8 @@ class DashBoardVendasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getRetornoListaVendaDetalhe:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getRetornoListaVendaDetalhe" });
         }
     }
 
@@ -255,8 +252,8 @@ class DashBoardVendasControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getRetornoListaVendasAtivasDetalheProduto:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getRetornoListaVendasAtivasDetalheProduto" });
         }
     }
 
@@ -265,25 +262,20 @@ class DashBoardVendasControllers {
 
         idVenda = idVenda ? idVenda : '';
         idEmpresa = idEmpresa ? idEmpresa : '';
-        //idFuncPN = idFuncPN ? idFuncPN : '';
-        //dataInicio = dataInicio ? dataInicio : '';
         idFuncionarioPN = idFuncionarioPN ? idFuncionarioPN : '';
-        dataFormatada(dataFechamento);
-        dataFormatada(dataInicio);
+        dataFechamento;
+        dataInicio;
         status = status ? status : '';
 
-        /*  idEmpresaLogin = idEmpresaLogin ? idEmpresaLogin : '';
-         idFuncionarioPN = idFuncionarioPN ? idFuncionarioPN : '';
-         dataFormatada(dataFechamento)
-         dataFormatada(dataInicio) */
+
         try {
             const apiUrl = `${url}/api/dashboard/venda/resumo-venda-convenio-desconto.xsjs?page=${page}&pageSize=${pageSize}&status=False&idEmpresa=${idEmpresa}&dataInicio=${dataInicio}&dataFechamento=${dataFechamento}&idFuncPN=${idFuncionarioPN}`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getRetornoListaVendasConvenioDescontoFuncionario:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getRetornoListaVendasConvenioDescontoFuncionario" });
         }
     }
 
@@ -292,15 +284,15 @@ class DashBoardVendasControllers {
 
         try {
             idEmpresa = idEmpresa ? idEmpresa : '';
-            dataFechamento = dataFormatada(dataFechamento) || '';
-            dataInicio = dataFormatada(dataInicio) || '';
+            dataFechamento = dataFechamento || '';
+            dataInicio = dataInicio || '';
             const apiUrl = `${url}/api/dashboard/venda/resumo-venda-convenio-desconto.xsjs?pagesize=1000&status=False&idEmpresa=${idEmpresa}&dataInicio=${dataInicio}&dataFechamento=${dataFechamento}`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getRetornoListaVendasConvenioDesconto:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getRetornoListaVendasConvenioDesconto" });
         }
     }
 
@@ -315,10 +307,10 @@ class DashBoardVendasControllers {
                 const apiUrl = `${url}/api/dashboard/venda/vendedor.xsjs?idEmpresa=${idEmpresa}&dataFechamento=${dataFechamento}&page=${page}&pagesize=${pageSize}`
                 const response = await axios.get(apiUrl)
 
-                return res.json(response.data); // Retorna
+                return res.json(response.data);
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no DashBoardVendasControllers.getListaVendasVendedorGerencia:", error);
+                return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaVendasVendedorGerencia" });
             }
         }
     }
@@ -334,10 +326,10 @@ class DashBoardVendasControllers {
                 const apiUrl = `${url}/api/dashboard/venda/resumo-venda-caixa.xsjs?pagesize=100&status=False&idEmpresa=${idEmpresa}&dataFechamento=${dataFechamento}`
                 const response = await axios.get(apiUrl)
 
-                return res.json(response.data); // Retorna
+                return res.json(response.data);
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no DashBoardVendasControllers.getListaResumoVendasAtivaGerencia:", error);
+                return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaResumoVendasAtivaGerencia" });
             }
         }
     }
@@ -350,10 +342,10 @@ class DashBoardVendasControllers {
             const apiUrl = `${url}/api/dashboard/venda/resumo-venda-caixa.xsjs?idVenda=${idVenda}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardVendasControllers.getListaVendasGerencia:", error);
+            return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaVendasGerencia" });
         }
 
     }
@@ -365,15 +357,15 @@ class DashBoardVendasControllers {
 
             const pageSize = 100;
             const offset = (pageNumber - 1) * pageSize;
-            dataFechamento = dataFormatada(dataFechamento)
+            dataFechamento = dataFechamento
             try {
                 const apiUrl = `${url}/api/dashboard/venda/resumo-venda-caixa.xsjs?pagesize=100&status=True&idEmpresa=${idEmpresa}&dataFechamento=${dataFechamento}`
                 const response = await axios.get(apiUrl)
 
-                return res.json(response.data); // Retorna
+                return res.json(response.data);
             } catch (error) {
-                console.error("Unable to connect to the database:", error);
-                throw error;
+                console.error("Erro no DashBoardVendasControllers.getListaResumoVendasCanceladasGerencia:", error);
+                return res.status(500).json({ error: "Erro DashBoardVendasControllers.getListaResumoVendasCanceladasGerencia" });
             }
         }
     }

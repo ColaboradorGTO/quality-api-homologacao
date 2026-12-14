@@ -31,8 +31,9 @@ class RelatorioBiController {
             return res.json(response.data);
 
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no RelatorioBiController.getListaLinkRelatorioBI:", error);
+            return res.status(500).json({ error: "Erro RelatorioBiController.getListaLinkRelatorioBI" });
+
         }
 
     }
@@ -52,8 +53,8 @@ class RelatorioBiController {
             return res.json(response.data);
 
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no RelatorioBiController.getListaRelatorioBI:", error);
+            return res.status(500).json({ error: "Erro RelatorioBiController.getListaRelatorioBI" });
         }
     }
 

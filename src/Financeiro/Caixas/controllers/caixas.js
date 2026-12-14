@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import 'dotenv/config';
 import fechaCaixaZeradoSchema from "../schema/fecharCaixaZeradoSchema.js";
 import { CaixaClient } from "../client/caixaClient.js";
@@ -14,8 +13,8 @@ class CaixasControllers {
     let { idMarca, dataPesquisaInicio, dataPesquisaFim, idLoja, idLojaPesquisa, page, pageSize } = req.query;
 
     idMarca = idMarca ? idMarca : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     idLoja = idLoja ? idLoja : '';
     idLojaPesquisa = idLojaPesquisa ? idLojaPesquisa : '';
     page = page ? page : '';
@@ -27,8 +26,8 @@ class CaixasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no CaixasControllers.getListaCaixasMovmentoFinanceiro:", error);
+      return res.status(500).json({ error: "Erro CaixasControllers.getListaCaixasMovmentoFinanceiro" });
     }
   }
 
@@ -47,8 +46,8 @@ class CaixasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no CaixasControllers.getListaCaixaStatus:", error);
+      return res.status(500).json({ error: "Erro CaixasControllers.getListaCaixaStatus" });
     }
 
   }
@@ -57,8 +56,8 @@ class CaixasControllers {
     let { idEmpresa, idMarca, dataPesquisaInicio, dataPesquisaFim, page, pageSize } = req.query;
     idEmpresa = idEmpresa ? idEmpresa : '';
     idMarca = idMarca ? idMarca : '';
-    dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-    dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+    dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+    dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
     page = page ? page : ''
     pageSize = pageSize ? pageSize : ''
     try {
@@ -68,11 +67,11 @@ class CaixasControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no CaixasControllers.getListaCaixaZerados:", error);
+      return res.status(500).json({ error: "Erro CaixasControllers.getListaCaixaZerados" });
     }
   }
-  
+
   async putFecharCaixaZerado(req, res) {
     try {
       const { error, value } = fechaCaixaZeradoSchema.validate(req.body, {

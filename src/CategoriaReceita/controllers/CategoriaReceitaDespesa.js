@@ -7,11 +7,11 @@ const url = process.env.API_URL;
 const categoriaReceitaClient = new CategoriaReceitaClient(url)
 const categoriaReceitaService = new CategoriaReceitaService(categoriaReceitaClient);
 
-class CategoriaReceitaDespesasControllers  {
+class CategoriaReceitaDespesasControllers {
 
-    async getListaCategoriaDespesas(req,res) {
-        
-        let {idCategoria, tipoCategoria, pageSize, page } = req.query;
+    async getListaCategoriaDespesas(req, res) {
+
+        let { idCategoria, tipoCategoria, pageSize, page } = req.query;
         try {
             idCategoria = idCategoria ? idCategoria : '';
             tipoCategoria = tipoCategoria ? tipoCategoria : '';
@@ -20,15 +20,15 @@ class CategoriaReceitaDespesasControllers  {
             const apiUrl = `${url}/api/categoria-receita-despesa.xsjs`;
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); 
-        } catch(error) {
+            return res.json(response.data);
+        } catch (error) {
             console.error("Erro no CategoriaReceitaDespesasControllers.getListaCategoriaDespesas:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro CategoriaReceitaDespesasControllers.getListaCategoriaDespesas" });
         }
-        
+
     }
 
-    async getListaCategoriaDespesasFinanceira(req,res) {
+    async getListaCategoriaDespesasFinanceira(req, res) {
         let { } = req.query;
 
         try {
@@ -36,11 +36,11 @@ class CategoriaReceitaDespesasControllers  {
             const apiUrl = `${url}/api/categoria-receita-despesa.xsjs?tipo=D`;
             const response = await axios.get(apiUrl)
             return res.json(response.data); // Retorna
-        } catch(error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+        } catch (error) {
+            console.error("Erro no CategoriaReceitaDespesasControllers.getListaCategoriaDespesasFinanceira:", error);
+            return res.status(500).json({ error: "Erro CategoriaReceitaDespesasControllers.getListaCategoriaDespesasFinanceira" });
         }
-        
+
     }
 }
 

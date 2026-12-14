@@ -1,10 +1,9 @@
 import axios from "axios";
 import 'dotenv/config';
-const url = process.env.API_URL;
-
 import { ClienteInformaticaClient } from "../client/index.js"
 import { ClientesInformaticaServices } from "../service/index.js"
 
+const url = process.env.API_URL;
 const clienteInformaticaClient = new ClienteInformaticaClient(url);
 const clientesInformaticaServices = new ClientesInformaticaServices(clienteInformaticaClient);
 
@@ -24,8 +23,8 @@ class clientesInformaticaController {
                 return res.status(500).json({ message: "Erro ao buscar caixas." });
             }
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no clientesInformaticaController.getListaCliente:", error);
+            return res.status(500).json({ error: "Erro clientesInformaticaController.getListaCliente" });
         }
 
     }
@@ -52,8 +51,8 @@ class clientesInformaticaController {
             return res.json(response.data);
 
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no clientesInformaticaController.getListaClienteIformatica:", error);
+            return res.status(500).json({ error: "Erro clientesInformaticaController.getListaClienteIformatica" });
         }
 
     }
