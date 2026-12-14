@@ -14,15 +14,16 @@ class DashBoardRelatorioControllers {
 
         if (!isNaN(idEmpresaLogin)) {
             idEmpresaLogin = Number(idEmpresaLogin);
-   
+
             try {
                 const apiUrl = `${url}/api/relatorio-bi.xsjs?pageSize=500&page=1&id=${idEmpresaLogin}&idrelatorio=${idRelatorio}`
                 const response = await axios.get(apiUrl)
 
                 return res.json(response.data);
             } catch (error) {
-                console.error("Erro no DashBoardControllers.getListaRelatorioBIGerencia:", error);
-                throw error;
+
+                console.error("Erro no DashBoardRelatorioControllers.getListaRelatorioBIGerencia:", error);
+                return res.status(500).json({ error: "Erro DashBoardRelatorioControllers.getListaRelatorioBIGerencia" });
             }
         }
     }

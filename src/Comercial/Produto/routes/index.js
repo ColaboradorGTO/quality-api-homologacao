@@ -11,5 +11,10 @@ comercialProdutoRoutes.get('/vendas-por-produtos', ComercialProdutoControllers.g
 comercialProdutoRoutes.get('/vendas-vendedor-estrutura', ComercialProdutoControllers.getListaVendasVendedorEstrutura)
 comercialProdutoRoutes.get('/produtos-mais-vendidos', ComercialProdutoControllers.getListaProdutosMaisVendidosEstrutura)
 comercialProdutoRoutes.get('/vendas-por-estrutura', ComercialProdutoControllers.getListaVendasIndicadoresEstrutura)
+comercialProdutoRoutes.get('/listaVendasPorProduto', ComercialProdutoControllers.getListaVendasEstruturaProdutos)
+comercialProdutoRoutes.get('/colaboradorProdutosVendidos', ComercialProdutoControllers.getListaColaboradorProdutosVendidos)
+comercialProdutoRoutes.get('/grupo-produto', ComercialProdutoControllers.getListaGrupoProduto)
+comercialProdutoRoutes.get('/listaProdutoSap', ComercialProdutoControllers.getListaProdutoSap)
+comercialProdutoRoutes.put('/funcionario-loja-comercial/:id', ComercialProdutoControllers.putFuncionarios)
 
 export default comercialProdutoRoutes;

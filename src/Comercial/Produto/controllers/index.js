@@ -14,16 +14,16 @@ class ComercialProdutoControllers {
     let { idEmpresaLogin, dataPesquisaInicio, dataPesquisaFim } = req.query;
     if (!isNaN(idEmpresaLogin)) {
       idEmpresaLogin = Number(idEmpresaLogin);
-      dataPesquisaInicio = dataFormatada(dataPesquisaInicio)
-      dataPesquisaFim = dataFormatada(dataPesquisaFim)
+      dataPesquisaInicio = dataPesquisaInicio
+      dataPesquisaFim = dataPesquisaFim
       try {
         const apiUrl = `${url}/api/comercial/vendas-por-produto.xsjs?idEmpresa=${idEmpresaLogin}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`;
         const response = await axios.get(apiUrl)
 
         return res.json(response.data); // Retorna
       } catch (error) {
-        console.error("Unable to connect to the database:", error);
-        throw error;
+        console.error("Erro no ComercialProdutoControllers.getListaVendasEstruturaProdutos:", error);
+        return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaVendasEstruturaProdutos" });
       }
     }
   }
@@ -50,8 +50,8 @@ class ComercialProdutoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.getListaColaboradorProdutosVendidos:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaColaboradorProdutosVendidos" });
     }
 
   }
@@ -67,8 +67,8 @@ class ComercialProdutoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.getListaGrupoProduto:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaGrupoProduto" });
     }
   }
 
@@ -84,8 +84,8 @@ class ComercialProdutoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.getListaSubGrupoProduto:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaSubGrupoProduto" });
     }
   }
 
@@ -104,7 +104,7 @@ class ComercialProdutoControllers {
       return res.json(response.data);
     } catch (error) {
       console.error("Erro no ComercialProdutoControllers.getListaVendasPorProduto:", error);
-      throw error;
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaVendasPorProduto" });
     }
   }
 
@@ -121,8 +121,8 @@ class ComercialProdutoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.getListaMarcaProduto:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaMarcaProduto" });
     }
   }
 
@@ -135,8 +135,8 @@ class ComercialProdutoControllers {
 
       return res.json(response.data); // Retorna
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.getListaProdutoSap:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaProdutoSap" });
     }
   }
 
@@ -153,8 +153,8 @@ class ComercialProdutoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.getListaFornecedorProduto:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaFornecedorProduto" });
     }
   }
 
@@ -180,8 +180,8 @@ class ComercialProdutoControllers {
 
       return res.json(response.data); // Retorna
     } catch (error) {
-      console.error("Error in ComercialProdutoControllers.getListaVendasVendedorEstrutura:", error);
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.getListaVendasVendedorEstrutura:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaVendasVendedorEstrutura" });
     }
   }
 
@@ -208,8 +208,8 @@ class ComercialProdutoControllers {
 
       return res.json(response.data); // Retorna
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.getListaProdutosMaisVendidosEstrutura:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaProdutosMaisVendidosEstrutura" });
     }
 
   }
@@ -236,8 +236,8 @@ class ComercialProdutoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Error in ComercialProdutoControllers.getListaVendasIndicadoresEstrutura:", error);
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.getListaVendasIndicadoresEstrutura:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.getListaVendasIndicadoresEstrutura" });
     }
 
   }
@@ -274,9 +274,9 @@ class ComercialProdutoControllers {
 
       return res.status(200).json(response);
     } catch (error) {
-      console.error("Erro no ContabilidadeControllers.putFuncionarios:", error);
-      res.status(500).json({ error: "Erro ao atualizar putFuncionarios" });
-      throw error;
+      console.error("Erro no ComercialProdutoControllers.putFuncionarios:", error);
+      console.error("Erro no ComercialProdutoControllers.putFuncionarios:", error);
+      return res.status(500).json({ error: "Erro ComercialProdutoControllers.putFuncionarios" });
     }
   }
 

@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import { ExtratoService } from "../../../Financeiro/Extrato/service/extratoService.js";
 import { ExtratoClient } from "../client/extratoClient.js";
 
@@ -16,8 +15,8 @@ class ExtratoControllers {
             idEmpresa = Number(idEmpresa);
             const pageSize = 100;
             const offset = (pageNumber - 1) * pageSize;
-            dataPesqInicio = dataFormatada(dataPesqInicio)
-            dataPesqFim = dataFormatada(dataPesqFim)
+            dataPesqInicio = dataPesqInicio
+            dataPesqFim = dataPesqFim
 
             try {
                 const apiUrl = `${url}/api/dashboard/extrato-loja-periodo.xsjs?pageSize=${pageSize}&idEmpresa=${idEmpresa}&dataPesquisaInicio=${dataPesqInicio}&dataPesquisaFim=${dataPesqFim}`

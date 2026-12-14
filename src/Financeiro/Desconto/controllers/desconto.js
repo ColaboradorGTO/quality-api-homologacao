@@ -25,8 +25,9 @@ class DescontoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no DescontoControllers.getListaDescontoVendas:", error);
+      return res.status(500).json({ error: "Erro DescontoControllers.getListaDescontoVendas" });
+
     }
   }
 
@@ -53,8 +54,8 @@ class DescontoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no DescontoControllers.getListaDescontoMotivoVendas:", error);
+      return res.status(500).json({ error: "Erro DescontoControllers.getListaDescontoMotivoVendas" });
     }
   }
 
@@ -80,8 +81,8 @@ class DescontoControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+      console.error("Erro no DescontoControllers.getListaDescontoVendasSimplificada:", error);
+      return res.status(500).json({ error: "Erro DescontoControllers.getListaDescontoVendasSimplificada" });
     }
   }
 }

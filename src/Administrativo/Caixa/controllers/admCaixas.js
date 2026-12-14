@@ -1,6 +1,5 @@
 import axios from "axios";
 import 'dotenv/config';
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 const url = process.env.API_URL;
 
 class ADMCaixasControllers {
@@ -49,7 +48,7 @@ class ADMCaixasControllers {
             idEmpresa = Number(idEmpresa);
             const pageSize = 100;
             const offset = (pageNumber - 1) * pageSize;
-            dataPesquisa = dataFormatada(dataPesquisa)
+            dataPesquisa = dataPesquisa
 
             try {
                 const apiUrl = `${url}/api/administrativo/quebra-caixa-loja.xsjs?idEmpresa=${idEmpresa}&dataPesquisa=${dataPesquisa}`
@@ -69,7 +68,7 @@ class ADMCaixasControllers {
         if (!isNaN(idEmpresa)) {
             idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
             pageSize = pageSize ? pageSize : '';
-            dataFechamento = dataFormatada(dataFechamento)
+            dataFechamento = dataFechamento ? dataFechamento : '';
             try {
                 const apiUrl = `${url}/api/administrativo/lista-caixas-fechados.xsjs?idEmpresa=${idEmpresa}&pageSize=${pageSize}&dataFechamento=${dataFechamento}`;
                 const response = await axios.get(apiUrl)
@@ -89,7 +88,7 @@ class ADMCaixasControllers {
             idEmpresa = Number(idEmpresa);
             const pageSize = 100;
             const offset = (pageNumber - 1) * pageSize;
-            datapesq = dataFormatada(datapesq)
+            datapesq = datapesq ? datapesq : ''; 
 
             try {
                 const apiUrl = `${url}/api/administrativo/resumo-venda.xsjs?pagesize=${pageSize}&idEmpresa=${idEmpresa}&dataPesquisa=${datapesq}&offset=${offset}`

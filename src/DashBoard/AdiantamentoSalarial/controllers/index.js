@@ -1,6 +1,5 @@
 import axios from "axios";
 import 'dotenv/config';
-import { dataFormatada } from "../../../utils/dataFormatada.js";
 import updateAdiantamentoStatusSchema from "../schema/updateAdiantamentoStatus.js";
 import { AdiantamentoServices } from "../service/index.js";
 import updateAdiantamentoSalarialSchema from "../schema/updateAdiantamentoSalarialSchema.js";
@@ -31,8 +30,8 @@ class DashBoardAdiantamentoControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardAdiantamentoControllers.getListaAdiantamentoSalarialLoja:", error);
+            return res.status(500).json({ error: "Erro DashBoardAdiantamentoControllers.getListaAdiantamentoSalarialLoja" });
         }
     }
 
@@ -52,8 +51,8 @@ class DashBoardAdiantamentoControllers {
             const response = await axios.get(apiUrl);
             return res.json(response.data);
         } catch (error) {
-            console.error("Error in DashBoardAdiantamentoSalarialControllers.getListaAdiantamentosFuncionarios:", error);
-            throw error;
+            console.error("Erro no DashBoardAdiantamentoControllers.getListaAdiantamentosFuncionarios:", error);
+            return res.status(500).json({ error: "Erro DashBoardAdiantamentoControllers.getListaAdiantamentosFuncionarios" });
         }
     }
 
@@ -71,8 +70,8 @@ class DashBoardAdiantamentoControllers {
 
             return res.json(response.data)
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardAdiantamentoControllers.getListaAdiantamentosSalarialDashBoard:", error);
+            return res.status(500).json({ error: "Erro DashBoardAdiantamentoControllers.getListaAdiantamentosSalarialDashBoard" });
         }
     }
 
@@ -80,16 +79,16 @@ class DashBoardAdiantamentoControllers {
         let { idEmpresa, dataPesquisaInicio, dataPesquisaFim } = req.query;
 
         idEmpresa = idEmpresa ? idEmpresa : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         try {
             const apiUrl = `${url}/api/dashboard/adiantamento-salarial/funcionarios.xsjs?idEmpresa=${idEmpresa}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`
             const response = await axios.get(apiUrl)
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardAdiantamentoControllers.getListAdiantamentoLoja:", error);
+            return res.status(500).json({ error: "Erro DashBoardAdiantamentoControllers.getListAdiantamentoLoja" });
         }
 
     }
@@ -98,7 +97,7 @@ class DashBoardAdiantamentoControllers {
         let { idEmpresa, pageNumber, dataPesquisa } = req.query;
 
         idEmpresa = idEmpresa ? idEmpresa : '';
-        dataPesquisa = dataFormatada(dataPesquisa) ? dataFormatada(dataPesquisa) : '';
+        dataPesquisa = dataPesquisa ? dataPesquisa : '';
 
         try {
             const apiUrl = `${url}/api/dashboard/adiantamento-salarial.xsjs?idEmpresa=${idEmpresa}&dataPesquisa=${dataPesquisa}`
@@ -106,8 +105,8 @@ class DashBoardAdiantamentoControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DashBoardAdiantamentoControllers.getListAdiantamentoSalarialData:", error);
+            return res.status(500).json({ error: "Erro DashBoardAdiantamentoControllers.getListAdiantamentoSalarialData" });
         }
     }
 
@@ -119,8 +118,8 @@ class DashBoardAdiantamentoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no DashBoardControllers.getAdiantamentoSalarialFuncionario:", error);
-            throw error;
+            console.error("Erro no DashBoardAdiantamentoControllers.getAdiantamentoSalarialFuncionario:", error);
+            return res.status(500).json({ error: "Erro DashBoardAdiantamentoControllers.getAdiantamentoSalarialFuncionario" });
         }
     }
 

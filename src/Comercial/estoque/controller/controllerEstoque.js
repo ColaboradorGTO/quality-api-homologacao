@@ -17,10 +17,10 @@ class EstoqueControllersComercial {
             const apiUrl = `${url}/api/produto-sap/grupo.xsjs`;
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); 
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EstoqueControllersComercial.getListaProdutoSap:", error);
+            return res.status(500).json({ error: "Erro EstoqueControllersComercial.getListaProdutoSap" });
         }
     }
 
@@ -45,8 +45,8 @@ class EstoqueControllersComercial {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EstoqueControllersComercial.getListaProdutosEstoquePrecoLoja:", error);
+            return res.status(500).json({ error: "Erro EstoqueControllersComercial.getListaProdutosEstoquePrecoLoja" });
         }
 
     }
@@ -74,12 +74,12 @@ class EstoqueControllersComercial {
         idGrupo = idGrupo ? idGrupo : '';
         idGrade = idGrade ? idGrade : '';
         idMarcaProduto = idMarcaProduto ? idMarcaProduto : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
-        dataPesquisaInicioB = dataFormatada(dataPesquisaInicioB) ? dataFormatada(dataPesquisaInicioB) : '';
-        dataPesquisaFimB = dataFormatada(dataPesquisaFimB) ? dataFormatada(dataPesquisaFimB) : '';
-        dataPesquisaInicioC = dataFormatada(dataPesquisaInicioC) ? dataFormatada(dataPesquisaInicioC) : '';
-        dataPesquisaFimC = dataFormatada(dataPesquisaFimC) ? dataFormatada(dataPesquisaFimC) : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
+        dataPesquisaInicioB = dataPesquisaInicioB ? dataPesquisaInicioB : '';
+        dataPesquisaFimB = dataPesquisaFimB ? dataPesquisaFimB : '';
+        dataPesquisaInicioC = dataPesquisaInicioC ? dataPesquisaInicioC : '';
+        dataPesquisaFimC = dataPesquisaFimC ? dataPesquisaFimC : '';
 
         try {
 
@@ -87,8 +87,8 @@ class EstoqueControllersComercial {
             const response = await axios.get(apiUrl)
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EstoqueControllersComercial.getListaVendasPosicionamentoEstoquePeriodos:", error);
+            return res.status(500).json({ error: "Erro EstoqueControllersComercial.getListaVendasPosicionamentoEstoquePeriodos" });
         }
     }
 
@@ -103,8 +103,8 @@ class EstoqueControllersComercial {
         idGrupo = idGrupo ? idGrupo : '';
         idGrade = idGrade ? idGrade : '';
         idMarcaProduto = idMarcaProduto ? idMarcaProduto : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         try {
 
             const apiUrl = `${url}/api/comercial/vendas-posicionamento-estoque.xsjs?page=&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idMarca=${idMarca}&idEmpresa=${idEmpresa}&descricaoProduto=${descricaoProduto}&uf=${ufPesquisa}&idFornecedor=${idFornecedor}&idGrupoGrade=${idGrupo}&idGrade=${idGrade}&idMarcaProduto=${idMarcaProduto}`;
@@ -112,8 +112,8 @@ class EstoqueControllersComercial {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no EstoqueControllersComercial.getListaVendasPosicionamentoEstoque:", error);
+            return res.status(500).json({ error: "Erro EstoqueControllersComercial.getListaVendasPosicionamentoEstoque" });
         }
     }
 

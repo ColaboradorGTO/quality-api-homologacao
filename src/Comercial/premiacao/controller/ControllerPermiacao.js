@@ -23,8 +23,8 @@ class PremiacaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no PremiacaoControllers.getListaPremiacoesPeriodo:", error);
+            return res.status(500).json({ error: "Erro PremiacaoControllers.getListaPremiacoesPeriodo" });
         }
 
     }
@@ -46,8 +46,8 @@ class PremiacaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no PremiacaoControllers.getListaPremiosGerente:", error);
+            return res.status(500).json({ error: "Erro PremiacaoControllers.getListaPremiosGerente" });
         }
 
     }
@@ -69,8 +69,8 @@ class PremiacaoControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Erro no ComercialControllers.getListaPremiacaoCadastrada:", error);
-            throw error;
+            console.error("Erro no PremiacaoControllers.getListaPremiacaoCadastrada:", error);
+            return res.status(500).json({ error: "Erro PremiacaoControllers.getListaPremiacaoCadastrada" });
         }
 
     }

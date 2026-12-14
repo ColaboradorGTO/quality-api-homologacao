@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../utils/dataFormatada.js";
 import 'dotenv/config';
 const url = process.env.API_URL;
 
@@ -14,16 +13,15 @@ class DespesasLojaControllers {
         page = page ? page : '';
 
         try {
-           
+
             const apiUrl = `${url}/api/despesa-loja/empresa.xsjs?idEmpresa=${idEmpresa}&dataPesquisaInic=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`;
             const response = await axios.get(apiUrl)
 
             return res.json(response.data); // Retorna
         } catch (error) {
             console.error("Erro no DespesasLojaControllers.getListaDespesasLojaEmpresa:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro DespesasLojaControllers.getListaDespesasLojaEmpresa" });
         }
-
     }
 
     async getListaDespesasEmpresaGerencia(req, res) {
@@ -36,8 +34,8 @@ class DespesasLojaControllers {
             const response = await axios.get(apiUrl)
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DespesasLojaControllers.getListaDespesasEmpresaGerencia:", error);
+            return res.status(500).json({ error: "Erro DespesasLojaControllers.getListaDespesasEmpresaGerencia" });
         }
 
     }
@@ -56,7 +54,7 @@ class DespesasLojaControllers {
             return res.json(response.data);
         } catch (error) {
             console.error("Erro no DespesasLojaControllers.getListaTodasDespesasLojas:", error);
-            throw error;
+            return res.status(500).json({ error: "Erro DespesasLojaControllers.getListaTodasDespesasLojas" });
         }
 
     }
@@ -66,7 +64,7 @@ class DespesasLojaControllers {
 
         idDespesaLoja = Number(idDespesaLoja) ? Number(idDespesaLoja) : '';
         idEmpresa = Number(idEmpresa) ? Number(idEmpresa) : '';
-        dataPesquisa = dataFormatada(dataPesquisa) ? dataFormatada(dataPesquisa) : '';
+        dataPesquisa = dataPesquisa ? dataPesquisa : '';
         page = Number(page) ? Number(page) : '';
         pageSize = Number(pageSize) ? Number(pageSize) : '';
 
@@ -74,11 +72,11 @@ class DespesasLojaControllers {
 
             const apiUrl = `${url}/api/dashboard/despesa-loja.xsjs?idDespesaLoja=${idDespesaLoja}&idEmpresa=${idEmpresa}&dataPesquisa=${dataPesquisa}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl)
-    
+
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DespesasLojaControllers.getListaDespesasLojaDashBoard:", error);
+            return res.status(500).json({ error: "Erro DespesasLojaControllers.getListaDespesasLojaDashBoard" });
         }
 
     }
@@ -112,8 +110,6 @@ class DespesasLojaControllers {
             STCANCELADO,
 
         } = req.body;
-
-
 
         try {
 
@@ -153,8 +149,8 @@ class DespesasLojaControllers {
 
             return res.status(200).json({ message: 'Despesa cadastrada com sucesso!' })
         } catch (error) {
-            console.error("Erro Verifique os campos do formulário:", error);
-            throw error;
+            console.error("Erro no DespesasLojaControllers.postCadastrarDespesasLoja:", error);
+            return res.status(500).json({ error: "Erro DespesasLojaControllers.postCadastrarDespesasLoja" });
         }
     }
 }

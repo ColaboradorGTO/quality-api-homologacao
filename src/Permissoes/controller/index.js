@@ -13,7 +13,6 @@ const url = process.env.API_URL;
 const permissaoClient = new PermissaoClient(url);
 const permissaoService = new PermissaoService(permissaoClient);
 
-// const url = 'http://164.152.245.77:8000/quality/concentrador_node';
 class PermissaoControllers {
 
     async getMenuPai(req, res) {
@@ -43,8 +42,9 @@ class PermissaoControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no PermissaoControllers.getListaMenusFilhos:", error);
+            return res.status(500).json({ error: "Erro PermissaoControllers.getListaMenusFilhos" });
+
         }
     }
 
@@ -54,7 +54,7 @@ class PermissaoControllers {
                 abortEarly: false,
                 stripUnknown: true
             });
-         
+
             if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',

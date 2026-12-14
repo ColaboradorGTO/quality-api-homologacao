@@ -1,4 +1,3 @@
-
 import axios from "axios";
 import { SaldosClient } from "../client/index.js";
 import { SaldoService } from "../services/index.js";
@@ -20,8 +19,9 @@ class SaldosControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+       console.error("Erro no SaldosControllers.getListaExtratoBonificacaoById:", error);
+            return res.status(500).json({ error: "Erro SaldosControllers.getListaExtratoBonificacaoById" });
+
     }
   }
 
@@ -37,8 +37,8 @@ class SaldosControllers {
 
       return res.json(response.data);
     } catch (error) {
-      console.error("Unable to connect to the database:", error);
-      throw error;
+     console.error("Erro no SaldosControllers.getListaExtratoBonificacaoById:", error);
+            return res.status(500).json({ error: "Erro SaldosControllers.getListaExtratoBonificacaoById" });
     }
   }
 

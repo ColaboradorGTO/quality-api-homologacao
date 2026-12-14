@@ -22,8 +22,9 @@ class DetalhesControllers {
 
             return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no DetalhesControllers.getListaDetalheFechamento:", error);
+            return res.status(500).json({ error: "Erro DetalhesControllers.getListaDetalheFechamento" });
+
         }
 
     }

@@ -13,8 +13,9 @@ class FuncionariosControllers {
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error; // Lança o erro para tratamento posterior, se necessário
+            console.error("Erro no FuncionariosControllers.getAllFuncionarios:", error);
+            return res.status(500).json({ error: "Erro FuncionariosControllers.getAllFuncionarios:" });
+
         }
     }
 
@@ -31,12 +32,12 @@ class FuncionariosControllers {
 
             const apiUrl = `${url}/api/funcionario/todos.xsjs?idEmpresa=${idEmpresa}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl);
-          
 
-            return res.json(response.data); 
+
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error; // Lança o erro para tratamento posterior, se necessário
+            console.error("Erro no FuncionariosControllers.getListaTodosFuncionarios:", error);
+            return res.status(500).json({ error: "Erro FuncionariosControllers.getListaTodosFuncionarios:" });
         }
     }
 
@@ -46,38 +47,38 @@ class FuncionariosControllers {
             const apiUrl = `${url}/api/funcionario/funcionario-ativo-por-empresa.xsjs?idEmpresa=${idEmpresa}`
             const response = await axios.get(apiUrl);
 
-            return res.json(response.data); 
+            return res.json(response.data);
         } catch (error) {
             console.error("Erro no FuncionariosControllers getListaFuncionariosAtivos:", error);
             return res.status(500).json({ error: 'Erro ao buscar funcionários ativos' });
-            
+
         }
     }
 
     async getAutorizacaoVoucherFuncionarios(req, res,) {
         let { matricula, senha } = req.query;
-        
+
         try {
             const apiUrl = `${url}/api/funcionario/todos.xsjs?matricula=${matricula}&senha=${senha}`
             const response = await axios.get(apiUrl);
 
             return res.json(response.data); // Retorna
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error; // Lança o erro para tratamento posterior, se necessário
+            console.error("Erro no FuncionariosControllers.getAutorizacaoVoucherFuncionarios:", error);
+            return res.status(500).json({ error: "Erro FuncionariosControllers.getAutorizacaoVoucherFuncionarios:" });
         }
     }
     async getAdiantamentoFuncionario(req, res,) {
         let { idFuncionario } = req.query;
-        
+
         try {
             const apiUrl = `${url}/api/adiantamento-salarial.xsjs?id=${idFuncionario}`
             const response = await axios.get(apiUrl);
 
-            return res.json(response.data); 
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error; 
+            console.error("Erro no FuncionariosControllers.getAdiantamentoFuncionario:", error);
+            return res.status(500).json({ error: "Erro FuncionariosControllers.getAdiantamentoFuncionario:" });
         }
     }
 

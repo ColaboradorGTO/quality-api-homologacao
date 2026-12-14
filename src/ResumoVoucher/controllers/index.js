@@ -1,4 +1,3 @@
-
 import axios from 'axios';
 import 'dotenv/config';
 import { ResumoVoucherClient } from "../client/index.js";
@@ -30,10 +29,11 @@ class ResumoVoucherControllers {
             const apiUrl = `${url}/api/resumo-voucher/detalhe-voucher.xsjs?id=${numeroVoucher}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+            console.error("Erro no ResumoVoucherControllers.getResumoDetalheVoucher:", error);
+            return res.status(500).json({ error: "Erro ResumoVoucherControllers.getResumoDetalheVoucher" });
+
         }
 
     }
@@ -55,7 +55,7 @@ class ResumoVoucherControllers {
                 return res.json(response.data);
             } catch (error) {
                 console.error("Erro no ResumoVoucherControllers.getListaVoucherGerencia:", error);
-                throw error;
+                return res.status(500).json({ error: "Erro ResumoVoucherControllers.getListaVoucherGerencia" });
             }
         }
 
@@ -80,10 +80,11 @@ class ResumoVoucherControllers {
             console.log(apiUrl, 'apiUrl')
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
 
-            throw error;
+            console.error("Erro no ResumoVoucherControllers.getListaDetalheVoucherDados:", error);
+            return res.status(500).json({ error: "Erro ResumoVoucherControllers.getListaDetalheVoucherDados" });
         }
     }
 
@@ -104,10 +105,11 @@ class ResumoVoucherControllers {
 
             const apiUrl = `${url}/api/administrativo/voucher-completo.xsjs?id=${idVoucher}&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&dadosVoucher=${dadosVoucher}&subgrupoEmpresa=${idSubGrupoEmpresa}&idEmpresa=${idEmpresa}&stStatus=${stStatus}&page=${page}&pageSize=${pageSize}`
             const response = await axios.get(apiUrl)
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
 
-            throw error;
+            console.error("Erro no ResumoVoucherControllers.getListaVoucherCompleto:", error);
+            return res.status(500).json({ error: "Erro ResumoVoucherControllers.getListaVoucherCompleto" });
         }
     }
 
@@ -124,10 +126,11 @@ class ResumoVoucherControllers {
             const apiUrl = `${url}/api/resumo-voucher/empresa.xsjs?idEmpresa=${idEmpresa}&idSubGrupoEmpresa=${idSubGrupoEmpresa}&page=${page}&pageSize=${pageSize}`;
             const response = await axios.get(apiUrl);
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
 
-            throw error;
+            console.error("Erro no ResumoVoucherControllers.getListaEmpresasVoucher:", error);
+            return res.status(500).json({ error: "Erro ResumoVoucherControllers.getListaEmpresasVoucher" });
 
         }
     }
@@ -144,10 +147,11 @@ class ResumoVoucherControllers {
                 const apiUrl = `${url}/api/resumo-voucher/detalhe-voucher-dados.xsjs?dadosVoucher=${numeroVoucher}&subgrupoEmpresa=${idSubGrupoEmpresa}`
                 const response = await axios.get(apiUrl)
 
-                return res.json(response.data); // Retorna
+                return res.json(response.data);
             } catch (error) {
 
-                throw error;
+                console.error("Erro no ResumoVoucherControllers.getDetalheNumeroVoucherDados:", error);
+                return res.status(500).json({ error: "Erro ResumoVoucherControllers.getDetalheNumeroVoucherDados" });
             }
         }
 
@@ -165,9 +169,10 @@ class ResumoVoucherControllers {
             const apiUrl = `${url}/api/resumo-voucher/detalhe-voucher-dados.xsjs?id=${idVoucher}&subgrupoEmpresa=${idSubGrupoEmpresa}`
             const response = await axios.get(apiUrl)
 
-            return res.json(response.data); // Retorna
+            return res.json(response.data);
         } catch (error) {
-            throw error;
+            console.error("Erro no ResumoVoucherControllers.getDetalheIDVoucherDados:", error);
+            return res.status(500).json({ error: "Erro ResumoVoucherControllers.getDetalheIDVoucherDados" });
         }
 
     }
@@ -184,9 +189,10 @@ class ResumoVoucherControllers {
                 const apiUrl = `${url}/api/resumo-voucher/detalhe-voucher-dados.xsjs?id=${idVoucher}`
                 const response = await axios.get(apiUrl)
 
-                return res.json(response.data); // Retorna
+                return res.json(response.data);
             } catch (error) {
-                throw error;
+                console.error("Erro no ResumoVoucherControllers.getDetalheIDVoucherDadosModal:", error);
+                return res.status(500).json({ error: "Erro ResumoVoucherControllers.getDetalheIDVoucherDadosModal" });
             }
         }
 

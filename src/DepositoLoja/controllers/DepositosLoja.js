@@ -1,5 +1,4 @@
 import axios from "axios";
-import { dataFormatada } from "../../utils/dataFormatada.js";
 import 'dotenv/config';
 const url = process.env.API_URL;
 import createDepositoSchema from '../schema/createDeposito.js';
@@ -10,58 +9,56 @@ import { DepositoService } from "../services/index.js";
 const depositoClient = new DepositoClient(process.env.API_URL);
 const depositoService = new DepositoService(depositoClient);
 
+class DepositosLojaControllers {
 
-class DepositosLojaControllers  {
-
-    async getListaDepositosLojaEmpresa(req,res) {
-        let {idEmpresa, dataPesquisaInicio, dataPesquisaFim    } = req.query;
+    async getListaDepositosLojaEmpresa(req, res) {
+        let { idEmpresa, dataPesquisaInicio, dataPesquisaFim } = req.query;
         idEmpresa = idEmpresa ? idEmpresa : '';
-        dataPesquisaInicio = dataFormatada(dataPesquisaInicio) ? dataFormatada(dataPesquisaInicio) : '';
-        dataPesquisaFim = dataFormatada(dataPesquisaFim) ? dataFormatada(dataPesquisaFim) : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         try {
-            
+
             const apiUrl = `${url}/api/deposito-loja/empresa.xsjs?idEmpresa=${idEmpresa}&dataPesquisaInic=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}`;
             const response = await axios.get(apiUrl)
             return res.json(response.data); // Retorna
-        } catch(error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
+        } catch (error) {
+            console.error("Erro no DepositosLojaControllers.getListaDepositosLojaEmpresa:", error);
+            return res.status(500).json({ error: "Erro DepositosLojaControllers.getListaDepositosLojaEmpresa" });
         }
     }
-    
+
     async getListaProdutosLojaSap(req, res) {
         let { descricaoProduto, idEmpresa, idListaEmpresa, pageNumber } = req.query;
-    
-    
-        descricaoProduto = descricaoProduto ? descricaoProduto : ''; 
-        idEmpresa = idEmpresa ? idEmpresa : ''; 
-        idListaEmpresa = idListaEmpresa ? idListaEmpresa : '';         
-        pageNumber = pageNumber ? pageNumber : 1; 
-    
-        try {   
-           
+
+        descricaoProduto = descricaoProduto ? descricaoProduto : '';
+        idEmpresa = idEmpresa ? idEmpresa : '';
+        idListaEmpresa = idListaEmpresa ? idListaEmpresa : '';
+        pageNumber = pageNumber ? pageNumber : 1;
+
+        try {
+
             const apiUrl = `${url}/api/produto-sap/produto-sap.xsjs?codeBarsOuNome=${descricaoProduto}&IdEmpresaLoja=${idEmpresa}&IDEmpresaLogin=${idEmpresa}&IdListaLoja=${idListaEmpresa}`;
             const response = await axios.get(apiUrl)
             return res.json(response.data); // Retorna
-        } catch(error) {
-            console.error("Unable to connect to the database:", error);
-            throw error;
-        } 
+        } catch (error) {
+            console.error("Erro no DepositosLojaControllers.getListaProdutosLojaSap:", error);
+            return res.status(500).json({ error: "Erro DepositosLojaControllers.getListaProdutosLojaSap" });
+        }
     }
-    
+
     async putListaDepositosLoja(req, res) {
         try {
-             let {error, value} = updateDepositoSchema.validate(req.body, {
+            let { error, value } = updateDepositoSchema.validate(req.body, {
                 abortEarly: false,
                 stripUnknown: true
             });
-    
+
             if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
-                    field: detail.path.join('.'),
-                    message: detail.message
+                        field: detail.path.join('.'),
+                        message: detail.message
                     }))
                 });
             }
@@ -84,14 +81,14 @@ class DepositosLojaControllers  {
             console.error("Unable to connect to the database:", error);
             return res.status(500).json({ error: error.message });
         }
-       
+
     }
-    
+
     async putAtualizarStatusConferido(req, res) {
         try {
-            let {IDDEPOSITOLOJA, STCONFERIDO, DTCOMPENSACAO } = req.body;
+            let { IDDEPOSITOLOJA, STCONFERIDO, DTCOMPENSACAO } = req.body;
 
-            if(!IDDEPOSITOLOJA) {
+            if (!IDDEPOSITOLOJA) {
                 return res.status(400).json({ error: "IDDEPOSITOLOJA is required." });
             }
             const response = await axios.put(`${url}/api/deposito-loja/atualizacao-status-conferido.xsjs`, {
@@ -105,13 +102,13 @@ class DepositosLojaControllers  {
             console.error("Erro no servidor:", error);
             return res.status(500).json({ error: error.message });
         }
-       
+
     }
     async putAtualizarStatusDepositoLoja(req, res) {
         try {
-            let {IDDEPOSITOLOJA, STCANCELADO } = req.body;
+            let { IDDEPOSITOLOJA, STCANCELADO } = req.body;
 
-            if(!IDDEPOSITOLOJA) {
+            if (!IDDEPOSITOLOJA) {
                 return res.status(400).json({ error: "IDDEPOSITOLOJA is required." });
             }
             const response = await axios.put(`${url}/api/deposito-loja/atualizacao-status.xsjs`, {
@@ -123,23 +120,23 @@ class DepositosLojaControllers  {
             console.error("Erro no servidor:", error);
             return res.status(500).json({ error: error.message });
         }
-       
+
     }
 
     async postDepositoLoja(req, res) {
-        
+
         try {
-            const {error, value} = createDepositoSchema.validate(req.body, {
+            const { error, value } = createDepositoSchema.validate(req.body, {
                 abortEarly: false,
                 stripUnknown: true
             });
-    
+
             if (error) {
                 return res.status(400).json({
                     message: 'Dados inválidos',
                     errors: error.details.map(detail => ({
-                    field: detail.path.join('.'),
-                    message: detail.message
+                        field: detail.path.join('.'),
+                        message: detail.message
                     }))
                 });
             }
@@ -159,15 +156,15 @@ class DepositosLojaControllers  {
                 value.IDUSRCACELAMENTO,
                 value.DSMOTIVOCANCELAMENTO,
             );
-               
+
 
             return res.status(200).json(response);
         } catch (error) {
-        throw error;
-            return res.status(error.response?.status || 500).json({ error: error.message });
+            console.error("Erro no DepositosLojaControllers.postDepositoLoja:", error);
+            return res.status(500).json({ error: "Erro DepositosLojaControllers.postDepositoLoja" });
         }
     }
- 
+
 }
 
 export default new DepositosLojaControllers();
