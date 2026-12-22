@@ -67,15 +67,16 @@ class ComprasControllers {
     }
 
     async getListaPedidosDetalhado(req, res) {
-        let { dataPesquisaInicio, dataPesquisaFim, idFornecedor, idMarca, idPedido } = req.query;
+        let { dataPesquisaInicio, dataPesquisaFim, idFornecedor, idMarca, idPedido, idFabricante } = req.query;
         dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : '';
         dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : '';
         idFornecedor = idFornecedor ? idFornecedor : '';
         idMarca = idMarca ? idMarca : '';
         idPedido = idPedido ? idPedido : '';
-
+        idFabricante = idFabricante ? idFabricante : '';
+         
         try {
-            const apiUrl = `${url}/api/compras/lista_pedidos_detalhado.xsjs?pageSize=500&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idFornPesquisa=${idFornecedor}&idMarcaPesquisa=${idMarca}&idpedido=${idPedido}`;
+            const apiUrl = `${url}/api/compras/lista_pedidos_detalhado.xsjs?pageSize=500&dataPesquisaInicio=${dataPesquisaInicio}&dataPesquisaFim=${dataPesquisaFim}&idFornPesquisa=${idFornecedor}&idMarcaPesquisa=${idMarca}&idpedido=${idPedido}&idFabPesquisa=${idFabricante}`;
             const response = await axios.get(apiUrl)
             return res.json(response.data);
         } catch (error) {
@@ -2748,7 +2749,11 @@ class ComprasControllers {
                 value.IDPRODUTO,
                 value.IDRESPCADASTRO,
                 value.GRADE,
-                value.STPEDIDOPORINTEMEDIARIO
+                value.STPEDIDOPORINTEMEDIARIO,
+                value.VRPERCIPI,
+                value.VRIPI,
+                value.VRPERCENCARGOS,
+                value.VRENCARGOS
             );
 
 

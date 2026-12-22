@@ -870,7 +870,11 @@ export class ComprasService {
         IDPRODUTO,
         IDRESPCADASTRO,
         GRADE,
-        STPEDIDOPORINTEMEDIARIO
+        STPEDIDOPORINTEMEDIARIO,
+        VRPERCIPI,
+        VRIPI,
+        VRPERCENCARGOS,
+        VRENCARGOS
     ) {
         if (!IDRESUMOPEDIDO) {
             throw new Error('ID do resumo do pedido é obrigatório.');
@@ -911,7 +915,11 @@ export class ComprasService {
             IDPRODUTO,
             IDRESPCADASTRO,
             GRADE,
-            STPEDIDOPORINTEMEDIARIO
+            STPEDIDOPORINTEMEDIARIO,
+            VRPERCIPI,
+            VRIPI,
+            VRPERCENCARGOS,
+            VRENCARGOS
         );
         return response.data;
     }
