@@ -237,6 +237,7 @@ routes.put('/editar-voucher/:id', AdmVouchersControllers.putEditarVoucher)
 routes.get('/estoqueAtual', EstoqueControllers.getEstoqueAtual)
 routes.get('/ultimaPosicaoEstoque', EstoqueControllers.getListaEstoqueUltimaPosicao)
 routes.get('/inventariomovimento', EstoqueControllers.getListaEstoqueAtual)
+routes.get('/inventariomovimento-ecommerce', EstoqueControllers.getListaEstoqueAtualEcommerce)
 
 
 //Conta

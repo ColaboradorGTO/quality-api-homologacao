@@ -30,6 +30,33 @@ class EstoqueControllers {
         }
 
     }
+    async getListaEstoqueAtualEcommerce(req, res) {
+        let { idEmpresa, idGrupo, idSubGrupo, idMarca, idFornecedor, descricaoProduto, stAtivo, dataPesquisaInicio, dataPesquisaFim, page, pageSize } = req.query;
+
+        idEmpresa = idEmpresa ? Number(idEmpresa) : '';
+        idGrupo = idGrupo ? idGrupo : '';
+        idSubGrupo = idSubGrupo ? idSubGrupo : '';
+        idMarca = idMarca ? idMarca : '';
+        idFornecedor = idFornecedor ? idFornecedor : '';
+        descricaoProduto = descricaoProduto ? descricaoProduto : '';
+        stAtivo = stAtivo ? stAtivo : '';
+        dataPesquisaInicio = dataPesquisaInicio ? dataPesquisaInicio : ''
+        dataPesquisaFim = dataPesquisaFim ? dataPesquisaFim : ''
+        page = page ? Number(page) : '';
+        pageSize = pageSize ? Number(pageSize) : '';
+
+        try {
+
+            const apiUrl = `${url}/api/administrativo/inventariomovimento-ecommerce.xsjs?idEmpresa=${idEmpresa}&idgrupo=${idGrupo}&idsubgrupo=${idSubGrupo}&idmarca=${idMarca}&idfornecedor=${idFornecedor}&descproduto=${descricaoProduto}&dtinicial=${dataPesquisaInicio}&dtfinal=${dataPesquisaFim}&stativo=${stAtivo}&page=${page}&pageSize=${pageSize}`;
+            const response = await axios.get(apiUrl)
+
+            return res.json(response.data);
+        } catch (error) {
+            console.error("Erro no EstoqueControllers.getListaEstoqueAtual:", error);
+            return res.status(500).json({ message: 'Erro EstoqueControllers.getListaEstoqueAtual', error });
+        }
+
+    }
 
     async getListaEstoqueUltimaPosicao(req, res) {
         let { idEmpresa, idGrupo, idSubGrupo, idMarca, idFornecedor, descricaoProduto, STAtivo, dataPesquisaInicio, dataPesquisaFim, page, pageSize } = req.query;
