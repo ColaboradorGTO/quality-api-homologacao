@@ -141,6 +141,7 @@ routes.get('/menus-usuario', ModulosControllers.getListaPerfilUsuario)
 routes.get('/menus-usuario-excecao', ModulosControllers.getListaMenusPorUsuario)
 routes.get('/menus-filho-usuario', ModulosControllers.getListaMenusFilhosUsuario)
 routes.get('/menus', ModulosControllers.getListaSubMenusUsuario)
+routes.get('/modulos', ModulosControllers.getListaModulos)
 
 routes.get('/listaMenusFilhos', PermissaoControllers.getListaMenusFilhos)
 

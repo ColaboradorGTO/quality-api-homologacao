@@ -33,12 +33,13 @@ class PermissaoControllers {
     }
 
     async getListaMenusFilhos(req, res) {
-        let { idMenuFilho, idMenuPai, urlMenu } = req.query;
+        let { idMenuFilho, idMenuPai, urlMenu, stativo } = req.query;
         idMenuFilho = idMenuFilho ? idMenuFilho : '';
         idMenuPai = idMenuPai ? idMenuPai : '';
         urlMenu = urlMenu ? urlMenu : '';
+        stativo = stativo ? stativo : '';
         try {
-            const response = await axios.get(`${url}/api/perfilUsuario/menuFilhos.xsjs?id=${idMenuFilho}&idMenuPai=${idMenuPai}&urlMenu=${urlMenu}`)
+            const response = await axios.get(`${url}/api/perfilUsuario/menuFilhos.xsjs?id=${idMenuFilho}&idMenuPai=${idMenuPai}&urlMenu=${urlMenu}&stativo=${stativo}`)
 
             return res.json(response.data); // Retorna
         } catch (error) {
@@ -196,39 +197,40 @@ class PermissaoControllers {
                 });
             }
 
+
             const response = await permissaoService.createPerfilUsuarioMenu(
 
                 value.IDUSUARIO,
                 value.CRIAR,
                 value.ALTERAR,
-                String(value.IDMODULOADMINISTRATIVO),
-                String(value.IDMODULOCOMERCIAL),
-                String(value.IDMODULOCONTABILIDADE),
-                String(value.IDMODULOFINANCEIRO),
-                String(value.IDMODULOGERENCIA),
-                String(value.IDMODULOINFORMATICA),
-                String(value.IDMODULOMARKETING),
-                String(value.IDMODULOCOMPRAS),
-                String(value.IDMODULOCADASTRO),
-                String(value.IDMODULOEXPEDICAO),
-                String(value.IDMODULOCOMPRASADM),
-                String(value.IDMODULOETIQUETAGEM),
-                String(value.IDMODULOCONFERENCIACEGA),
-                String(value.IDMODULOVOUCHER),
-                String(value.IDMODULOMALOTE),
-                String(value.IDMODULORH),
-                String(value.IDUSERULTIMAALTERACAO),
-                String(value.IDPERMISSAO),
-                String(value.IDMODULORESUMOVENDAS),
-                String(value.ADMINISTRADOR),
+                value.IDMODULOADMINISTRATIVO,
+                value.IDMODULOCOMERCIAL,
+                value.IDMODULOCONTABILIDADE,
+                value.IDMODULOFINANCEIRO,
+                value.IDMODULOGERENCIA,
+                value.IDMODULOINFORMATICA,
+                value.IDMODULOMARKETING,
+                value.IDMODULOCOMPRAS,
+                value.IDMODULOCADASTRO,
+                value.IDMODULOEXPEDICAO,
+                value.IDMODULOCOMPRASADM,
+                value.IDMODULOETIQUETAGEM,
+                value.IDMODULOCONFERENCIACEGA,
+                value.IDMODULOVOUCHER,
+                value.IDMODULOMALOTE,
+                value.IDMODULORH,
+                value.IDUSERULTIMAALTERACAO,
+                value.IDPERMISSAO,
+                value.IDMODULORESUMOVENDAS,
+                value.ADMINISTRADOR,
                 value.N4,
                 value.N3,
                 value.N2,
                 value.N1,
                 value.IDMENU,
                 value.IDMENUFILHO,
-                String(value.IDMODULOPROMOCAO),
-                String(value.IDMODULOPROVISAOFINANCEIRA)
+                value.IDMODULOPROMOCAO,
+                value.IDMODULOPROVISAOFINANCEIRA
             );
 
             return res.status(200).json(response);
@@ -293,6 +295,8 @@ class PermissaoControllers {
                 value.DSNOME,
                 value.IDMENUPAI,
                 value.URL,
+                value.STATIVO,
+
             );
 
             return res.status(200).json(response);

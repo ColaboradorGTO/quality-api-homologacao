@@ -132,6 +132,42 @@ class ModulosControllers {
         }
     }
 
+    async getListaSubMenusUsuario(req, res) {
+        let { idSubMenus, idMenu, idPerfil, idModulo, dsModulo } = req.query;
+        idSubMenus = idSubMenus ? idSubMenus : '';
+        idMenu = idMenu ? idMenu : '';
+        idPerfil = idPerfil ? idPerfil : '';
+        idModulo = idModulo ? idModulo : '';
+        dsModulo = dsModulo ? dsModulo : '';
+        try {
+
+            const response = await axios.get(`${url}/api/perfilUsuario/perfilUsuarioSubMenu.xsjs?idSubMenus=${idSubMenus}&idMenu=${idMenu}&idPerfil=${idPerfil}&idModulo=${idModulo}&dsModulo=${dsModulo}`);
+            return res.json(response.data); // Retorna
+        } catch (error) {
+            console.error("Erro no ModulosControllers.getListaSubMenusUsuario:", error);
+            return res.status(500).json({ error: "Erro ModulosControllers.getListaSubMenusUsuario" })
+        }
+    }
+
+    async getListaModulos(req, res) {
+        let { idSubMenus, idMenu, idPerfil, idModulo, dsModulo } = req.query;
+        //idSubMenus = idSubMenus ? idSubMenus : '';
+        //idMenu = idMenu ? idMenu : '';
+        //idPerfil = idPerfil ? idPerfil : '';
+        //idModulo = idModulo ? idModulo : '';
+        //dsModulo = dsModulo ? dsModulo : '';
+        try {
+
+            const response = await axios.get(`${url}/api/perfilUsuario/moduloPrincipal.xsjs?`);
+            return res.json(response.data);
+        } catch (error) {
+            console.error("Erro no ModulosControllers.getListaSubMenusUsuario:", error);
+            return res.status(500).json({ error: "Erro ModulosControllers.getListaSubMenusUsuario" })
+        }
+    }
+
+
+
     async putPerfilUsuarioMenu(req, res) {
         try {
             let {

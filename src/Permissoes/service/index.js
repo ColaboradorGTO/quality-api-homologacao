@@ -233,6 +233,7 @@ export class PermissaoService {
         DSNOME,
         IDMENUPAI,
         URL,
+        STATIVO,
     ) {
         if (!ID)
             throw new Error("ID is required, services");
@@ -242,12 +243,14 @@ export class PermissaoService {
             throw new Error("IDMENUPAI is required, services");
         if (!URL)
             throw new Error("URL is required, services");
-
+        if (!STATIVO)
+            throw new Error("STATIVO is required, services");
         const result = await this.client.atualizarMenuFilho(
             ID,
             DSNOME,
             IDMENUPAI,
             URL,
+            STATIVO,
         )
         return result;
     }

@@ -21,6 +21,11 @@ const atualizarMenuFilhoSchema = Joi.object({
             "any.required": "O URL obrigatório",
             "string.base": "URL deve ser uma string"
         }),
+    STATIVO: Joi.string().required()
+        .messages({
+            "any.required": "O STATIVO obrigatório",
+            "string.base": "STATIVO deve ser uma string"
+        }),
 
 })
 
