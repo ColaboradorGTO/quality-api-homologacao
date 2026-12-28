@@ -284,12 +284,14 @@ export class PermissaoClient {
         DSNOME,
         IDMENUPAI,
         URL,
+        STATIVO,
     ) {
         const response = await this.api.put(`${url}/api/perfilUsuario/menuFilhos.xsjs`, [{
             ID,
             DSNOME,
             IDMENUPAI,
-            URL
+            URL,
+            STATIVO
         }])
         return response.data;
 
