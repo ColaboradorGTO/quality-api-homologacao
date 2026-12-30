@@ -166,7 +166,11 @@ const criarDetalhePedidoSchema = Joi.object({
     .messages({
         'string.base': 'STPEDIDOPORINTEMEDIARIO deve ser uma string',
         'string.max': 'STPEDIDOPORINTEMEDIARIO deve ter no máximo 10 caracteres'
-    })
+    }),
+    VRPERCIPI: Joi.number().optional().default(0),
+    VRIPI: Joi.number().optional().default(0),
+    VRPERCENCARGOS: Joi.number().optional().default(0),
+    VRENCARGOS: Joi.number().optional().default(0)
 });
 
 export default criarDetalhePedidoSchema;

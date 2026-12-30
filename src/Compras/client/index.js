@@ -845,7 +845,11 @@ export class ComprasClient {
         IDPRODUTO,
         IDRESPCADASTRO,
         GRADE,
-        STPEDIDOPORINTEMEDIARIO    
+        STPEDIDOPORINTEMEDIARIO,
+        VRPERCIPI,
+        VRIPI,
+        VRPERCENCARGOS,
+        VRENCARGOS    
     ) {
        
         const response = await this.api.post(`${url}/api/compras/lista_detalhepedidos.xsjs`, [{
@@ -883,7 +887,11 @@ export class ComprasClient {
             IDPRODUTO,
             IDRESPCADASTRO,
             GRADE,
-            STPEDIDOPORINTEMEDIARIO
+            STPEDIDOPORINTEMEDIARIO,
+            VRPERCIPI,
+            VRIPI,
+            VRPERCENCARGOS,
+            VRENCARGOS
         }]);
         
         return response.data;

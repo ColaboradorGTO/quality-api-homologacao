@@ -799,6 +799,8 @@ routes.get('/produtoAvulso', CadastroControllers.getListaProdutosAvulso)
 routes.get('/verifica-codBarras-produto', CadastroControllers.getListaVerificaCodBarrasProdutos)
 routes.get('/detalhe-produto-pedidos', CadastroControllers.getListaDetalheProdutoPedido)
 routes.get('/item-pedido', CadastroControllers.getListaItemPedidoPedido)
+routes.get('/detalhe-produto-pedidos-cadastro', CadastroControllers.getListaDetalheProdutoPedidosCadastro)
+routes.get('/detalhe-produtos-pedidos-reposicao', CadastroControllers.getListaDetalheProdutoPedidosReposicao)
 
 routes.put('/status-produto-avulso/:id', CadastroControllers.putStatusProdutoAvulso)
 routes.put('/incluir-produto-avulso/:id', CadastroControllers.putIncluirProdutoAvulso)
@@ -813,6 +815,7 @@ routes.post('/vincular-nf-pedido', CadastroControllers.postVincularNFPedido)
 routes.post('/finalizar-pedido-cadastro', CadastroControllers.postFinalizarCadastro)
 routes.post('/validar-pedido-ajuste-compras', CadastroControllers.postValidarPedidoParaAjusteCompras)
 routes.post('/incluir-produtos-pdv', CadastroControllers.postIncluirProdutosPDV)
+routes.post('/produto-pedido', CadastroControllers.postProdutoPedido)
 
 // Movimento Caixa
 

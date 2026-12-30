@@ -252,7 +252,8 @@ class AdiantamentosControllers {
         DSJUSTIFICATIVA,
         STATUS,
         IDUSUARIOALTERACAO,
-        STATIVO
+        STATIVO,
+        STFIMSOLICITACAO
       } = req.body
 
       const response = await axios.put(`${url}/api/financeiro/adiantamento-departamento.xsjs`, [{
@@ -291,7 +292,8 @@ class AdiantamentosControllers {
         DSJUSTIFICATIVA,
         STATUS,
         IDUSUARIOALTERACAO,
-        STATIVO
+        STATIVO,
+        STFIMSOLICITACAO
       }]);
 
       return res.status(200).json(response.data);
@@ -308,6 +310,7 @@ class AdiantamentosControllers {
       IDADIANTAMENTO,
       VLPAGAMENTO,
       DATAPAGAMENTO,
+      DTFIMSOLICITACAO,
       FORMAPAGAMENTO,
       ANEXOCOMPROVANTE,
       DSOBSERVACAO,
@@ -315,13 +318,14 @@ class AdiantamentosControllers {
       IDUSUARIOCRIACAO
     } = req.body
     try {
-      
+
 
       const response = await axios.put(`${url}/api/financeiro/pagamento-adiantamento.xsjs`, [{
         IDPAGAMENTO,
         IDADIANTAMENTO,
         VLPAGAMENTO,
         DATAPAGAMENTO,
+        DTFIMSOLICITACAO,
         FORMAPAGAMENTO,
         ANEXOCOMPROVANTE,
         DSOBSERVACAO,
@@ -433,6 +437,7 @@ class AdiantamentosControllers {
       IDADIANTAMENTO,
       VLPAGAMENTO,
       DATAPAGAMENTO,
+      DTFIMSOLICITACAO,
       FORMAPAGAMENTO,
       ANEXOCOMPROVANTE,
       DSOBSERVACAO,
@@ -440,12 +445,13 @@ class AdiantamentosControllers {
       IDUSUARIOCRIACAO
     } = req.body
     try {
-     
+
 
       const response = await axios.post(`${url}/api/financeiro/pagamento-adiantamento.xsjs`, [{
         IDADIANTAMENTO,
         VLPAGAMENTO,
         DATAPAGAMENTO,
+        DTFIMSOLICITACAO,
         FORMAPAGAMENTO,
         ANEXOCOMPROVANTE,
         DSOBSERVACAO,
