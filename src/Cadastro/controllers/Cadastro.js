@@ -312,6 +312,44 @@ class CadastroControllers {
             return res.status(500).json({ error: "Erro CadastroControllers.getListaItemPedidoPedido" });
         }
     }
+  
+    async getListaDetalheProdutoPedidosCadastro(req, res) {
+        let { idDetalhePedido, page, pageSize } = req.query;
+            idDetalhePedido = idDetalhePedido ? idDetalhePedido : '';
+            page = page ? page : '';
+            pageSize = pageSize ? pageSize : '';
+
+        try {
+
+            const apiUrl = `${url}/api/cadastro/lista_detalheprodpedidos.xsjs?id=${idDetalhePedido}&page=${page}&pageSize=${pageSize}`;
+            const response = await axios.get(apiUrl)
+
+            return res.json(response.data); // Retorna
+        } catch (error) {
+            console.error("Erro no CadastroControllers.getListaDetalheProdutoPedidos:", error);
+            return res.status(500).json({ error: "Erro CadastroControllers.getListaDetalheProdutoPedidos" });
+        }
+    }
+
+    async getListaDetalheProdutoPedidosReposicao(req, res) {
+        let { idDetalhePedido, codBarras, idProduto, page, pageSize } = req.query;
+            idDetalhePedido = idDetalhePedido ? idDetalhePedido : '';
+            codBarras = codBarras ? codBarras : '';
+            idProduto = idProduto ? idProduto : '';
+            page = page ? page : '';
+            pageSize = pageSize ? pageSize : '';
+
+        try {
+
+            const apiUrl = `${url}/api/cadastro/lista_detalheprodpedidosreposicao.xsjs?id=${idDetalhePedido}&codbarrasrep=${codBarras}&idprodutorep=${idProduto}&page=${page}&pageSize=${pageSize}`;
+            const response = await axios.get(apiUrl)
+
+            return res.json(response.data); // Retorna
+        } catch (error) {
+            console.error("Erro no CadastroControllers.getListaDetalheProdutoPedidosReposicao:", error);
+            return res.status(500).json({ error: "Erro CadastroControllers.getListaDetalheProdutoPedidosReposicao" });
+        }
+    }
 
     async putItemPedido(req, res) {
         try {
@@ -612,6 +650,98 @@ class CadastroControllers {
             const { IDRESUMOPEDIDO } = req.body;
 
             const response = await axios.post(`${url}/api/cadastro/incluir_todos_produtos_pdv.xsjs`, [{
+                IDRESUMOPEDIDO
+            }]);
+
+            return res.json(response.data);
+        } catch (error) {
+            console.error("Erro no CadastroControllers.postIncluirProdutosPDV:", error);
+            return res.status(500).json({ error: error.message });
+        }
+
+    }
+  
+    async postProdutoPedido(req, res) {
+        try {
+            const { 
+                IDRESUMOPEDIDO,
+                IDDETALHEPEDIDO,
+                IDGRUPOESTRUTURA,
+                IDSUBGRUPOESTRUTURA,
+                IDCOR,
+                IDCATEGORIAPEDIDO,
+                IDTIPOTECIDO,
+                IDESTILO,
+                IDFABRICANTE,
+                IDLOCALEXPOSICAO,
+                IDCATEGORIAS,
+                IDNCM,
+                NUNCM,
+                IDTIPOPRODUTOFISCAL,
+                IDFONTEPRODUTOFISAL,
+                NUREF,
+                DTCADASTRO,
+                DTULTATUALIZACAO,
+                STECOMMERCE,
+                STREDESOCIAL,
+                STATIVO,
+                STCANCELADO,
+                QTDESTOQUEIDEAL,
+                NUCONTADOR,
+                STMIGRADOSAP,
+                IDUND,
+                UND,
+                IDRESPCADASTRO,
+                IDRESPAUTORIZAEDITCAD,
+                PRODUTOSDETALHE,
+             } = req.body;
+
+            const response = await axios.post(`${url}/api/cadastro/cadastrar-produto-pedido.xsjs`, [{
+                IDRESUMOPEDIDO,
+                IDDETALHEPEDIDO,
+                IDGRUPOESTRUTURA,
+                IDSUBGRUPOESTRUTURA,
+                IDCOR,
+                IDCATEGORIAPEDIDO,
+                IDTIPOTECIDO,
+                IDESTILO,
+                IDFABRICANTE,
+                IDLOCALEXPOSICAO,
+                IDCATEGORIAS,
+                IDNCM,
+                NUNCM,
+                IDTIPOPRODUTOFISCAL,
+                IDFONTEPRODUTOFISAL,
+                NUREF,
+                DTCADASTRO,
+                DTULTATUALIZACAO,
+                STECOMMERCE,
+                STREDESOCIAL,
+                STATIVO,
+                STCANCELADO,
+                QTDESTOQUEIDEAL,
+                NUCONTADOR,
+                STMIGRADOSAP,
+                IDUND,
+                UND,
+                IDRESPCADASTRO,
+                IDRESPAUTORIZAEDITCAD,
+                PRODUTOSDETALHE,
+            }]);
+
+            return res.json(response.data);
+        } catch (error) {
+            console.error("Erro no CadastroControllers.postIncluirProdutosPDV:", error);
+            return res.status(500).json({ error: error.message });
+        }
+
+    }
+
+    async postIncluirProdutosPDV(req, res) {
+        try {
+            const { IDRESUMOPEDIDO } = req.body;
+
+            const response = await axios.post(`${url}/api/cadastro/autoriza-funcionario-edicao.xsjs`, [{
                 IDRESUMOPEDIDO
             }]);
 
